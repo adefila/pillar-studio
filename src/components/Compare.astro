@@ -29,10 +29,12 @@ const rows: { label: string; vals: [string, boolean][] }[] = [
             <span class="label" role="rowheader">{r.label}</span>
             {r.vals.map(([text, good], i) => (
               <span class:list={['cell', i === 0 && 'us', i === 0 && ri === rows.length - 1 && 'last']} role="cell">
+                <span class="cb">
                 <svg class:list={['ico', good ? 'yes' : 'no']} viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   {good ? <path d="m5 12.5 4.5 4.5L19 7.5" /> : <path d="M6 12h12" />}
                 </svg>
                 <span>{text}</span>
+                </span>
               </span>
             ))}
           </div>
@@ -113,6 +115,26 @@ const rows: { label: string; vals: [string, boolean][] }[] = [
     padding-block: 24px;
   }
   /* Our column is a fluted orange pillar with a capital and a base */
+  .cb {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 1;
+    min-width: 0;
+  }
+  .row:not(.hd) .us {
+    padding: 8px 16px;
+  }
+  .us .cb {
+    padding: 16px;
+    border-radius: 12px;
+    background: #14110f;
+    color: #ffffff;
+  }
+  .us .ico.yes {
+    background: var(--orange);
+    color: var(--ink);
+  }
   .us {
     position: relative;
     margin-block: 0;
