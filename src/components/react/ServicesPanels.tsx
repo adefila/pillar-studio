@@ -19,7 +19,7 @@ const items = [
     text: 'Built no-code or coded from scratch, whichever suits you. Fast, accessible, SEO-ready, and yours to edit without us.',
     time: 'Two to three weeks',
     scene: 'code',
-    bg: '#f7f5f2',
+    bg: '#efe7d8',
     fg: '#14110f',
     icon: '<path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/>',
   },
@@ -29,7 +29,7 @@ const items = [
     time: 'Three to five weeks',
     scene: 'brand',
     bg: '#b9411f',
-    fg: '#f7f5f2',
+    fg: '#efe7d8',
     icon: '<circle cx="8" cy="8" r="5"/><rect x="12" y="12" width="9" height="9" rx="1.5"/>',
   },
   {
@@ -37,7 +37,7 @@ const items = [
     text: 'Monthly updates, speed checks and small improvements once you are live, from the same small team.',
     time: 'Ongoing',
     scene: 'care',
-    bg: '#e6e0d6',
+    bg: '#d9cdb6',
     fg: '#14110f',
     icon: '<path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/>',
   },
@@ -104,9 +104,9 @@ export default function ServicesPanels() {
               {on && (
                 <motion.div
                   className="sp-card"
-                  initial={{ clipPath: 'inset(100% 0% 0% 0% round 22px)' }}
-                  animate={{ clipPath: 'inset(0% 0% 0% 0% round 22px)', transition: { duration: 0.75, ease, delay: 0.45 } }}
-                  exit={{ clipPath: 'inset(100% 0% 0% 0% round 22px)', transition: { duration: 0.3, ease } }}
+                  initial={{ clipPath: 'inset(100% 0% 0% 0% round 12px)' }}
+                  animate={{ clipPath: 'inset(0% 0% 0% 0% round 12px)', transition: { duration: 0.75, ease, delay: 0.45 } }}
+                  exit={{ clipPath: 'inset(100% 0% 0% 0% round 12px)', transition: { duration: 0.3, ease } }}
                 >
                   {[<h3 key="h">{s.title}</h3>, <p key="p">{s.text}</p>, <span key="t" className="sp-time">{s.time}</span>].map((el, i) => (
                     <motion.div

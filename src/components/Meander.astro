@@ -1,0 +1,19 @@
+---
+// A Greek key band: flat, repeating, a quiet nod to classical stonework.
+const tile = encodeURIComponent(
+  `<svg xmlns='http://www.w3.org/2000/svg' width='48' height='28' viewBox='0 0 48 28'><path d='M0 24H8V4H40V20H18V11H30V15' fill='none' stroke='#de542d' stroke-width='3' stroke-linecap='square'/></svg>`,
+);
+---
+
+<div class="meander" aria-hidden="true" style={`background-image:url("data:image/svg+xml,${tile}")`}></div>
+
+<style>
+  .meander {
+    height: 44px;
+    background-color: var(--ink);
+    background-repeat: repeat-x;
+    background-position: center;
+    background-size: 48px 28px;
+    border-block: 1px solid var(--ink-line);
+  }
+</style>

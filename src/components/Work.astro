@@ -89,26 +89,26 @@ const projects = [
 
   .card {
     --bg: #de542d;
-    --win: #f7f5f2;
+    --win: #efe7d8;
     --bar: #14110f;
     --accent: #de542d;
   }
   .panel :global(.art) { z-index: 0; }
   .drift { z-index: 1; }
   .card.ink { --bg: #14110f; }
-  .card.sand { --bg: #e6e0d6; --win: #fffdf9; }
+  .card.sand { --bg: #d9cdb6; --win: #fffdf9; }
   .card.rust { --bg: #b9411f; }
 
   .panel {
     position: relative;
     aspect-ratio: 4 / 3;
     overflow: hidden;
-    border-radius: 24px;
+    border-radius: 12px;
     background: var(--bg);
     transition: border-radius 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
   }
   .card:hover .panel {
-    border-radius: 44px 24px 44px 24px;
+    border-radius: 12px 24px 44px 24px;
   }
   .chip {
     position: absolute;
@@ -133,7 +133,7 @@ const projects = [
   .browser {
     height: 100%;
     overflow: hidden;
-    border-radius: 14px 14px 0 0;
+    border-radius: 12px 14px 0 0;
     background: var(--win);
     transform: rotate(-2.5deg);
     transform-origin: 20% 100%;
@@ -214,7 +214,7 @@ const projects = [
     background: var(--accent);
   }
   .card:nth-child(2) .blob { border-radius: 28% 72% 40% 60%; }
-  .card:nth-child(3) .blob { border-radius: 14px; }
+  .card:nth-child(3) .blob { border-radius: 12px; }
   .card:nth-child(4) .blob { border-radius: 50% 50% 0 0; }
 
   .meta {
@@ -227,7 +227,7 @@ const projects = [
   .meta h3 {
     font-size: 20px;
     font-weight: 500;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.01em;
   }
   .meta p {
     margin: 0;

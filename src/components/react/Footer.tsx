@@ -47,7 +47,7 @@ function BackToTop() {
           strokeLinecap="round"
           style={{ pathLength: scrollYProgress, rotate: -90, transformOrigin: '24px 24px' }}
         />
-        <path d="M24 31V17M17.5 23.5 24 17l6.5 6.5" fill="none" stroke="#f7f5f2" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M24 31V17M17.5 23.5 24 17l6.5 6.5" fill="none" stroke="#efe7d8" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
     </button>
   );
@@ -85,6 +85,7 @@ export default function Footer({ children }: { children?: ReactNode }) {
       <div className="container ft-main">
         <div className="ft-lead">
           <img src="/brand/logo-white.png" alt="Pillar Studio" height="34" />
+          <p className="ft-blurb">Strong foundations for the web. We design and build fast, lasting websites for studios, clinics and ambitious small businesses.</p>
         </div>
 
         <div className="ft-cols">

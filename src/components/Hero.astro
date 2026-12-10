@@ -158,11 +158,11 @@
       // Wordmark spanning the full width
       const pad = Math.max(20, W * 0.03);
       const base = 100;
-      sctx.font = `800 ${base}px "Syne Variable", sans-serif`;
+      sctx.font = `900 ${base}px "Cinzel Variable", serif`;
       sctx.textBaseline = 'alphabetic';
       const w100 = sctx.measureText('PILLAR').width;
       const size = (base * (W - pad * 2)) / w100;
-      sctx.font = `800 ${size}px "Syne Variable", sans-serif`;
+      sctx.font = `900 ${size}px "Cinzel Variable", serif`;
       sctx.fillStyle = CREAM;
       const top = mobile ? 84 : 96;
       sctx.fillText('PILLAR', pad, top + size * 0.72);
@@ -215,7 +215,7 @@
 
     const init = async () => {
       try {
-        await document.fonts.load('800 100px "Syne Variable"');
+        await document.fonts.load('900 100px "Cinzel Variable"');
       } catch {}
       if (!mark.complete) await new Promise((r) => (mark.onload = r));
       resize();
