@@ -16,9 +16,9 @@ const stats = [
     </p>
 
     <div class="tiles">
-      <div class="tile t1"><canvas data-glass="/photos/about-1.jpg" role="img" aria-label="Stone columns in a colonnade"></canvas></div>
-      <div class="tile t2"><canvas data-glass="/photos/about-2.jpg" role="img" aria-label="Rows of pillars in a stone building"></canvas></div>
-      <div class="tile t3"><canvas data-glass="/photos/about-3.jpg" role="img" aria-label="Terracotta concrete building"></canvas></div>
+      <div class="tile t1"><canvas data-glass="/photos/about-1.webp" role="img" aria-label="Stone columns in a colonnade"></canvas></div>
+      <div class="tile t2"><canvas data-glass="/photos/about-2.webp" role="img" aria-label="Rows of pillars in a stone building"></canvas></div>
+      <div class="tile t3"><canvas data-glass="/photos/about-3.webp" role="img" aria-label="Terracotta concrete building"></canvas></div>
     </div>
 
     <div class="row">
@@ -138,8 +138,11 @@ const stats = [
     .stats { grid-template-columns: 1fr 1fr 1fr; }
   }
   @media (max-width: 560px) {
-    .stats { grid-template-columns: 1fr; gap: 28px; }
-    .stat { padding-block: 4px; }
+    .stats { grid-template-columns: repeat(3, 1fr); }
+    .stat { padding-left: 12px; border-left: 1px solid #d3cdc4; }
+    .stat:first-child { padding-left: 0; border-left: 0; }
+    .stat strong { font-size: 28px; }
+    .stat dt { font-size: 12px; line-height: 16px; }
   }
 </style>
 

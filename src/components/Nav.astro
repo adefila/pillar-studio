@@ -17,6 +17,10 @@ const links = [
       {links.map((l) => <a href={l.href}>{l.label}</a>)}
     </nav>
 
+    <button class="menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="sheet">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="l1" d="M4 8h16" /><path class="l2" d="M4 16h16" /></svg>
+    </button>
+
     <a href="#contact" class="cta">
       Get an estimate
       <span class="arr">
@@ -24,7 +28,27 @@ const links = [
       </span>
     </a>
   </div>
+  <div class="sheet" id="sheet" hidden>
+    {links.map((l) => <a href={l.href}>{l.label}</a>)}
+    <a href="#contact" class="sheet-cta">Get an estimate</a>
+  </div>
 </header>
+
+<script>
+  const nav = document.querySelector<HTMLElement>('.nav')!;
+  const btn = nav.querySelector<HTMLButtonElement>('.menu')!;
+  const sheet = nav.querySelector<HTMLElement>('.sheet')!;
+  const set = (open: boolean) => {
+    nav.classList.toggle('open', open);
+    btn.setAttribute('aria-expanded', String(open));
+    btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    sheet.hidden = !open;
+  };
+  btn.addEventListener('click', () => set(!nav.classList.contains('open')));
+  sheet.addEventListener('click', (e) => { if ((e.target as HTMLElement).closest('a')) set(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') set(false); });
+  addEventListener('resize', () => { if (innerWidth > 760) set(false); });
+</script>
 
 <style>
   .nav {
@@ -115,12 +139,87 @@ const links = [
     transform: rotate(45deg);
     color: var(--ink);
   }
+  .menu,
+  .sheet {
+    display: none;
+  }
   @media (max-width: 760px) {
     .links {
       display: none;
     }
+    .nav {
+      inset: 12px 0 auto 0;
+    }
     .pill {
-      grid-template-columns: 1fr auto;
+      grid-template-columns: 1fr auto auto;
+      gap: 8px;
+      padding: 6px 6px 6px 16px;
+    }
+    .brand img {
+      height: 22px;
+    }
+    .cta {
+      height: 40px;
+      gap: 12px;
+      padding: 0 4px 0 14px;
+    }
+    .arr {
+      width: 32px;
+      height: 32px;
+    }
+    .cta::before {
+      right: 4px;
+    }
+    .menu {
+      display: grid;
+      place-items: center;
+      width: 40px;
+      height: 40px;
+      border: 1px solid var(--ink-line);
+      border-radius: 50%;
+      background: none;
+      color: #ffffff;
+      cursor: pointer;
+    }
+    .menu path {
+      transform-origin: 12px 12px;
+      transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    .open .menu .l1 {
+      transform: translateY(4px) rotate(45deg);
+    }
+    .open .menu .l2 {
+      transform: translateY(-4px) rotate(-45deg);
+    }
+    .sheet {
+      pointer-events: auto;
+      display: none;
+      margin-top: 8px;
+      padding: 8px;
+      border: 1px solid var(--ink-line);
+      border-radius: 24px;
+      background: var(--ink-2);
+      flex-direction: column;
+    }
+    .open .sheet {
+      display: flex;
+    }
+    .sheet a {
+      padding: 16px;
+      border-radius: 16px;
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 500;
+      letter-spacing: -0.015em;
+    }
+    .sheet a:active {
+      background: rgba(255, 255, 255, 0.08);
+    }
+    .sheet-cta {
+      margin-top: 8px;
+      text-align: center;
+      background: var(--orange);
+      color: var(--ink) !important;
     }
   }
 </style>

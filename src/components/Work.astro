@@ -68,6 +68,8 @@ const projects = [
     font-size: 48px;
   }
   .more {
+    flex-shrink: 0;
+    white-space: nowrap;
     display: inline-flex;
     align-items: center;
     gap: 8px;
@@ -109,6 +111,12 @@ const projects = [
   }
   .card:hover .panel {
     border-radius: 8px 24px 44px 24px;
+  }
+  @media (max-width: 700px) {
+    .panel,
+    .card:hover .panel {
+      border-radius: 24px;
+    }
   }
   .chip {
     position: absolute;

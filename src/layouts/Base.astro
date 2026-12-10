@@ -10,8 +10,27 @@ interface Props {
 }
 const {
   title = 'Pillar Studio | Web design agency',
-  description = 'Pillar Studio designs and builds fast, clear websites that turn visitors into clients.',
+  description = 'Pillar Studio is a web design agency. We design and build fast, clear websites for studios, clinics and ambitious small businesses, from first call to launch in weeks.',
 } = Astro.props;
+const site = 'https://thepillarstudio.com';
+const url = new URL(Astro.url.pathname, site).href;
+const image = `${site}/og.jpg`;
+const ld = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'Organization', '@id': `${site}/#org`, name: 'Pillar Studio', url: site, logo: `${site}/brand/logo.png` },
+    { '@type': 'WebSite', '@id': `${site}/#site`, url: site, name: 'Pillar Studio', publisher: { '@id': `${site}/#org` } },
+    {
+      '@type': 'ProfessionalService',
+      name: 'Pillar Studio',
+      url: site,
+      image,
+      description,
+      serviceType: ['Web design', 'Web development', 'Brand identity', 'Website care'],
+      areaServed: 'Worldwide',
+    },
+  ],
+};
 ---
 
 <!doctype html>
@@ -20,7 +39,27 @@ const {
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
+    <meta name="theme-color" content="#14110f" />
+    <link rel="canonical" href={url} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/png" href="/brand/mark.png" />
+    <link rel="apple-touch-icon" href="/brand/mark.png" />
+    <link rel="sitemap" href="/sitemap.xml" />
+    <link rel="preload" as="image" href="/photos/hero.webp" type="image/webp" fetchpriority="high" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Pillar Studio" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Pillar Studio: stone columns in a colonnade" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={image} />
+    <script type="application/ld+json" set:html={JSON.stringify(ld)} />
     <title>{title}</title>
     <script is:inline>
       // Decide before first paint: show the loader once per session, skip for reduced motion.

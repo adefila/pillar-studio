@@ -79,7 +79,7 @@ export default function Footer({ children }: { children?: ReactNode }) {
   }, []);
   return (
     <div className="ft" ref={host}>
-      <canvas className="ft-photo" ref={cv} data-glass="/photos/footer.jpg" aria-hidden="true" />
+      <canvas className="ft-photo" ref={cv} data-glass="/photos/footer.webp" aria-hidden="true" />
       <div className="ft-wash" aria-hidden="true" />
       {children}
       <div className="container ft-main">

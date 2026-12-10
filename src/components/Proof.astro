@@ -2,11 +2,11 @@
 // Placeholder people, companies, quote and numbers: replace with real clients and real results.
 // The portraits are stock photos standing in for real client photos.
 const people = [
-  { name: 'Tomas Ward', role: 'Director', company: 'Northwind Studio', img: '/photos/person-1.jpg' },
-  { name: 'Amara Okafor', role: 'Founder', company: 'Lumen Clinic', img: '/photos/person-2.jpg' },
-  { name: 'Marcus Kane', role: 'Owner', company: 'Oakline Homes', img: '/photos/person-3.jpg' },
-  { name: 'Sofia Lopez', role: 'Marketing lead', company: 'Brightpath', img: '/photos/person-4.jpg' },
-  { name: 'Jonas Daniels', role: 'Co-founder', company: 'Harbor and Co', img: '/photos/person-5.jpg' },
+  { name: 'Tomas Ward', role: 'Director', company: 'Northwind Studio', img: '/photos/person-1.webp' },
+  { name: 'Amara Okafor', role: 'Founder', company: 'Lumen Clinic', img: '/photos/person-2.webp' },
+  { name: 'Marcus Kane', role: 'Owner', company: 'Oakline Homes', img: '/photos/person-3.webp' },
+  { name: 'Sofia Lopez', role: 'Marketing lead', company: 'Brightpath', img: '/photos/person-4.webp' },
+  { name: 'Jonas Daniels', role: 'Co-founder', company: 'Harbor and Co', img: '/photos/person-5.webp' },
 ];
 // Placeholder quotes and company marks: replace with real client words and real logos.
 const quotes = [
@@ -334,6 +334,7 @@ import Col from './Col.astro';
     font-size: 18px;
   }
   @media (max-width: 640px) {
+    .deck { width: calc(100% - 32px); }
     .card { min-height: 420px; }
   }
   @media (prefers-reduced-motion: reduce) {
