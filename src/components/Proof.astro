@@ -1,4 +1,5 @@
 ---
+import Col from "./Col.astro";
 // Placeholder people, companies, quote and numbers: replace with real clients and real results.
 // The portraits are stock photos standing in for real client photos.
 const people = [
@@ -24,6 +25,7 @@ const glyphs = [
   '<path d="M3 24c6 0 4-10 11-10s5-10 11-10" /><circle cx="25" cy="4" r="2" />',
   '<circle cx="14" cy="7" r="3" /><path d="M14 10v14M6 17c0 5 4 7 8 7s8-2 8-7M9 14h10" />',
 ];
+import Col from './Col.astro';
 ---
 
 <section class="proof" id="proof">
@@ -48,6 +50,9 @@ const glyphs = [
       straight from the people we helped
     </h2>
 
+    <div class="stage">
+      <Col class="dc-col l" width={44} flutes={3} />
+      <Col class="dc-col r" width={44} flutes={3} />
     <div class="deck" data-deck tabindex="0" aria-roledescription="carousel" aria-label="Client testimonials">
       {quotes.map((q, i) => (
         <figure class:list={['card', q.tone]} data-pos={i}>
@@ -62,6 +67,7 @@ const glyphs = [
           </figcaption>
         </figure>
       ))}
+    </div>
     </div>
     <div class="deck-ctl">
       <button type="button" class="dc prev" aria-label="Previous testimonial">
@@ -167,7 +173,7 @@ const glyphs = [
     font-family: var(--font-display);
     font-size: 18px;
     font-weight: 600;
-    letter-spacing: -0.01em;
+    letter-spacing: -0.03em;
     line-height: 1.1;
   }
   .pop-text small {
@@ -188,6 +194,21 @@ const glyphs = [
     font-size: 12px;
   }
 
+  .stage {
+    position: relative;
+  }
+  :global(.dc-col) {
+    position: absolute;
+    top: 24px;
+    bottom: 160px;
+    --ch: auto;
+    z-index: 0;
+  }
+  :global(.dc-col.l) { left: max(0px, calc(50% - 560px)); }
+  :global(.dc-col.r) { right: max(0px, calc(50% - 560px)); }
+  @media (max-width: 1000px) {
+    :global(.dc-col) { display: none; }
+  }
   .deck {
     position: relative;
     display: grid;
@@ -213,7 +234,7 @@ const glyphs = [
   }
   .card.cream { background: var(--cream); color: var(--ink); }
   .card.ink { background: var(--ink); color: #ffffff; }
-  .card.sand { background: #d9cdb6; color: var(--ink); }
+  .card.sand { background: #e5dccb; color: var(--ink); }
   .card.rust { background: #8f3216; color: #ffffff; }
   .card.orange { background: #f0603a; color: var(--ink); box-shadow: 0 0 0 2px var(--ink); }
   .card.snap { transition: none; }
@@ -234,7 +255,7 @@ const glyphs = [
     gap: 12px;
     font-family: var(--font-display);
     font-size: 24px;
-    letter-spacing: -0.01em;
+    letter-spacing: -0.03em;
   }
   .logo b {
     font-weight: 600;

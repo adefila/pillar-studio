@@ -65,7 +65,7 @@ const rows: { label: string; vals: [string, boolean][] }[] = [
   }
   .scroller {
     margin-top: clamp(24px, 4vw, 56px);
-    padding: 34px 0;
+    padding: 54px 20px 56px;
     overflow-x: auto;
   }
   .table {
@@ -84,7 +84,7 @@ const rows: { label: string; vals: [string, boolean][] }[] = [
     font-family: var(--font-display);
     font-size: 20px;
     font-weight: 500;
-    letter-spacing: -0.01em;
+    letter-spacing: -0.03em;
   }
   .cell {
     display: flex;
@@ -109,7 +109,7 @@ const rows: { label: string; vals: [string, boolean][] }[] = [
     font-family: var(--font-display);
     font-size: 22px;
     font-weight: 600;
-    letter-spacing: -0.01em;
+    letter-spacing: -0.03em;
     padding-block: 26px;
   }
   /* Our column is a fluted orange pillar with a capital and a base */
@@ -117,41 +117,70 @@ const rows: { label: string; vals: [string, boolean][] }[] = [
     position: relative;
     margin-block: 0;
     border-radius: 0;
-    background-color: var(--orange);
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='8'%3E%3Crect x='0' width='2' height='8' fill='%23b9411f' fill-opacity='.45'/%3E%3C/svg%3E");
-    background-size: 36px 8px;
+    background-color: #de542d;
+    background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2012%208%27%20preserveAspectRatio%3D%27none%27%3E%3Crect%20width%3D%2712%27%20height%3D%278%27%20fill%3D%27%23de542d%27/%3E%3Crect%20width%3D%271.4%27%20height%3D%278%27%20fill%3D%27%23e66a43%27/%3E%3Crect%20x%3D%2710%27%20width%3D%272%27%20height%3D%278%27%20fill%3D%27%23d44b25%27/%3E%3Crect%20x%3D%2711.4%27%20width%3D%270.6%27%20height%3D%278%27%20fill%3D%27%23bb4120%27/%3E%3C/svg%3E");
+    background-size: 64px 100%;
+    background-repeat: repeat-x;
+    border-inline: 1px solid #8a2f13;
     color: var(--ink);
+    font-weight: 500;
   }
   .row:not(.hd):hover .us {
     background-color: #e4623b;
   }
   .hd .us {
-    border-radius: 12px 28px 0 0;
-    background-image: none;
+    border-radius: 0;
   }
+  /* Capital: abacus slab over a flared echinus */
   .hd .us::before {
     content: '';
     position: absolute;
-    left: -10px;
-    right: -10px;
+    left: -16px;
+    right: -16px;
+    top: -40px;
+    height: 22px;
+    border-radius: 3px;
+    background: #de542d;
+    border-top: 4px solid #f07a52;
+    border-bottom: 4px solid #b9411f;
+  }
+  .hd .us::after {
+    content: '';
+    position: absolute;
+    left: -7px;
+    right: -7px;
     top: -18px;
-    height: 26px;
-    border-radius: 12px;
-    background: #b9411f;
+    height: 20px;
+    background: #de542d;
+    border-right: 4px solid #b9411f;
+    clip-path: polygon(0 0, 100% 0, calc(100% - 7px) 100%, 7px 100%);
   }
   .us.last {
-    border-radius: 0 0 28px 28px;
+    border-radius: 0;
     margin-bottom: 0;
+  }
+  /* Base: torus over a wide plinth */
+  .us.last::before {
+    content: '';
+    position: absolute;
+    left: -7px;
+    right: -7px;
+    bottom: -16px;
+    height: 18px;
+    border-radius: 999px / 70%;
+    background: #de542d;
+    border-top: 4px solid #f07a52;
   }
   .us.last::after {
     content: '';
     position: absolute;
-    left: -10px;
-    right: -10px;
-    bottom: -18px;
-    height: 26px;
-    border-radius: 12px;
+    left: -18px;
+    right: -18px;
+    bottom: -38px;
+    height: 22px;
+    border-radius: 3px;
     background: #b9411f;
+    border-top: 4px solid #de542d;
   }
   .ico {
     flex-shrink: 0;

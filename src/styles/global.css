@@ -1,8 +1,7 @@
 @import '@fontsource-variable/inter-tight';
 @import '@fontsource-variable/inter';
 @import '@fontsource/jetbrains-mono/400.css';
-@import '@fontsource-variable/cinzel';
-@import '@fontsource/young-serif';
+@import '@fontsource-variable/syne';
 
 /* Pillar Studio design tokens. Colours sampled from the logo files. Flat fills only. */
 :root {
@@ -11,17 +10,17 @@
   --ink: #14110f;
   --ink-2: #1e1a17;
   --ink-line: #34302c;
-  --cream: #efe7d8;
-  --cream-2: #e4dac6;
+  --cream: #f6f2ea;
+  --cream-2: #ece5d6;
   --text-on-dark: #ffffff;
   --muted-on-dark: #ffffff;
   --text-on-light: #14110f;
   --muted-on-light: #6b655f;
 
-  --font-display: 'Young Serif', Georgia, 'Times New Roman', serif;
+  --font-display: 'Inter Tight Variable', system-ui, sans-serif;
   --font-body: 'Inter Variable', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
-  --font-wide: 'Cinzel Variable', 'Young Serif', Georgia, serif;
+  --font-wide: 'Syne Variable', 'Inter Tight Variable', system-ui, sans-serif;
 
   --radius-pill: 999px;
   --radius-card: 12px;
@@ -47,7 +46,6 @@ body {
   font-size: 16px;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
-  font-synthesis: none;
   overflow-x: hidden;
 }
 
@@ -65,18 +63,18 @@ h1,
 h2,
 h3 {
   font-family: var(--font-display);
-  font-weight: 400;
-  letter-spacing: -0.01em;
-  line-height: 1.05;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.02;
   margin: 0;
 }
 
 /* Wide display type: the studio's signature, echoing the logo lettering */
 .wide {
   font-family: var(--font-display);
-  font-weight: 400;
-  letter-spacing: -0.01em;
-  line-height: 1.05;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1;
 }
 
 .container {
@@ -103,7 +101,7 @@ h3 {
   border-radius: var(--radius-pill);
   font-family: var(--font-body);
   font-size: 12px;
-  letter-spacing: 0;
+  letter-spacing: 0.06em;
   border: 1px solid transparent;
   cursor: pointer;
   transition: background 0.2s, color 0.2s, border-color 0.2s;
@@ -128,10 +126,10 @@ h3 {
   height: 52px;
   gap: 16px;
   font-family: var(--font-body);
-  font-size: 15px;
-  font-weight: 500;
-  letter-spacing: 0;
-  text-transform: none;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
   border: 0;
   transition: color 0.35s;
 }
@@ -222,4 +220,38 @@ html.loading .in {
     animation: none !important;
     transition: none !important;
   }
+}
+
+/* A realistic column: fluted shaft with lit and shaded faces, capital and base. Flat fills only. */
+.col3d {
+  --cl: #f8eed6; --cm: #e5dccb; --cd: #c8b080; --ce: #a8905f;
+  --flute: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2012%208%27%20preserveAspectRatio%3D%27none%27%3E%3Crect%20width%3D%2712%27%20height%3D%278%27%20fill%3D%27%23e6d3aa%27/%3E%3Crect%20width%3D%272%27%20height%3D%278%27%20fill%3D%27%23f8eed6%27/%3E%3Crect%20x%3D%278.4%27%20width%3D%272.6%27%20height%3D%278%27%20fill%3D%27%23c8b080%27/%3E%3Crect%20x%3D%2711%27%20width%3D%271%27%20height%3D%278%27%20fill%3D%27%23a8905f%27/%3E%3C/svg%3E");
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: var(--cw, 36px);
+  height: var(--ch, 100%);
+  pointer-events: none;
+}
+.col3d.orange {
+  --cl: #f07a52; --cm: #de542d; --cd: #b9411f; --ce: #8a2f13;
+  --flute: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2012%208%27%20preserveAspectRatio%3D%27none%27%3E%3Crect%20width%3D%2712%27%20height%3D%278%27%20fill%3D%27%23de542d%27/%3E%3Crect%20width%3D%272%27%20height%3D%278%27%20fill%3D%27%23f07a52%27/%3E%3Crect%20x%3D%278.4%27%20width%3D%272.6%27%20height%3D%278%27%20fill%3D%27%23c4451f%27/%3E%3Crect%20x%3D%2711%27%20width%3D%271%27%20height%3D%278%27%20fill%3D%27%23a93a18%27/%3E%3C/svg%3E");
+}
+.col3d i { display: block; flex: none; }
+.col3d .abacus { width: 128%; height: calc(var(--cw, 36px) * 0.26); background: var(--cm); border-top: 3px solid var(--cl); border-bottom: 3px solid var(--cd); border-radius: 3px; }
+.col3d .echinus { width: 112%; height: calc(var(--cw, 36px) * 0.24); background: var(--cm); border-right: 3px solid var(--cd); clip-path: polygon(0 0, 100% 0, 90% 100%, 10% 100%); }
+.col3d .annulet { width: 104%; height: 4px; margin-top: 2px; background: var(--cd); }
+.col3d .shaft { flex: 1; width: 100%; background-color: var(--cm); background-image: var(--flute); background-size: calc(var(--cw, 36px) / var(--flutes, 3)) 100%; background-repeat: repeat-x; border-inline: 1px solid var(--ce); }
+.col3d .torus { width: 112%; height: calc(var(--cw, 36px) * 0.22); background: var(--cm); border-top: 3px solid var(--cl); border-radius: 999px / 70%; }
+.col3d .plinth { width: 130%; height: calc(var(--cw, 36px) * 0.3); background: var(--cd); border-top: 3px solid var(--cl); border-radius: 2px; }
+
+/* Buttons and nav links are set in capitals */
+.btn,
+.btn-cream,
+.btn-dark,
+.pricing-cta,
+.talk {
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
 }

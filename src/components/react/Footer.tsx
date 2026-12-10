@@ -47,7 +47,7 @@ function BackToTop() {
           strokeLinecap="round"
           style={{ pathLength: scrollYProgress, rotate: -90, transformOrigin: '24px 24px' }}
         />
-        <path d="M24 31V17M17.5 23.5 24 17l6.5 6.5" fill="none" stroke="#efe7d8" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M24 31V17M17.5 23.5 24 17l6.5 6.5" fill="none" stroke="#f6f2ea" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
     </button>
   );

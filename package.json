@@ -13,12 +13,10 @@
   },
   "dependencies": {
     "@astrojs/react": "^7.1.10",
-    "@fontsource-variable/cinzel": "^5.3.1",
     "@fontsource-variable/inter": "^5.3.1",
     "@fontsource-variable/inter-tight": "^5.3.1",
     "@fontsource-variable/syne": "^5.3.1",
     "@fontsource/jetbrains-mono": "^5.3.1",
-    "@fontsource/young-serif": "^5.3.1",
     "astro": "^7.5.0",
     "motion": "^15.0.2",
     "react": "^19.3.1",

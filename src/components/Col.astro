@@ -1,0 +1,10 @@
+---
+// Decorative column. Size it with --cw (width) and --ch (height); tone is "stone" or "orange".
+const { tone = 'stone', width = 36, flutes = 3, class: cls = '' } = Astro.props;
+---
+
+<div class:list={['col3d', tone, cls]} style={`--cw:${width}px; --flutes:${flutes};`} aria-hidden="true">
+  <i class="abacus"></i><i class="echinus"></i><i class="annulet"></i>
+  <i class="shaft"></i>
+  <i class="torus"></i><i class="plinth"></i>
+</div>

@@ -44,7 +44,7 @@
   font-family: var(--font-display);
   font-size: clamp(22px, 2.4vw, 32px);
   font-weight: 500;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.03em;
   white-space: nowrap;
 }
 .sp-card {
@@ -61,7 +61,7 @@
 .sp-card h3 {
   font-size: clamp(26px, 3vw, 40px);
   font-weight: 500;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.03em;
 }
 .sp-card p {
   margin: 12px 0 0;
