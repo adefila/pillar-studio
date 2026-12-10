@@ -1,22 +1,22 @@
 .pc {
   display: grid;
-  gap: clamp(20px, 3vw, 36px);
+  gap: clamp(24px, 3vw, 40px);
   margin-top: clamp(40px, 5vw, 72px);
 }
 .pc-card {
   position: sticky;
   display: grid;
   grid-template-columns: 1fr 1.05fr;
-  gap: clamp(20px, 3vw, 48px);
+  gap: clamp(24px, 3vw, 48px);
   min-height: clamp(360px, 36vw, 440px);
-  padding: 12px;
-  border-radius: 12px;
+  padding: 16px;
+  border-radius: 8px;
   box-shadow: 0 -18px 40px rgba(20, 17, 15, 0.08);
 }
 .pc-text {
   display: flex;
   flex-direction: column;
-  padding: clamp(16px, 2.4vw, 36px);
+  padding: clamp(16px, 2.4vw, 40px);
 }
 .pc-num {
   font-family: var(--font-display);
@@ -36,21 +36,21 @@
 .pc-card p {
   margin: 16px 0 24px;
   max-width: 420px;
-  font-size: 17px;
+  font-size: 14px;
   line-height: 1.4;
   opacity: 0.85;
 }
 .pc-time {
   align-self: flex-start;
-  padding: 9px 16px;
+  padding: 8px 16px;
   border-radius: 999px;
   font-size: 14px;
 }
 .pc-art {
   position: relative;
   overflow: hidden;
-  border-radius: 12px;
-  min-height: 260px;
+  border-radius: 8px;
+  min-height: 264px;
 }
 
 @media (max-width: 860px) {
@@ -61,6 +61,6 @@
   }
   .pc-art {
     order: -1;
-    min-height: 220px;
+    min-height: 224px;
   }
 }

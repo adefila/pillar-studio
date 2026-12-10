@@ -4,13 +4,13 @@
   overflow: hidden;
   background: var(--ink);
   color: #ffffff;
-  padding-top: clamp(80px, 9vw, 130px);
+  padding-top: clamp(80px, 9vw, 128px);
 }
 .ft-main {
-  margin-top: clamp(30px, 4vw, 60px);
-  padding-top: clamp(36px, 4vw, 56px);
+  margin-top: clamp(32px, 4vw, 64px);
+  padding-top: clamp(40px, 4vw, 56px);
   border-top: 1px solid rgba(255, 255, 255, 0.25);
-  padding-bottom: clamp(40px, 5vw, 70px);
+  padding-bottom: clamp(40px, 5vw, 72px);
   display: flex;
   justify-content: space-between;
   gap: 48px;
@@ -18,16 +18,16 @@
 }
 .ft-lead img {
   width: auto;
-  height: 34px;
+  height: 32px;
 }
 .ft-ask {
-  margin: clamp(32px, 4vw, 56px) 0 10px;
+  margin: clamp(32px, 4vw, 56px) 0 8px;
   color: var(--muted-on-dark);
 }
 .ft-mail {
   display: inline-flex;
   align-items: center;
-  gap: 18px;
+  gap: 16px;
   font-family: var(--font-display);
   font-size: clamp(28px, 4vw, 40px);
   font-weight: 500;
@@ -62,8 +62,8 @@
   overflow: hidden;
   display: grid;
   place-items: center;
-  width: 52px;
-  height: 52px;
+  width: 56px;
+  height: 56px;
   border: 1px solid var(--orange);
   border-radius: 50%;
   color: var(--orange);
@@ -94,7 +94,7 @@
 
 .ft-cols {
   display: flex;
-  gap: clamp(40px, 7vw, 110px);
+  gap: clamp(40px, 7vw, 112px);
 }
 .ft-cols h3 {
   font-family: var(--font-body);
@@ -105,16 +105,16 @@
 }
 .ft-cols ul {
   list-style: none;
-  margin: 18px 0 0;
+  margin: 16px 0 0;
   padding: 0;
   display: grid;
-  gap: 10px;
+  gap: 8px;
 }
 /* Links slide up and swap to an orange copy on hover */
 .ft-cols a {
   position: relative;
   display: inline-block;
-  font-size: 17px;
+  font-size: 14px;
 }
 .ft-cols a span {
   display: block;
@@ -129,9 +129,9 @@
 .ft-skyline {
   display: flex;
   align-items: flex-end;
-  gap: clamp(6px, 1vw, 14px);
-  height: clamp(150px, 20vw, 260px);
-  margin-top: clamp(50px, 7vw, 100px);
+  gap: clamp(6px, 1vw, 16px);
+  height: clamp(152px, 20vw, 264px);
+  margin-top: clamp(48px, 7vw, 104px);
   touch-action: pan-y;
 }
 .ft-pillar {
@@ -145,7 +145,7 @@
   justify-content: space-between;
   align-items: center;
   gap: 16px;
-  padding-block: 22px;
+  padding-block: 24px;
   border-top: 1px solid var(--ink-line);
   color: var(--muted-on-dark);
   font-size: 13px;
@@ -153,7 +153,7 @@
 .ft-time {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   font-family: var(--font-body);
   font-size: 12px;
   letter-spacing: 0;
@@ -206,9 +206,9 @@
 .ft-copy {
   display: inline-flex;
   align-items: center;
-  margin: 18px 0 0;
+  margin: 16px 0 0;
   height: 40px;
-  padding: 0 18px;
+  padding: 0 16px;
   border: 1.5px solid #ffffff;
   border-radius: 999px;
   background: transparent;
@@ -232,8 +232,8 @@
 
 .ft-blurb {
   max-width: 340px;
-  margin: 20px 0 0;
+  margin: 24px 0 0;
   color: #ffffff;
-  font-size: 16px;
+  font-size: 14px;
   line-height: 1.5;
 }

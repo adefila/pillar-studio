@@ -54,7 +54,7 @@ const projects = [
   .work {
     background: var(--cream);
     color: var(--text-on-light);
-    padding-block: clamp(30px, 4vw, 60px) clamp(80px, 10vw, 140px);
+    padding-block: clamp(32px, 4vw, 64px) clamp(80px, 10vw, 144px);
   }
   .head {
     display: flex;
@@ -71,7 +71,7 @@ const projects = [
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    font-size: 15px;
+    font-size: 14px;
     font-weight: 500;
   }
   .more svg {
@@ -84,7 +84,7 @@ const projects = [
     margin-top: clamp(32px, 4vw, 56px);
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: clamp(36px, 4vw, 56px) clamp(16px, 2vw, 28px);
+    gap: clamp(40px, 4vw, 56px) clamp(16px, 2vw, 32px);
   }
 
   .card {
@@ -103,19 +103,19 @@ const projects = [
     position: relative;
     aspect-ratio: 4 / 3;
     overflow: hidden;
-    border-radius: 12px;
+    border-radius: 8px;
     background: var(--bg);
     transition: border-radius 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
   }
   .card:hover .panel {
-    border-radius: 12px 24px 44px 24px;
+    border-radius: 8px 24px 44px 24px;
   }
   .chip {
     position: absolute;
     z-index: 2;
-    top: 20px;
-    left: 20px;
-    padding: 8px 14px;
+    top: 24px;
+    left: 24px;
+    padding: 8px 16px;
     border-radius: 999px;
     background: var(--cream);
     color: var(--ink);
@@ -133,7 +133,7 @@ const projects = [
   .browser {
     height: 100%;
     overflow: hidden;
-    border-radius: 12px 14px 0 0;
+    border-radius: 8px 14px 0 0;
     background: var(--win);
     transform: rotate(-2.5deg);
     transform-origin: 20% 100%;
@@ -149,7 +149,7 @@ const projects = [
   .bar {
     display: flex;
     gap: 6px;
-    padding: 12px 14px;
+    padding: 16px 16px;
     border-bottom: 1px solid color-mix(in srgb, var(--bar) 12%, transparent);
   }
   .bar b {
@@ -160,23 +160,23 @@ const projects = [
   }
   .page {
     position: relative;
-    padding: 18px;
+    padding: 16px;
   }
   .nav {
     display: flex;
-    gap: 10px;
+    gap: 8px;
     align-items: center;
-    margin-bottom: 26px;
+    margin-bottom: 24px;
   }
   .nav i {
-    width: 34px;
+    width: 32px;
     height: 6px;
     border-radius: 3px;
     background: color-mix(in srgb, var(--bar) 20%, transparent);
   }
   .nav i.logo {
-    width: 22px;
-    height: 22px;
+    width: 24px;
+    height: 24px;
     margin-right: auto;
     border-radius: 6px;
     background: var(--accent);
@@ -185,7 +185,7 @@ const projects = [
     height: 24px;
     border-radius: 7px;
     background: var(--bar);
-    margin-bottom: 10px;
+    margin-bottom: 8px;
   }
   .h1 { width: 64%; }
   .h2 { width: 44%; margin-bottom: 18px; }
@@ -198,9 +198,9 @@ const projects = [
   }
   .p.short { width: 36%; }
   .cta {
-    margin-top: 18px;
-    width: 92px;
-    height: 28px;
+    margin-top: 16px;
+    width: 96px;
+    height: 32px;
     border-radius: 999px;
     background: var(--accent);
   }
@@ -214,7 +214,7 @@ const projects = [
     background: var(--accent);
   }
   .card:nth-child(2) .blob { border-radius: 28% 72% 40% 60%; }
-  .card:nth-child(3) .blob { border-radius: 12px; }
+  .card:nth-child(3) .blob { border-radius: 8px; }
   .card:nth-child(4) .blob { border-radius: 50% 50% 0 0; }
 
   .meta {
@@ -222,7 +222,7 @@ const projects = [
     justify-content: space-between;
     align-items: baseline;
     gap: 16px;
-    padding-top: 18px;
+    padding-top: 16px;
   }
   .meta h3 {
     font-size: 20px;
@@ -233,7 +233,7 @@ const projects = [
     margin: 0;
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
     color: var(--muted-on-light);
     font-size: 14px;
   }

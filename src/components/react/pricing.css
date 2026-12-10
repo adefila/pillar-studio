@@ -1,7 +1,7 @@
 .pricing {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: clamp(14px, 1.6vw, 22px);
+  gap: clamp(16px, 1.6vw, 24px);
   align-items: stretch;
 }
 
@@ -9,7 +9,7 @@
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  border-radius: 12px;
+  border-radius: 8px;
   will-change: transform;
 }
 
@@ -17,13 +17,13 @@
   position: relative;
   overflow: hidden;
   margin: 8px 8px 0;
-  border-radius: 12px;
+  border-radius: 8px;
 }
 .plan-time {
   position: absolute;
-  left: 12px;
-  top: 12px;
-  padding: 7px 13px;
+  left: 16px;
+  top: 16px;
+  padding: 7px 16px;
   border-radius: 999px;
   background: var(--cream);
   color: var(--ink);
@@ -33,7 +33,7 @@
 .plan-body {
   display: flex;
   flex-direction: column;
-  padding: clamp(18px, 2vw, 28px);
+  padding: clamp(16px, 2vw, 32px);
   flex: 1;
 }
 .plan h3 {
@@ -61,8 +61,8 @@
 .plan-figure {
   display: flex;
   flex-direction: column;
-  margin-top: 22px;
-  padding-bottom: 22px;
+  margin-top: 24px;
+  padding-bottom: 24px;
   border-bottom: 1px solid color-mix(in srgb, currentColor 22%, transparent);
 }
 .plan-pre {
@@ -75,20 +75,20 @@
   opacity: 0.75;
 }
 .plan-blurb {
-  margin: 22px 0 0;
-  font-size: 16px;
+  margin: 24px 0 0;
+  font-size: 14px;
   line-height: 1.35;
 }
 .plan ul {
   list-style: none;
-  margin: 18px 0 28px;
+  margin: 16px 0 32px;
   padding: 0;
 }
 .plan li {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding-block: 11px;
+  gap: 8px;
+  padding-block: 8px;
   border-top: 1px solid color-mix(in srgb, currentColor 22%, transparent);
   font-size: 14px;
 }
@@ -106,15 +106,15 @@
   display: flex;
   align-items: center;
   gap: 16px;
-  height: 52px;
-  padding: 0 6px 0 26px;
+  height: 56px;
+  padding: 0 6px 0 24px;
   border-radius: 999px;
   background: var(--cta-bg);
   color: var(--cta-fg);
   border: 0;
   outline: 0;
   box-shadow: none;
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 500;
   transition: color 0.35s;
 }
@@ -126,7 +126,7 @@
   top: 50%;
   width: 40px;
   height: 40px;
-  margin-top: -20px;
+  margin-top: -24px;
   border-radius: 50%;
   background: var(--cta-dot);
   transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1), background 0.5s;
