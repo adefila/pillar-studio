@@ -1,0 +1,90 @@
+---
+// Flat artwork drawn from the brand palette. No gradients, no photos: just shapes.
+interface Props {
+  variant: 'pillars' | 'arches' | 'blocks' | 'steps' | 'rings';
+  tone?: 'orange' | 'ink' | 'sand' | 'rust' | 'cream';
+}
+const { variant, tone = 'orange' } = Astro.props;
+
+// [background, main, contrast, accent]
+const tones = {
+  orange: ['#de542d', '#14110f', '#f7f5f2', '#b9411f'],
+  ink: ['#14110f', '#de542d', '#f7f5f2', '#34302c'],
+  sand: ['#e6e0d6', '#de542d', '#14110f', '#f7f5f2'],
+  rust: ['#b9411f', '#f7f5f2', '#14110f', '#de542d'],
+  cream: ['#f7f5f2', '#de542d', '#14110f', '#e6e0d6'],
+} as const;
+const [bg, c1, c2, c3] = tones[tone];
+
+const pillar = (x: number, h: number, w = 52) =>
+  `M${x} 300V${300 - h + w / 2}a${w / 2} ${w / 2} 0 0 1 ${w} 0V300Z`;
+const arch = (r: number) => `M${200 - r} 300A${r} ${r} 0 0 1 ${200 + r} 300Z`;
+---
+
+<svg class="art" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <rect width="400" height="300" fill={bg}></rect>
+
+  {variant === 'pillars' && (
+    <>
+      <circle cx="296" cy="84" r="42" fill={c2}></circle>
+      <path d={pillar(36, 140)} fill={c1}></path>
+      <path d={pillar(108, 220)} fill={c3}></path>
+      <path d={pillar(180, 170)} fill={c1}></path>
+      <path d={pillar(252, 110)} fill={c3}></path>
+      <path d={pillar(324, 190)} fill={c2}></path>
+    </>
+  )}
+
+  {variant === 'arches' && (
+    <>
+      <path d={arch(190)} fill={c1}></path>
+      <path d={arch(145)} fill={c3}></path>
+      <path d={arch(100)} fill={c2}></path>
+      <path d={arch(55)} fill={c1}></path>
+    </>
+  )}
+
+  {variant === 'blocks' && (
+    <>
+      <rect x="0" y="0" width="200" height="100" rx="50" fill={c1}></rect>
+      <circle cx="300" cy="50" r="50" fill={c2}></circle>
+      <rect x="0" y="100" width="100" height="100" fill={c2}></rect>
+      <rect x="100" y="100" width="100" height="100" fill={c3}></rect>
+      <path d="M200 200V100a100 100 0 0 1 100 100Z" fill={c1}></path>
+      <circle cx="350" cy="150" r="50" fill={c3}></circle>
+      <circle cx="50" cy="250" r="50" fill={c3}></circle>
+      <rect x="100" y="200" width="200" height="100" rx="50" fill={c2}></rect>
+      <path d="M300 300V200a100 100 0 0 1 100 100Z" fill={c1}></path>
+    </>
+  )}
+
+  {variant === 'steps' && (
+    <>
+      <circle cx="74" cy="72" r="28" fill={c2}></circle>
+      <rect x="30" y="220" width="70" height="100" rx="16" fill={c1}></rect>
+      <rect x="125" y="170" width="70" height="150" rx="16" fill={c2}></rect>
+      <rect x="220" y="110" width="70" height="210" rx="16" fill={c3}></rect>
+      <rect x="315" y="50" width="70" height="270" rx="16" fill={c1}></rect>
+    </>
+  )}
+
+  {variant === 'rings' && (
+    <>
+      <circle cx="270" cy="150" r="140" fill={c1}></circle>
+      <circle cx="270" cy="150" r="100" fill={c2}></circle>
+      <circle cx="270" cy="150" r="62" fill={c3}></circle>
+      <circle cx="270" cy="150" r="26" fill={c1}></circle>
+      <circle cx="60" cy="236" r="26" fill={c2}></circle>
+    </>
+  )}
+</svg>
+
+<style>
+  .art {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+</style>

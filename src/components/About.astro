@@ -1,0 +1,178 @@
+---
+import Art from './Art.astro';
+// Placeholder copy and numbers: replace with the real story.
+const stats = [
+  { value: '40+', label: 'Sites launched' },
+  { value: '3 wks', label: 'Typical turnaround' },
+  { value: '98', label: 'Average Lighthouse score' },
+];
+---
+
+<section class="about" id="about">
+  <div class="container">
+    <p class="statement" data-fill>
+      Most websites look worse than the business behind them. We close that gap with one clear
+      idea, a fast build and a site that gets people to call.
+    </p>
+
+    <div class="tiles">
+      <div class="tile t1"><canvas data-glass="/photos/about-1.jpg" role="img" aria-label="Stone columns in a colonnade"></canvas></div>
+      <div class="tile t2"><canvas data-glass="/photos/about-2.jpg" role="img" aria-label="Rows of pillars in a stone building"></canvas></div>
+      <div class="tile t3"><canvas data-glass="/photos/about-3.jpg" role="img" aria-label="Terracotta concrete building"></canvas></div>
+    </div>
+
+    <div class="row">
+      <div class="copy">
+        <p>
+          Pillar Studio is a small web design agency. We pair strategy, brand and clean code, so
+          your site does the explaining before you get on the call.
+        </p>
+        <a href="#contact" class="btn btn-cream btn-on-light">
+          About the studio
+          <span class="arr">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg>
+          </span>
+        </a>
+      </div>
+
+      <dl class="stats">
+        {stats.map((s) => (
+          <div class="stat">
+            <dd><strong class="wide">{s.value}</strong></dd>
+            <dt>{s.label}</dt>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </div>
+</section>
+
+<style>
+  .about {
+    background: var(--cream);
+    color: var(--text-on-light);
+    padding-block: clamp(90px, 12vw, 180px) clamp(70px, 9vw, 130px);
+  }
+  .statement {
+    margin: 0;
+    max-width: 980px;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(26px, 3.4vw, 52px);
+    line-height: 1;
+    letter-spacing: -0.045em;
+    text-wrap: balance;
+  }
+  /* Words are wrapped by the script below and fill in as you scroll */
+  .statement :global(.w) {
+    transition: color 0.35s ease;
+  }
+  .statement.js-fill :global(.w) {
+    color: #cdc7be;
+  }
+  .statement.js-fill :global(.w.on) {
+    color: var(--ink);
+  }
+  .statement.js-fill :global(.w.on.hot) {
+    color: var(--orange);
+  }
+  .tiles {
+    margin-top: clamp(40px, 5vw, 72px);
+    display: grid;
+    grid-template-columns: 1.3fr 1fr 1fr;
+    gap: clamp(10px, 1.4vw, 18px);
+  }
+  .tile {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    border-radius: 28px;
+  }
+  .tile canvas { display: block; width: 100%; height: 100%; }
+  .t2 { margin-top: clamp(24px, 4vw, 64px); }
+  .t3 { margin-top: clamp(48px, 8vw, 128px); }
+  @media (max-width: 640px) {
+    .tiles { grid-template-columns: 1fr 1fr; }
+    .t1 { grid-column: 1 / 3; aspect-ratio: 16 / 10; }
+    .t2, .t3 { margin-top: 0; }
+  }
+  .row {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    gap: clamp(40px, 8vw, 120px);
+    margin-top: clamp(60px, 8vw, 120px);
+    align-items: end;
+  }
+  .copy p {
+    margin: 0 0 32px;
+    max-width: 400px;
+    color: var(--muted-on-light);
+  }
+  .stats {
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .stat {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+    gap: 10px;
+    padding-left: clamp(16px, 2.4vw, 32px);
+    border-left: 1px solid #d3cdc4;
+  }
+  .stat dd {
+    margin: 0;
+  }
+  .stat strong {
+    font-size: clamp(26px, 3.4vw, 54px);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .stat dt {
+    color: var(--muted-on-light);
+    font-size: 14px;
+  }
+  @media (max-width: 860px) {
+    .row { grid-template-columns: 1fr; }
+    .stats { grid-template-columns: 1fr 1fr 1fr; }
+  }
+  @media (max-width: 560px) {
+    .stats { grid-template-columns: 1fr; gap: 28px; }
+    .stat { padding-block: 4px; }
+  }
+</style>
+
+<script>
+  // Scroll-fill statement: each word darkens as the section passes through the viewport (Motion scroll()).
+  import { scroll } from 'motion';
+  import { glassImage } from '../scripts/glass';
+  document.querySelectorAll<HTMLCanvasElement>('.about canvas[data-glass]').forEach((c) => glassImage(c));
+  const el = document.querySelector<HTMLElement>('[data-fill]');
+  if (el && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const hot = ['close that gap', 'one clear idea'];
+    const words = el.textContent!.trim().replace(/\s+/g, ' ').split(' ');
+    const hotIdx = new Set<number>();
+    for (const phrase of hot) {
+      const n = phrase.split(' ').length;
+      for (let i = 0; i <= words.length - n; i++) {
+        if (words.slice(i, i + n).join(' ').replace(/[.,]/g, '') === phrase) {
+          for (let k = 0; k < n; k++) hotIdx.add(i + k);
+        }
+      }
+    }
+    el.innerHTML = words
+      .map((w, i) => `<span class="w${hotIdx.has(i) ? ' hot' : ''}">${w}</span>`)
+      .join(' ');
+    el.classList.add('js-fill');
+    const spans = [...el.querySelectorAll<HTMLElement>('.w')];
+
+    scroll(
+      (p: number) => {
+        const on = Math.round(p * spans.length);
+        spans.forEach((s, i) => s.classList.toggle('on', i < on));
+      },
+      { target: el, offset: ['start 0.85', 'end 0.5'] }
+    );
+  }
+</script>

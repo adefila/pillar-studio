@@ -1,0 +1,43 @@
+---
+import Pricing from './react/Pricing.tsx';
+---
+
+<section class="ways" id="ways">
+  <div class="container">
+    <div class="head">
+      <h2 class="wide">Ways to work</h2>
+      <p>Fixed prices after the first call. No hourly billing and no surprise invoices.</p>
+    </div>
+
+    <div class="body">
+      <Pricing client:visible />
+    </div>
+  </div>
+</section>
+
+<style>
+  .ways {
+    background: var(--cream);
+    color: var(--text-on-light);
+    padding-top: clamp(90px, 11vw, 160px);
+    padding-bottom: clamp(56px, 6vw, 90px);
+  }
+  .head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 32px;
+    flex-wrap: wrap;
+  }
+  h2 {
+    font-size: 48px;
+  }
+  .head p {
+    margin: 0 0 6px;
+    max-width: 300px;
+    color: var(--muted-on-light);
+  }
+  .body {
+    margin-top: clamp(40px, 6vw, 72px);
+  }
+</style>

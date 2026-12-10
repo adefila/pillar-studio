@@ -1,0 +1,477 @@
+---
+// Placeholder email: replace with the real address.
+const email = 'hello@pillarstudio.com';
+// Set PUBLIC_FORM_ENDPOINT in .env to a form service URL (Formspree, Web3Forms, etc).
+// Without it, the form opens the visitor's email app with the message filled in.
+const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT ?? '';
+const types = ['New website', 'Redesign', 'Branding', 'Not sure yet'];
+---
+
+<section class="cta" id="contact">
+  <div class="container inner">
+    <div class="copy">
+      <h2 class="big wide">Tell us what you're building</h2>
+      <p>Tell us about your project. We reply within one working day.</p>
+      <a href={`mailto:${email}`} class="mail">{email}</a>
+    </div>
+
+    <form id="contact-form" data-endpoint={endpoint} data-email={email} novalidate>
+      <div class="field">
+        <label class="box">
+          <span class="stack">
+            <span class="lab">Your name</span>
+            <input id="name" name="name" type="text" autocomplete="name" placeholder="Jane Cooper" required />
+          </span>
+        </label>
+        <small class="err" data-for="name"></small>
+      </div>
+
+      <div class="field">
+        <label class="box">
+          <span class="stack">
+            <span class="lab">Email address</span>
+            <input id="email" name="email" type="email" autocomplete="email" placeholder="jane@company.com" required />
+          </span>
+        </label>
+        <small class="err" data-for="email"></small>
+      </div>
+
+      <div class="field dd" data-dd>
+        <button type="button" class="box dd-btn" id="type-btn" aria-haspopup="listbox" aria-expanded="false" aria-controls="type-list" aria-labelledby="type-lab type-val">
+          <span class="stack">
+            <span class="lab" id="type-lab">What do you need?</span>
+            <span class="val" id="type-val">{types[0]}</span>
+          </span>
+          <svg class="chev" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+        </button>
+        <ul class="list" id="type-list" role="listbox" aria-labelledby="type-lab" tabindex="-1" hidden>
+          {types.map((t, i) => (
+            <li role="option" id={`type-opt-${i}`} data-value={t} aria-selected={i === 0 ? 'true' : 'false'}>
+              <span>{t}</span>
+              <svg class="tick" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10" /></svg>
+            </li>
+          ))}
+        </ul>
+        <input type="hidden" name="type" value={types[0]} />
+      </div>
+
+      <div class="field">
+        <label class="box tall">
+          <span class="stack">
+            <span class="lab">Project details</span>
+            <textarea id="message" name="message" rows="4" placeholder="What are you building, and by when?" required></textarea>
+          </span>
+        </label>
+        <small class="err" data-for="message"></small>
+      </div>
+
+      <!-- Honeypot: hidden from people, bots fill it in -->
+      <input class="hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+      <button type="submit" class="btn btn-dark">
+        Send message
+        <span class="arr">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg>
+        </span>
+      </button>
+      <p class="status" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+
+<style>
+  .cta {
+    position: relative;
+    color: #ffffff;
+    padding-block: 0 clamp(60px, 7vw, 100px);
+  }
+  .inner {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: 40px clamp(40px, 7vw, 110px);
+    align-items: start;
+  }
+  h2.big {
+    font-size: 48px;
+    margin: 0;
+    color: #ffffff;
+  }
+  .copy p {
+    margin: 24px 0 0;
+    max-width: 400px;
+    color: #ffffff;
+  }
+  .mail {
+    display: inline-block;
+    margin-top: 28px;
+    border-bottom: 1px solid #ffffff;
+    padding-bottom: 2px;
+    color: #ffffff;
+    transition: color 0.25s, border-color 0.25s;
+  }
+  .mail:hover {
+    color: var(--orange);
+    border-color: var(--orange);
+  }
+
+  /* The form: an orange card holding ink fields, like the rest of the site */
+  form {
+    display: grid;
+    gap: 12px;
+    color: #ffffff;
+  }
+  .field {
+    position: relative;
+    display: grid;
+    gap: 6px;
+    min-width: 0;
+  }
+  .box {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    min-height: 76px;
+    padding: 12px 26px;
+    border: 1.5px solid rgba(255, 255, 255, 0.35);
+    border-radius: 26px;
+    background: rgba(20, 17, 15, 0.82);
+    color: #ffffff;
+    font: inherit;
+    text-align: left;
+    cursor: text;
+    transition: border-color 0.25s, background 0.25s;
+  }
+  .box.tall {
+    align-items: flex-start;
+    padding-top: 16px;
+  }
+  .box:hover {
+    background: var(--ink);
+    border-color: #ffffff;
+  }
+  .box:focus-within,
+  .dd-btn[aria-expanded='true'] {
+    background: var(--ink);
+    border-color: var(--orange);
+    box-shadow: 0 0 0 1.5px var(--orange);
+  }
+  .chip {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--orange);
+    color: var(--ink);
+    transition: background 0.25s, transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .box:focus-within .chip,
+  .dd-btn[aria-expanded='true'] .chip {
+    background: #ffffff;
+    transform: rotate(-10deg);
+  }
+  .stack {
+    display: grid;
+    flex: 1;
+    gap: 2px;
+    min-width: 0;
+  }
+  .lab {
+    font-size: 13px;
+    font-weight: 500;
+    color: #ffffff;
+  }
+  input[type='text'],
+  input[type='email'],
+  textarea {
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #ffffff;
+    font: inherit;
+    font-size: 17px;
+    font-weight: 500;
+    resize: none;
+  }
+  input::placeholder,
+  textarea::placeholder {
+    color: #ffffff;
+    opacity: 0.55;
+    font-weight: 400;
+  }
+  input:focus,
+  textarea:focus {
+    outline: none;
+  }
+  textarea {
+    min-height: 96px;
+  }
+  .dd-btn {
+    cursor: pointer;
+  }
+  .val {
+    font-size: 17px;
+    font-weight: 500;
+    color: #ffffff;
+  }
+  .chev {
+    flex: none;
+    color: #ffffff;
+    transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .dd-btn[aria-expanded='true'] .chev {
+    transform: rotate(180deg);
+  }
+  .list {
+    position: absolute;
+    z-index: 20;
+    left: 0;
+    right: 0;
+    top: calc(100% + 8px);
+    margin: 0;
+    padding: 8px;
+    list-style: none;
+    border: 1.5px solid var(--orange);
+    border-radius: 26px;
+    background: var(--ink);
+    color: #ffffff;
+    animation: dd-in 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .list[hidden] {
+    display: none;
+  }
+  @keyframes dd-in {
+    from { opacity: 0; transform: translateY(-6px) scale(0.98); }
+  }
+  .list li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 18px;
+    border-radius: 20px;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+  }
+  .list li .tick {
+    opacity: 0;
+    color: var(--orange);
+  }
+  .list li[aria-selected='true'] .tick {
+    opacity: 1;
+  }
+  .list li:hover,
+  .list li.active {
+    background: var(--cream);
+    color: var(--ink);
+  }
+  .err {
+    padding-left: 18px;
+    font-size: 13px;
+    font-weight: 500;
+    color: #ffffff;
+  }
+  .err:empty {
+    display: none;
+  }
+  .hp {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+  }
+  .btn-dark {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    justify-self: stretch;
+    justify-content: space-between;
+    gap: 14px;
+    height: 68px;
+    margin-top: 4px;
+    border: 0;
+    padding: 0 8px 0 28px;
+    font-size: 16px;
+    font-weight: 500;
+    background: var(--orange);
+    color: var(--ink);
+    transition: color 0.35s;
+  }
+  .btn-dark .arr {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--ink);
+    color: #ffffff;
+    transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .btn-dark::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    right: 8px;
+    top: 50%;
+    width: 48px;
+    height: 48px;
+    margin-top: -24px;
+    border-radius: 50%;
+    background: var(--ink);
+    transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .btn-dark:hover::before,
+  .btn-dark:focus-visible::before {
+    transform: scale(12);
+  }
+  .btn-dark:hover,
+  .btn-dark:focus-visible {
+    color: #ffffff;
+  }
+  .btn-dark:hover {
+    background: var(--ink);
+    transition: color 0.35s, background 0s 0.45s;
+  }
+  .btn-dark:hover .arr {
+    transform: rotate(45deg);
+    background: var(--orange);
+    color: var(--ink);
+  }
+  .btn-dark:disabled {
+    opacity: 0.6;
+    cursor: progress;
+  }
+  .status {
+    margin: 0;
+    min-height: 0;
+    padding: 0 18px 6px;
+    font-size: 15px;
+    font-weight: 500;
+  }
+  .status:empty {
+    display: none;
+  }
+  @media (max-width: 900px) {
+    .inner { grid-template-columns: 1fr; }
+  }
+</style>
+
+<script>
+  const dd = document.querySelector<HTMLElement>('[data-dd]');
+  if (dd) {
+    const btn = dd.querySelector<HTMLButtonElement>('.dd-btn')!;
+    const list = dd.querySelector<HTMLElement>('.list')!;
+    const val = dd.querySelector<HTMLElement>('.val')!;
+    const input = dd.querySelector<HTMLInputElement>('input[name="type"]')!;
+    const opts = Array.from(list.querySelectorAll<HTMLElement>('[role="option"]'));
+    let active = 0;
+    const setActive = (i: number) => {
+      active = (i + opts.length) % opts.length;
+      opts.forEach((o, k) => o.classList.toggle('active', k === active));
+      list.setAttribute('aria-activedescendant', opts[active].id);
+    };
+    const open = () => {
+      list.hidden = false;
+      btn.setAttribute('aria-expanded', 'true');
+      setActive(opts.findIndex((o) => o.getAttribute('aria-selected') === 'true'));
+      list.focus();
+    };
+    const close = (focus = true) => {
+      list.hidden = true;
+      btn.setAttribute('aria-expanded', 'false');
+      if (focus) btn.focus();
+    };
+    const pick = (i: number) => {
+      opts.forEach((o, k) => o.setAttribute('aria-selected', String(k === i)));
+      input.value = opts[i].dataset.value ?? '';
+      val.textContent = input.value;
+      close();
+    };
+    btn.addEventListener('click', () => (list.hidden ? open() : close()));
+    btn.addEventListener('keydown', (e) => {
+      if (['ArrowDown', 'ArrowUp'].includes(e.key)) {
+        e.preventDefault();
+        open();
+      }
+    });
+    list.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown') { e.preventDefault(); setActive(active + 1); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); setActive(active - 1); }
+      else if (e.key === 'Home') { e.preventDefault(); setActive(0); }
+      else if (e.key === 'End') { e.preventDefault(); setActive(opts.length - 1); }
+      else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(active); }
+      else if (e.key === 'Escape') { e.preventDefault(); close(); }
+      else if (e.key === 'Tab') close(false);
+    });
+    opts.forEach((o, i) => {
+      o.addEventListener('click', () => pick(i));
+      o.addEventListener('mousemove', () => setActive(i));
+    });
+    document.addEventListener('click', (e) => {
+      if (!list.hidden && !dd.contains(e.target as Node)) close(false);
+    });
+  }
+
+  const form = document.getElementById('contact-form') as HTMLFormElement | null;
+  if (form) {
+    const status = form.querySelector('.status') as HTMLElement;
+    const button = form.querySelector('button') as HTMLButtonElement;
+    const rules: Record<string, (v: string) => string> = {
+      name: (v) => (v.trim() ? '' : 'Please add your name.'),
+      email: (v) => (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()) ? '' : 'Please enter a valid email.'),
+      message: (v) => (v.trim().length >= 10 ? '' : 'Tell us a little more (10+ characters).'),
+    };
+
+    const check = (data: FormData) => {
+      let ok = true;
+      for (const [field, rule] of Object.entries(rules)) {
+        const msg = rule(String(data.get(field) ?? ''));
+        const el = form.querySelector(`[data-for="${field}"]`) as HTMLElement;
+        el.textContent = msg;
+        form.querySelector<HTMLElement>(`[name="${field}"]`)?.setAttribute('aria-invalid', msg ? 'true' : 'false');
+        if (msg) ok = false;
+      }
+      return ok;
+    };
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      status.textContent = '';
+      const data = new FormData(form);
+      if (data.get('company')) return; // honeypot tripped
+      if (!check(data)) return;
+
+      const endpoint = form.dataset.endpoint;
+      const payload = Object.fromEntries(data) as Record<string, string>;
+      delete payload.company;
+
+      if (!endpoint) {
+        const body = `${payload.message}\n\nProject: ${payload.type}\nFrom: ${payload.name} (${payload.email})`;
+        location.href = `mailto:${form.dataset.email}?subject=${encodeURIComponent('Project enquiry from ' + payload.name)}&body=${encodeURIComponent(body)}`;
+        status.textContent = 'Opening your email app with the message filled in.';
+        return;
+      }
+
+      button.disabled = true;
+      status.textContent = 'Sending...';
+      try {
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        if (!res.ok) throw new Error(String(res.status));
+        form.reset();
+        status.textContent = 'Thanks. We will reply within one working day.';
+      } catch {
+        status.textContent = `Something went wrong. Please email ${form.dataset.email} instead.`;
+      } finally {
+        button.disabled = false;
+      }
+    });
+  }
+</script>

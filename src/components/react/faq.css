@@ -1,0 +1,112 @@
+.faq-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.faq-tab {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 46px;
+  padding: 0 20px;
+  border: 1px solid var(--ink-line);
+  border-radius: 999px;
+  background: none;
+  color: #ffffff;
+  font: inherit;
+  font-size: 15px;
+  cursor: pointer;
+  transition: color 0.3s, border-color 0.3s;
+}
+.faq-tab:hover {
+  border-color: #ffffff;
+}
+.faq-tab.is-active {
+  color: var(--ink);
+  border-color: transparent;
+}
+/* The cream pill slides from tab to tab (shared layout animation) */
+.faq-tab-pill {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 999px;
+  background: var(--cream);
+}
+.faq-tab-count {
+  display: grid;
+  place-items: center;
+  min-width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: var(--ink-line);
+  color: #ffffff;
+  font-family: var(--font-body);
+  font-size: 13px;
+  transition: background 0.3s, color 0.3s;
+}
+.faq-tab.is-active .faq-tab-count {
+  background: var(--orange);
+  color: var(--ink);
+}
+
+.faq-panel {
+  margin-top: clamp(24px, 3vw, 40px);
+}
+.faq-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--ink-line);
+}
+.faq-item {
+  border-bottom: 1px solid var(--ink-line);
+}
+.faq-q {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  padding: 26px 0;
+  background: none;
+  border: 0;
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-size: clamp(19px, 2vw, 26px);
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  text-align: left;
+  cursor: pointer;
+  transition: color 0.25s;
+}
+.faq-q:hover,
+.faq-item.is-open .faq-q {
+  color: var(--orange);
+}
+.faq-icon {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--orange);
+  border-radius: 50%;
+  color: var(--orange);
+}
+.faq-item.is-open .faq-icon {
+  color: #ffffff;
+}
+.faq-a {
+  overflow: hidden;
+}
+.faq-a p {
+  margin: 0;
+  padding: 0 64px 28px 0;
+  max-width: 640px;
+  color: var(--muted-on-dark);
+  font-size: 16px;
+  line-height: 1.55;
+}

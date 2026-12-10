@@ -1,0 +1,44 @@
+---
+import FaqTabs from './react/FaqTabs.tsx';
+---
+
+<section class="faq" id="faq">
+  <div class="container grid">
+    <div class="side">
+      <h2 class="wide">Good to know</h2>
+      <p>Pick a topic. Anything else? Send us a note and a real person replies within a working day.</p>
+    </div>
+
+    <FaqTabs client:visible />
+  </div>
+</section>
+
+<style>
+  .faq {
+    background: var(--ink);
+    color: var(--text-on-dark);
+    padding-block: clamp(90px, 11vw, 160px);
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: 0.8fr 1.5fr;
+    gap: clamp(40px, 7vw, 110px);
+    align-items: start;
+  }
+  h2 {
+    font-size: 48px;
+  }
+  .side {
+    position: sticky;
+    top: 120px;
+  }
+  .side p {
+    margin: 24px 0 0;
+    max-width: 280px;
+    color: var(--muted-on-dark);
+  }
+  @media (max-width: 860px) {
+    .grid { grid-template-columns: 1fr; }
+    .side { position: static; }
+  }
+</style>

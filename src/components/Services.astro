@@ -1,0 +1,101 @@
+---
+import ServicesPanels from './react/ServicesPanels.tsx';
+---
+
+<section class="services" id="services">
+  <div class="container">
+    <div class="head">
+      <h2 class="wide">What we do</h2>
+      <p>One small team, from first sketch to a site that keeps working. Hover a panel to open it.</p>
+    </div>
+
+    <div class="stage">
+      <ServicesPanels client:visible />
+    </div>
+
+    <a href="#contact" class="talk">
+      <span class="label">Not sure what you need? Book a free 20 minute call</span>
+      <span class="arr">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg>
+      </span>
+    </a>
+  </div>
+</section>
+
+<style>
+  .services {
+    background: var(--ink);
+    color: var(--text-on-dark);
+    padding-block: clamp(90px, 11vw, 160px);
+  }
+  .head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 32px;
+    flex-wrap: wrap;
+  }
+  h2 {
+    font-size: 48px;
+  }
+  .head p {
+    margin: 0 0 4px;
+    max-width: 300px;
+    color: var(--muted-on-dark);
+  }
+  .stage {
+    margin-top: clamp(40px, 5vw, 72px);
+  }
+
+  /* Pill with a circle that floods the whole button on hover */
+  .talk {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    margin-top: clamp(12px, 1.6vw, 20px);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 14px 14px 14px clamp(22px, 2.6vw, 36px);
+    border-radius: 999px;
+    background: var(--cream);
+    color: var(--ink);
+    font-size: clamp(15px, 1.5vw, 19px);
+    font-weight: 500;
+    transition: color 0.35s;
+  }
+  .talk:hover {
+    background: var(--orange);
+    transition: color 0.35s, background 0s 0.45s;
+  }
+  .talk::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    right: 14px;
+    top: 50%;
+    width: 48px;
+    height: 48px;
+    margin-top: -24px;
+    border-radius: 50%;
+    background: var(--orange);
+    transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .talk:hover::before {
+    transform: scale(52);
+  }
+  .talk .arr {
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    color: var(--cream);
+    transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), color 0.3s;
+  }
+  .talk:hover .arr {
+    transform: rotate(45deg);
+    color: var(--ink);
+  }
+</style>

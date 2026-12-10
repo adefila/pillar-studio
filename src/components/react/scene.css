@@ -1,0 +1,53 @@
+/* Motion for the illustrations. Everything respects reduced motion. */
+.sc-tile, .sc-pulse, .sc-bob, .sc-twinkle, .sc-type, .sc-ring, .sc-eq, .sc-rise, .sc-drift, .sc-cursor, .sc-slide {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.sc-tile { animation: sc-breathe 5s ease-in-out infinite; }
+@keyframes sc-breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(0.9); } }
+
+.sc-pulse { animation: sc-pulse 4s ease-in-out infinite; }
+@keyframes sc-pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.22); } }
+
+.sc-bob { animation: sc-bob 5s ease-in-out infinite; }
+.sc-bob.b2 { animation-delay: -1.7s; }
+.sc-bob.b3 { animation-duration: 8s; }
+@keyframes sc-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+
+.sc-twinkle { animation: sc-twinkle 3.2s ease-in-out infinite; }
+@keyframes sc-twinkle { 0%, 100% { opacity: 1; } 50% { opacity: 0.15; } }
+
+.sc-type { animation: sc-type 4.5s ease-in-out infinite; transform-origin: left center; }
+@keyframes sc-type { 0%, 100% { transform: scaleX(1); } 50% { transform: scaleX(0.55); } }
+
+.sc-march { animation: sc-march 1.2s linear infinite; }
+@keyframes sc-march { to { stroke-dashoffset: -22; } }
+
+.sc-cursor { animation: sc-cursor 6s ease-in-out infinite; }
+@keyframes sc-cursor {
+  0%, 100% { transform: translate(0, 0); }
+  35% { transform: translate(-150px, -150px); }
+  60% { transform: translate(110px, -110px); }
+}
+
+.sc-slide { animation: sc-slide 5s ease-in-out infinite; transform-origin: left center; }
+@keyframes sc-slide { 0%, 100% { transform: scaleX(1); } 50% { transform: scaleX(0.7); } }
+
+.sc-ring { animation: sc-ring 3.6s ease-out infinite; opacity: 0; }
+@keyframes sc-ring { 0% { transform: scale(0.8); opacity: 0.9; } 100% { transform: scale(3); opacity: 0; } }
+
+.sc-eq { animation: sc-eq 1.4s ease-in-out infinite; transform-origin: center bottom; }
+@keyframes sc-eq { 0%, 100% { transform: scaleY(0.35); } 50% { transform: scaleY(1); } }
+
+.sc-rise { animation: sc-rise 6s ease-in-out infinite; }
+@keyframes sc-rise { 0%, 100% { transform: translateY(70px); } 50% { transform: translateY(-14px); } }
+
+.sc-drift { animation: sc-drift 5s ease-in-out infinite; }
+@keyframes sc-drift {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  50% { transform: translateY(-26px) rotate(90deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [class^='sc-'], [class*=' sc-'] { animation: none !important; }
+}

@@ -1,0 +1,243 @@
+---
+---
+
+<section class="hero" id="top-hero">
+  <canvas class="glass" aria-hidden="true"></canvas>
+  <h1 class="sr">Pillar Studio, a web design agency</h1>
+
+  <div class="container info">
+    <div class="left">
+      <p>
+        Pillar Studio is a web design agency for companies that want to be remembered. We design
+        the site, build it fast and launch it as one system.
+      </p>
+      <div class="actions">
+        <a href="#contact" class="btn btn-cream">
+          Start a project
+          <span class="arr">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg>
+          </span>
+        </a>
+        <a href="#work" class="link">See the work</a>
+      </div>
+    </div>
+
+    <ul class="facts">
+      <li>40+ sites launched</li>
+      <li>Booking from January 2027</li>
+      <li>Remote, worldwide</li>
+    </ul>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    min-height: max(100svh, 640px);
+    background: var(--ink);
+    overflow: hidden;
+  }
+  .glass {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+  .sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .info {
+    position: absolute;
+    inset: auto 0 0 0;
+    left: 50%;
+    translate: -50% 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 32px;
+    padding-bottom: clamp(24px, 4vw, 48px);
+    pointer-events: none;
+  }
+  .info > * > *,
+  .info a {
+    pointer-events: auto;
+  }
+  .left p {
+    margin: 0;
+    max-width: 400px;
+    font-size: clamp(16px, 1.5vw, 20px);
+    line-height: 1.4;
+    color: #ffffff;
+  }
+  .actions {
+    margin-top: 28px;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+  .link {
+    font-weight: 500;
+    border-bottom: 1px solid transparent;
+  }
+  .link:hover {
+    border-bottom-color: #ffffff;
+  }
+  .facts {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 8px;
+    text-align: right;
+    font-size: 14px;
+    color: #ffffff;
+  }
+  @media (max-width: 760px) {
+    .info {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    .facts {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  // Reeded-glass effect: the scene (wordmark + P mark) is drawn once to an offscreen canvas,
+  // then re-drawn as thin vertical strips that each show a stretched slice. A lens near
+  // the pointer bends the strips. Flat colours only; the distortion does the work.
+  const hero = document.getElementById('top-hero') as HTMLElement | null;
+  const cv = hero?.querySelector<HTMLCanvasElement>('.glass');
+  if (hero && cv) {
+    const ctx = cv.getContext('2d')!;
+    const scene = document.createElement('canvas');
+    const sctx = scene.getContext('2d')!;
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const mark = new Image();
+    mark.src = '/brand/mark.png';
+    const photo = new Image();
+    let hasPhoto = false;
+    photo.onload = () => { hasPhoto = true; if (W) { drawScene(); } };
+    photo.src = '/photos/hero.jpg';
+
+    let W = 0, H = 0, dpr = 1, strip = 12;
+    let mx = 0, tx = 0, pointer = false, start = 0, running = true, raf = 0;
+
+    const css = getComputedStyle(document.documentElement);
+    const INK = css.getPropertyValue('--ink').trim() || '#14110f';
+    const CREAM = '#ffffff';
+    const ORANGE = css.getPropertyValue('--orange').trim() || '#de542d';
+
+    const drawScene = () => {
+      sctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      sctx.fillStyle = INK;
+      sctx.fillRect(0, 0, W, H);
+
+      if (hasPhoto) {
+        // Cover-fit photo with a flat dark wash so the wordmark stays readable
+        const r = Math.max(W / photo.naturalWidth, H / photo.naturalHeight);
+        const pw = photo.naturalWidth * r, ph = photo.naturalHeight * r;
+        sctx.drawImage(photo, (W - pw) / 2, (H - ph) / 2, pw, ph);
+        sctx.fillStyle = 'rgba(20, 17, 15, 0.5)';
+        sctx.fillRect(0, 0, W, H);
+      }
+
+      // P mark: large, centre-right, running off the bottom edge
+      const mobile = W < 760;
+      const mh = H * (mobile ? 0.46 : 0.78);
+      const mw = mh * (456 / 485);
+      const mxPos = W * (mobile ? 0.5 : W < 1100 ? 0.68 : 0.63) - mw / 2;
+      if (!hasPhoto) sctx.drawImage(mark, mxPos, H * (mobile ? 0.2 : 0.2), mw, mh);
+
+      // Wordmark spanning the full width
+      const pad = Math.max(20, W * 0.03);
+      const base = 100;
+      sctx.font = `800 ${base}px "Syne Variable", sans-serif`;
+      sctx.textBaseline = 'alphabetic';
+      const w100 = sctx.measureText('PILLAR').width;
+      const size = (base * (W - pad * 2)) / w100;
+      sctx.font = `800 ${size}px "Syne Variable", sans-serif`;
+      sctx.fillStyle = CREAM;
+      const top = mobile ? 84 : 96;
+      sctx.fillText('PILLAR', pad, top + size * 0.72);
+    };
+
+    const resize = () => {
+      dpr = Math.min(devicePixelRatio || 1, 2);
+      W = hero.clientWidth;
+      H = hero.clientHeight;
+      for (const c of [cv, scene]) {
+        c.width = Math.round(W * dpr);
+        c.height = Math.round(H * dpr);
+      }
+      strip = Math.max(10, Math.round(W / 72));
+      drawScene();
+      draw(performance.now());
+    };
+
+    const ease = (p: number) => 1 - Math.pow(1 - p, 3);
+
+    const draw = (t: number) => {
+      if (!pointer) tx = W * (0.5 + 0.28 * Math.sin(t / 3200));
+      mx += (tx - mx) * 0.08;
+
+      // Intro: heavy distortion that settles once the loader has lifted
+      if (!start && document.documentElement.classList.contains('ready')) start = t;
+      const k = reduce ? 1 : start ? ease(Math.min((t - start) / 2000, 1)) : 0;
+      const boost = 1 + 7 * (1 - k);
+
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.clearRect(0, 0, cv.width, cv.height);
+      // Each flute squeezes a wider slice of the scene into one narrow strip
+      const srcW = strip * 2.6;
+      for (let x = 0; x < W; x += strip) {
+        const c = x + strip / 2;
+        const d = (c - mx) / (W * 0.2);
+        const lens = Math.exp(-d * d);
+        const wave = Math.sin(c * 0.011 + t * 0.0007) * 4;
+        const shift = (wave + lens * (mx - c) * 0.4) * boost;
+        let sx = c - srcW / 2 + shift;
+        sx = Math.max(0, Math.min(W - srcW, sx));
+        ctx.drawImage(scene, sx * dpr, 0, srcW * dpr, H * dpr, x * dpr, 0, strip * dpr, H * dpr);
+      }
+    };
+
+    const loop = (t: number) => {
+      draw(t);
+      if (running && !reduce) raf = requestAnimationFrame(loop);
+    };
+
+    const init = async () => {
+      try {
+        await document.fonts.load('800 100px "Syne Variable"');
+      } catch {}
+      if (!mark.complete) await new Promise((r) => (mark.onload = r));
+      resize();
+      mx = tx = W / 2;
+      if (!reduce) raf = requestAnimationFrame(loop);
+    };
+    init();
+
+    addEventListener('resize', () => requestAnimationFrame(resize));
+    hero.addEventListener('pointermove', (e) => {
+      pointer = true;
+      tx = e.clientX - hero.getBoundingClientRect().left;
+    });
+    hero.addEventListener('pointerleave', () => (pointer = false));
+
+    // Pause when scrolled away
+    new IntersectionObserver(([e]) => {
+      running = e.isIntersecting;
+      if (running && !reduce) {
+        cancelAnimationFrame(raf);
+        raf = requestAnimationFrame(loop);
+      }
+    }).observe(hero);
+  }
+</script>

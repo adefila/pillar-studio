@@ -1,0 +1,231 @@
+.ft {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--ink);
+  color: #ffffff;
+  padding-top: clamp(80px, 9vw, 130px);
+}
+.ft-main {
+  margin-top: clamp(30px, 4vw, 60px);
+  padding-top: clamp(36px, 4vw, 56px);
+  border-top: 1px solid rgba(255, 255, 255, 0.25);
+  padding-bottom: clamp(40px, 5vw, 70px);
+  display: flex;
+  justify-content: space-between;
+  gap: 48px;
+  flex-wrap: wrap;
+}
+.ft-lead img {
+  width: auto;
+  height: 34px;
+}
+.ft-ask {
+  margin: clamp(32px, 4vw, 56px) 0 10px;
+  color: var(--muted-on-dark);
+}
+.ft-mail {
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  font-family: var(--font-display);
+  font-size: clamp(28px, 4vw, 40px);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+}
+.ft-mail span:first-child {
+  position: relative;
+  padding-bottom: 4px;
+  transition: color 0.3s;
+}
+.ft-mail span:first-child::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.ft-mail:hover span:first-child {
+  color: var(--orange);
+}
+.ft-mail:hover span:first-child::after {
+  transform: scaleX(1);
+}
+.ft-mail-arr {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border: 1px solid var(--orange);
+  border-radius: 50%;
+  color: var(--orange);
+  transition: color 0.35s;
+}
+.ft-mail-arr::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--orange);
+  transform: scale(0);
+  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.ft-mail-arr svg {
+  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.ft-mail:hover .ft-mail-arr {
+  color: #ffffff;
+}
+.ft-mail:hover .ft-mail-arr::before {
+  transform: scale(1.05);
+}
+.ft-mail:hover .ft-mail-arr svg {
+  transform: rotate(45deg);
+}
+
+.ft-cols {
+  display: flex;
+  gap: clamp(40px, 7vw, 110px);
+}
+.ft-cols h3 {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--muted-on-dark);
+}
+.ft-cols ul {
+  list-style: none;
+  margin: 18px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+/* Links slide up and swap to an orange copy on hover */
+.ft-cols a {
+  position: relative;
+  display: inline-block;
+  font-size: 17px;
+}
+.ft-cols a span {
+  display: block;
+  transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.ft-cols a:hover span {
+  color: var(--orange);
+  transform: translateX(6px);
+}
+
+/* Interactive skyline of pillars: they breathe, and rise towards the pointer */
+.ft-skyline {
+  display: flex;
+  align-items: flex-end;
+  gap: clamp(6px, 1vw, 14px);
+  height: clamp(150px, 20vw, 260px);
+  margin-top: clamp(50px, 7vw, 100px);
+  touch-action: pan-y;
+}
+.ft-pillar {
+  flex: 1;
+  background: var(--orange);
+  border-radius: 999px 999px 0 0;
+}
+
+.ft-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding-block: 22px;
+  border-top: 1px solid var(--ink-line);
+  color: var(--muted-on-dark);
+  font-size: 13px;
+}
+.ft-time {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-body);
+  font-size: 12px;
+  letter-spacing: 0;
+}
+.ft-live {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #4ade80;
+  animation: ft-pulse 2s ease-in-out infinite;
+}
+@keyframes ft-pulse {
+  50% { opacity: 0.35; }
+}
+.ft-top-btn {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.ft-top-btn:hover path:last-child {
+  stroke: var(--orange);
+}
+
+@media (max-width: 640px) {
+  .ft-bottom {
+    flex-wrap: wrap;
+  }
+}
+
+.ft-photo {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  filter: brightness(1.9) contrast(1.05);
+}
+/* Flat dark wash over the photo keeps white text readable */
+.ft-wash {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: rgba(20, 17, 15, 0.38);
+  pointer-events: none;
+}
+
+.ft-copy {
+  display: inline-flex;
+  align-items: center;
+  margin: 18px 0 0;
+  height: 40px;
+  padding: 0 18px;
+  border: 1.5px solid #ffffff;
+  border-radius: 999px;
+  background: transparent;
+  color: #ffffff;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.25s, color 0.25s;
+}
+.ft-copy:hover {
+  background: #ffffff;
+  color: var(--ink);
+}
+.ft-copied {
+  display: block;
+  min-height: 1.4em;
+  margin-top: 8px;
+  font-size: 13px;
+}

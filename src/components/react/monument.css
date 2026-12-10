@@ -1,0 +1,11 @@
+.mn-grow, .mn-slide, .mn-sun { transform-box: fill-box; }
+.mn-grow { transform-origin: 50% 100%; animation: mn-grow 6s ease-in-out infinite; }
+@keyframes mn-grow { 0%, 100% { transform: scaleY(0.78); } 50% { transform: scaleY(1); } }
+.mn-slide { animation: mn-slide 5s ease-in-out infinite; }
+@keyframes mn-slide { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(var(--dx, 8px)); } }
+.mn-sun { transform-origin: center; animation: mn-sun 7s ease-in-out infinite; }
+@keyframes mn-sun { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+@media (prefers-reduced-motion: reduce) {
+  .mn-grow, .mn-slide, .mn-sun { animation: none; }
+}
+

@@ -1,0 +1,141 @@
+---
+import '../styles/global.css';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import Loader from '../components/Loader.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+const {
+  title = 'Pillar Studio | Web design agency',
+  description = 'Pillar Studio designs and builds fast, clear websites that turn visitors into clients.',
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/png" href="/brand/mark.png" />
+    <title>{title}</title>
+    <script is:inline>
+      // Decide before first paint: show the loader once per session, skip for reduced motion.
+      (function () {
+        var r = document.documentElement;
+        var skip = matchMedia('(prefers-reduced-motion: reduce)').matches || sessionStorage.getItem('pillar-seen');
+        r.classList.add(skip ? 'ready' : 'loading');
+      })();
+    </script>
+  </head>
+  <body id="top">
+    <a class="skip" href="#main">Skip to content</a>
+    <Loader />
+    <Nav />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+    <script>
+      // Site-wide motion, powered by Motion (the Framer Motion engine).
+      // Content stays visible if JS is off: hidden states are only set from here.
+      import { animate, inView } from 'motion';
+
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const ease = [0.2, 0.8, 0.2, 1] as const;
+      const root = document.documentElement;
+
+      const whenReady = (fn: () => void) => {
+        if (root.classList.contains('ready')) return fn();
+        const mo = new MutationObserver(() => {
+          if (root.classList.contains('ready')) {
+            mo.disconnect();
+            fn();
+          }
+        });
+        mo.observe(root, { attributes: true, attributeFilter: ['class'] });
+      };
+
+      if (!reduce) {
+        // Floating nav drops in once the loader lifts
+        const pill = document.querySelector<HTMLElement>('.pill');
+        if (pill) {
+          pill.style.opacity = '0';
+          whenReady(() =>
+            animate(pill, { opacity: [0, 1], y: [-28, 0] }, { duration: 0.8, delay: 0.2, ease }).then(() => {
+              pill.style.opacity = '';
+              pill.style.transform = '';
+            })
+          );
+        }
+
+        // Scroll reveals, staggered within each group of siblings
+        const selector = [
+          '[data-reveal]',
+          'section h2',
+          '.faq .side p',
+          '.about .stat',
+          '.about .copy',
+          '.about .tile',
+          '.work .card',
+          '.svc',
+          '.talk',
+          '.process li',
+          '.proof .tile',
+          '.ways .head p',
+          '.cta form',
+          '.cta .copy p',
+        ].join(',');
+
+        const groups = new Map<Element, HTMLElement[]>();
+        document.querySelectorAll<HTMLElement>(selector).forEach((el) => {
+          const key = el.parentElement!;
+          groups.set(key, [...(groups.get(key) ?? []), el]);
+        });
+
+        groups.forEach((els) => {
+          els.forEach((el, i) => {
+            el.style.opacity = '0';
+            inView(
+              el,
+              () => {
+                animate(
+                  el,
+                  { opacity: [0, 1], y: [36, 0] },
+                  { duration: 0.9, delay: (i % 4) * 0.09, ease }
+                ).then(() => {
+                  el.style.opacity = '';
+                  el.style.transform = '';
+                });
+              },
+              { amount: 0.15, margin: '0px 0px -6% 0px' }
+            );
+          });
+        });
+      }
+
+      // Count-up for stats like "98%", "40+", "3 wks"
+      document.querySelectorAll<HTMLElement>('.stat strong, [data-count]').forEach((el) => {
+        const m = el.textContent?.match(/^(\d+)(.*)$/);
+        if (!m || reduce) return;
+        const end = Number(m[1]);
+        const rest = m[2];
+        el.textContent = '0' + rest;
+        inView(
+          el,
+          () => {
+            animate(0, end, {
+              duration: 1.6,
+              ease: 'easeOut',
+              onUpdate: (v) => (el.textContent = Math.round(v) + rest),
+            });
+          },
+          { amount: 0.6 }
+        );
+      });
+    </script>
+  </body>
+</html>

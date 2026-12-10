@@ -1,0 +1,399 @@
+---
+// Placeholder people, companies, quote and numbers: replace with real clients and real results.
+// The portraits are stock photos standing in for real client photos.
+const people = [
+  { name: 'Tomas Ward', role: 'Director', company: 'Northwind Studio', img: '/photos/person-1.jpg' },
+  { name: 'Amara Okafor', role: 'Founder', company: 'Lumen Clinic', img: '/photos/person-2.jpg' },
+  { name: 'Marcus Kane', role: 'Owner', company: 'Oakline Homes', img: '/photos/person-3.jpg' },
+  { name: 'Sofia Lopez', role: 'Marketing lead', company: 'Brightpath', img: '/photos/person-4.jpg' },
+  { name: 'Jonas Daniels', role: 'Co-founder', company: 'Harbor and Co', img: '/photos/person-5.jpg' },
+];
+// Placeholder quotes and company marks: replace with real client words and real logos.
+const quotes = [
+  { who: 0, tone: 'cream', text: 'They asked better questions in two weeks than our last agency did in a year. The new site paid for itself by March.' },
+  { who: 1, tone: 'ink', text: 'Bookings went up the month we launched, and my team edits everything without calling anyone.' },
+  { who: 2, tone: 'sand', text: 'Clear prices, weekly updates and a site that loads instantly. Exactly what we asked for.' },
+  { who: 3, tone: 'rust', text: 'Calm, fast and honest. They told us what not to build, which saved us a month.' },
+  { who: 4, tone: 'orange', text: 'The handover video alone was worth it. We were live and editing on day one.' },
+];
+// Simple stand-in glyphs, one per company
+const glyphs = [
+  '<path d="M4 24 14 4l10 20-10-6Z" />',
+  '<circle cx="14" cy="14" r="11" /><path d="M14 8v12M8 14h12" />',
+  '<path d="M3 14 14 4l11 10M7 12v12h14V12" />',
+  '<path d="M3 24c6 0 4-10 11-10s5-10 11-10" /><circle cx="25" cy="4" r="2" />',
+  '<circle cx="14" cy="7" r="3" /><path d="M14 10v14M6 17c0 5 4 7 8 7s8-2 8-7M9 14h10" />',
+];
+---
+
+<section class="proof" id="proof">
+  <div class="container">
+    <h2 class="wide">
+      Hear stories
+      <span class="faces">
+        {people.map((p) => (
+          <button type="button" class="face" aria-label={`${p.name}, ${p.role}, ${p.company}`}>
+            <img src={p.img} alt="" width="46" height="46" loading="lazy" />
+            <span class="pop" role="tooltip">
+              <img src={p.img} alt="" width="56" height="56" loading="lazy" />
+              <span class="pop-text">
+                <strong>{p.name}</strong>
+                <small>{p.role}</small>
+                <em>{p.company}</em>
+              </span>
+            </span>
+          </button>
+        ))}
+      </span>
+      straight from the people we helped
+    </h2>
+
+    <div class="deck" data-deck tabindex="0" aria-roledescription="carousel" aria-label="Client testimonials">
+      {quotes.map((q, i) => (
+        <figure class:list={['card', q.tone]} data-pos={i}>
+          <span class="logo">
+            <svg viewBox="0 0 28 28" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={glyphs[q.who]} />
+            <b>{people[q.who].company}</b>
+          </span>
+          <blockquote>{q.text}</blockquote>
+          <figcaption>
+            <strong>{people[q.who].name}</strong>
+            <span>{people[q.who].role}, {people[q.who].company}</span>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+    <div class="deck-ctl">
+      <button type="button" class="dc prev" aria-label="Previous testimonial">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" /></svg>
+      </button>
+      <span class="count" aria-live="polite"><b data-cur>1</b> / {quotes.length}</span>
+      <button type="button" class="dc next" aria-label="Next testimonial">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+      </button>
+    </div>
+  </div>
+</section>
+
+<style>
+  .proof {
+    background: var(--orange);
+    color: var(--ink);
+    padding-block: clamp(90px, 11vw, 160px);
+  }
+  h2 {
+    font-size: 48px;
+    max-width: 760px;
+    line-height: 1.3;
+  }
+  h2 :global(.dot) {
+    color: var(--cream);
+  }
+
+  /* Portraits in the headline: hover or focus pops a card with the person and their company */
+  .faces {
+    display: inline-flex;
+    vertical-align: middle;
+    margin: -4px 6px 0 8px;
+  }
+  .face {
+    position: relative;
+    display: block;
+    width: 46px;
+    height: 46px;
+    margin-left: -12px;
+    padding: 0;
+    border: 3px solid #ffffff;
+    border-radius: 16px;
+    background: var(--ink);
+    cursor: pointer;
+    transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .face:first-child {
+    margin-left: 0;
+  }
+  .face > img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 12px;
+    object-fit: cover;
+  }
+  .face:hover,
+  .face:focus-visible {
+    z-index: 5;
+    transform: translateY(-6px) scale(1.14);
+  }
+  .face:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 3px;
+  }
+  .pop {
+    position: absolute;
+    z-index: 6;
+    top: calc(100% + 14px);
+    left: 50%;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: max-content;
+    padding: 12px 18px 12px 12px;
+    border-radius: 20px;
+    background: var(--cream);
+    color: var(--ink);
+    text-align: left;
+    box-shadow: 0 14px 40px rgba(20, 17, 15, 0.22);
+    opacity: 0;
+    visibility: hidden;
+    transform: translate(-50%, 10px) scale(0.92);
+    transform-origin: top center;
+    transition: opacity 0.3s, transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0.3s;
+    pointer-events: none;
+  }
+  .face:hover .pop,
+  .face:focus-visible .pop {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, 0) scale(1);
+  }
+  .pop img {
+    width: 56px;
+    height: 56px;
+    border-radius: 16px;
+    object-fit: cover;
+  }
+  .pop-text strong {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+  .pop-text small {
+    display: block;
+    margin-top: 2px;
+    font-size: 13px;
+    line-height: 1.2;
+    color: var(--muted-on-light);
+  }
+  .pop-text em {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--ink);
+    color: #ffffff;
+    font-style: normal;
+    font-size: 12px;
+  }
+
+  .deck {
+    position: relative;
+    display: grid;
+    margin: clamp(48px, 6vw, 80px) auto 0;
+    width: min(760px, 100%);
+    padding-bottom: 150px;
+    outline-offset: 12px;
+    perspective: 1400px;
+  }
+  .card {
+    grid-area: 1 / 1;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 36px;
+    min-height: 360px;
+    padding: clamp(26px, 3.4vw, 46px);
+    border-radius: 36px;
+    transform-origin: 50% 100%;
+    transition: transform 0.7s cubic-bezier(0.65, 0, 0.35, 1), opacity 0.5s ease;
+    will-change: transform;
+  }
+  .card.cream { background: var(--cream); color: var(--ink); }
+  .card.ink { background: var(--ink); color: #ffffff; }
+  .card.sand { background: #e6e0d6; color: var(--ink); }
+  .card.rust { background: #8f3216; color: #ffffff; }
+  .card.orange { background: #f0603a; color: var(--ink); box-shadow: 0 0 0 2px var(--ink); }
+  .card.snap { transition: none; }
+  .card.out { transform: translate(-70%, -30px) rotate(-14deg) !important; opacity: 0; }
+  .card.in-from { transform: translate(70%, -30px) rotate(14deg) !important; opacity: 0; }
+  .card[data-pos='0'] { z-index: 5; transform: rotate(-1.5deg) skewY(-1deg); }
+  .card[data-pos='1'] { z-index: 4; transform: translate(34px, 34px) rotate(3deg) skewY(1.5deg) scale(0.97); }
+  .card[data-pos='2'] { z-index: 3; transform: translate(-30px, 62px) rotate(-3.5deg) skewY(-1.5deg) scale(0.94); }
+  .card[data-pos='3'] { z-index: 2; transform: translate(26px, 86px) rotate(2.5deg) skewY(1deg) scale(0.91); }
+  .card[data-pos='4'] { z-index: 1; transform: translate(-20px, 100px) rotate(-2deg) scale(0.88); }
+  .card:not([data-pos='0']) blockquote,
+  .card:not([data-pos='0']) figcaption {
+    visibility: hidden;
+  }
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-family: var(--font-display);
+    font-size: 24px;
+    letter-spacing: -0.03em;
+  }
+  .logo b {
+    font-weight: 600;
+  }
+  .card.cream .logo svg,
+  .card.sand .logo svg {
+    color: var(--orange);
+  }
+  blockquote {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(24px, 3vw, 38px);
+    font-weight: 500;
+    letter-spacing: -0.035em;
+    line-height: 1.12;
+    text-wrap: balance;
+  }
+  figcaption strong,
+  figcaption span {
+    display: block;
+  }
+  figcaption strong {
+    font-size: 18px;
+  }
+  figcaption span {
+    font-size: 15px;
+    opacity: 0.8;
+  }
+  .deck-ctl {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 22px;
+    margin-top: 0;
+    position: relative;
+    z-index: 10;
+  }
+  .dc {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--ink);
+    color: #ffffff;
+    cursor: pointer;
+    transition: color 0.3s, background 0s 0.3s;
+  }
+  .dc::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    border-radius: 50%;
+    background: var(--cream);
+    transform: scale(0);
+    transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .dc:hover,
+  .dc:focus-visible {
+    color: var(--ink);
+    background: var(--cream);
+  }
+  .dc:hover::before,
+  .dc:focus-visible::before {
+    transform: scale(1.1);
+  }
+  .count {
+    min-width: 56px;
+    text-align: center;
+    font-family: var(--font-display);
+    font-size: 18px;
+  }
+  @media (max-width: 640px) {
+    .card { min-height: 420px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .face, .pop, .card { transition: none; }
+  }
+</style>
+
+<script>
+  const deck = document.querySelector<HTMLElement>('[data-deck]');
+  if (deck) {
+    const cards = Array.from(deck.querySelectorAll<HTMLElement>('.card'));
+    const cur = document.querySelector<HTMLElement>('[data-cur]')!;
+    const n = cards.length;
+    let active = 0;
+    const render = () => {
+      cards.forEach((c, i) => {
+        const pos = (i - active + n) % n;
+        c.dataset.pos = String(pos);
+        c.toggleAttribute('inert', pos !== 0);
+        c.setAttribute('aria-hidden', pos === 0 ? 'false' : 'true');
+      });
+      cur.textContent = String(active + 1);
+    };
+    let busy = false;
+    const reflow = (el: HTMLElement) => void el.offsetWidth;
+    const go = (d: number) => {
+      if (busy) return;
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        active = (active + d + n) % n;
+        render();
+        return;
+      }
+      busy = true;
+      if (d > 0) {
+        // the front card flies off, the rest step forward, then it slips in at the back
+        const front = cards[active];
+        front.classList.add('out');
+        active = (active + 1) % n;
+        cards.forEach((c, i) => {
+          if (c !== front) {
+            c.dataset.pos = String((i - active + n) % n);
+            c.toggleAttribute('inert', (i - active + n) % n !== 0);
+            c.setAttribute('aria-hidden', (i - active + n) % n === 0 ? 'false' : 'true');
+          }
+        });
+        cur.textContent = String(active + 1);
+        setTimeout(() => {
+          front.classList.add('snap');
+          front.dataset.pos = String(n - 1);
+          front.setAttribute('aria-hidden', 'true');
+          front.setAttribute('inert', '');
+          reflow(front);
+          front.classList.remove('snap', 'out');
+          busy = false;
+        }, 520);
+      } else {
+        // the back card swings in over the top
+        const incoming = cards[(active - 1 + n) % n];
+        incoming.classList.add('snap', 'in-from');
+        incoming.dataset.pos = '0';
+        reflow(incoming);
+        active = (active - 1 + n) % n;
+        cards.forEach((c, i) => {
+          const pos = (i - active + n) % n;
+          if (c !== incoming) c.dataset.pos = String(pos);
+          c.toggleAttribute('inert', pos !== 0);
+          c.setAttribute('aria-hidden', pos === 0 ? 'false' : 'true');
+        });
+        cur.textContent = String(active + 1);
+        incoming.classList.remove('snap');
+        reflow(incoming);
+        incoming.classList.remove('in-from');
+        setTimeout(() => { busy = false; }, 560);
+      }
+    };
+    document.querySelector('.proof .next')!.addEventListener('click', () => go(1));
+    document.querySelector('.proof .prev')!.addEventListener('click', () => go(-1));
+    deck.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') { e.preventDefault(); go(1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); }
+    });
+    render();
+  }
+</script>

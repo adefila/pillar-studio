@@ -1,0 +1,194 @@
+---
+// Placeholder comparison: edit the claims to match how you really work.
+const cols = ['Pillar Studio', 'Typical agency', 'Freelancer'];
+const rows: { label: string; vals: [string, boolean][] }[] = [
+  { label: 'Price', vals: [['Fixed after the first call', true], ['Hourly, often over budget', false], ['Low, but scope drifts', false]] },
+  { label: 'Time to launch', vals: [['1 to 3 weeks', true], ['2 to 4 months', false], ['Depends on their queue', false]] },
+  { label: 'Page speed', vals: [['Fast builds, almost no bloat', true], ['Heavy page builders', false], ['Varies with the theme', false]] },
+  { label: 'Edit it yourself', vals: [['Simple editor and a short video', true], ['Pay for each change', false], ['Sometimes', false]] },
+  { label: 'Who you talk to', vals: [['The people building it', true], ['An account manager', false], ['One person, if free', false]] },
+  { label: 'After launch', vals: [['Monthly partner option', true], ['New contract', false], ['Hope they reply', false]] },
+];
+---
+
+<section class="compare" id="compare">
+  <div class="container">
+    <div class="head">
+      <h2 class="wide">How we compare</h2>
+      <p>The usual options next to working with a small, focused team.</p>
+    </div>
+
+    <div class="scroller">
+      <div class="table" data-table role="table" aria-label="Pillar Studio compared with other options">
+        <div class="row hd" role="row">
+          <span></span>
+          {cols.map((c, i) => <span class:list={['cell', 'colhead', i === 0 && 'us']} role="columnheader">{c}</span>)}
+        </div>
+        {rows.map((r, ri) => (
+          <div class="row" role="row" style={`--i:${ri}`}>
+            <span class="label" role="rowheader">{r.label}</span>
+            {r.vals.map(([text, good], i) => (
+              <span class:list={['cell', i === 0 && 'us', i === 0 && ri === rows.length - 1 && 'last']} role="cell">
+                <svg class:list={['ico', good ? 'yes' : 'no']} viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  {good ? <path d="m5 12.5 4.5 4.5L19 7.5" /> : <path d="M6 12h12" />}
+                </svg>
+                <span>{text}</span>
+              </span>
+            ))}
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .compare {
+    background: var(--ink);
+    color: #ffffff;
+    padding-block: clamp(90px, 11vw, 160px);
+  }
+  .head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 24px 48px;
+    flex-wrap: wrap;
+  }
+  h2 {
+    font-size: 48px;
+  }
+  .head p {
+    margin: 0 0 6px;
+    max-width: 300px;
+    color: #ffffff;
+  }
+  .scroller {
+    margin-top: clamp(24px, 4vw, 56px);
+    padding: 34px 0;
+    overflow-x: auto;
+  }
+  .table {
+    min-width: 800px;
+  }
+  .row {
+    display: grid;
+    grid-template-columns: 0.8fr repeat(3, 1fr);
+    column-gap: 10px;
+    align-items: stretch;
+  }
+  .label {
+    display: flex;
+    align-items: center;
+    padding: 22px 12px 22px 0;
+    font-family: var(--font-display);
+    font-size: 20px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+  }
+  .cell {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-block: 5px;
+    padding: 22px 22px;
+    border-radius: 22px;
+    background: #1f1b18;
+    font-size: 16px;
+    line-height: 1.3;
+    transition: background 0.3s, transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .row:not(.hd):hover .cell:not(.us) {
+    background: #2b2622;
+  }
+  .row:not(.hd):hover .label {
+    color: var(--orange);
+  }
+  .colhead {
+    background: transparent;
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    padding-block: 26px;
+  }
+  /* Our column is a fluted orange pillar with a capital and a base */
+  .us {
+    position: relative;
+    margin-block: 0;
+    border-radius: 0;
+    background-color: var(--orange);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='8'%3E%3Crect x='0' width='2' height='8' fill='%23b9411f' fill-opacity='.45'/%3E%3C/svg%3E");
+    background-size: 36px 8px;
+    color: var(--ink);
+  }
+  .row:not(.hd):hover .us {
+    background-color: #e4623b;
+  }
+  .hd .us {
+    border-radius: 28px 28px 0 0;
+    background-image: none;
+  }
+  .hd .us::before {
+    content: '';
+    position: absolute;
+    left: -10px;
+    right: -10px;
+    top: -18px;
+    height: 26px;
+    border-radius: 14px;
+    background: #b9411f;
+  }
+  .us.last {
+    border-radius: 0 0 28px 28px;
+    margin-bottom: 0;
+  }
+  .us.last::after {
+    content: '';
+    position: absolute;
+    left: -10px;
+    right: -10px;
+    bottom: -18px;
+    height: 26px;
+    border-radius: 14px;
+    background: #b9411f;
+  }
+  .ico {
+    flex-shrink: 0;
+    display: block;
+    padding: 4px;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+  }
+  .ico.yes {
+    background: var(--ink);
+    color: #ffffff;
+  }
+  .ico.no {
+    background: #3a342f;
+    color: #ffffff;
+  }
+  .table.armed .row {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  .table.in .row {
+    opacity: 1;
+    transform: none;
+    transition: opacity 0.6s calc(var(--i) * 0.08s), transform 0.7s calc(var(--i) * 0.08s) cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+</style>
+
+<script>
+  const t = document.querySelector<HTMLElement>('[data-table]');
+  if (t && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    t.classList.add('armed');
+    new IntersectionObserver((es, o) => {
+      if (es[0].isIntersecting) {
+        t.classList.add('in');
+        o.disconnect();
+      }
+    }, { threshold: 0.15 }).observe(t);
+  }
+</script>

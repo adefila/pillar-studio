@@ -1,0 +1,265 @@
+---
+import Art from './Art.astro';
+// Placeholder projects: swap for real ones. Each card draws a code mockup until a real screenshot is added.
+const projects = [
+  { name: 'Northwind Studio', type: 'Website and brand', year: '2026', metric: 'Enquiries +212%', tone: 'orange', art: 'pillars' },
+  { name: 'Lumen Clinic', type: 'Website design', year: '2026', metric: 'Bookings 3.1x', tone: 'ink', art: 'arches' },
+  { name: 'Oakline Homes', type: 'Custom build', year: '2025', metric: 'Loads in 0.9s', tone: 'sand', art: 'blocks' },
+  { name: 'Brightpath', type: 'Brand and website', year: '2025', metric: 'Sign-ups +64%', tone: 'rust', art: 'steps' },
+];
+---
+
+<section class="work" id="work">
+  <div class="container">
+    <div class="head">
+      <h2 class="wide">Selected work</h2>
+      <a href="#contact" class="more">
+        Start a project
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg>
+      </a>
+    </div>
+
+    <div class="grid">
+      {projects.map((p) => (
+        <article class={`card ${p.tone}`}>
+          <div class="panel">
+            <Art variant={p.art} tone={p.tone} />
+            <span class="chip">{p.metric}</span>
+            <div class="drift">
+              <div class="browser">
+                <div class="bar"><b></b><b></b><b></b></div>
+                <div class="page">
+                  <div class="nav"><i class="logo"></i><i></i><i></i><i></i></div>
+                  <div class="h h1"></div>
+                  <div class="h h2"></div>
+                  <div class="p"></div>
+                  <div class="p short"></div>
+                  <div class="cta"></div>
+                  <div class="blob"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="meta">
+            <h3>{p.name}</h3>
+            <p>{p.type}<i></i>{p.year}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .work {
+    background: var(--cream);
+    color: var(--text-on-light);
+    padding-block: clamp(30px, 4vw, 60px) clamp(80px, 10vw, 140px);
+  }
+  .head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 24px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid #d3cdc4;
+  }
+  h2 {
+    font-size: 48px;
+  }
+  .more {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 15px;
+    font-weight: 500;
+  }
+  .more svg {
+    transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .more:hover svg {
+    transform: rotate(45deg);
+  }
+  .grid {
+    margin-top: clamp(32px, 4vw, 56px);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(36px, 4vw, 56px) clamp(16px, 2vw, 28px);
+  }
+
+  .card {
+    --bg: #de542d;
+    --win: #f7f5f2;
+    --bar: #14110f;
+    --accent: #de542d;
+  }
+  .panel :global(.art) { z-index: 0; }
+  .drift { z-index: 1; }
+  .card.ink { --bg: #14110f; }
+  .card.sand { --bg: #e6e0d6; --win: #fffdf9; }
+  .card.rust { --bg: #b9411f; }
+
+  .panel {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    border-radius: 24px;
+    background: var(--bg);
+    transition: border-radius 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .card:hover .panel {
+    border-radius: 44px 24px 44px 24px;
+  }
+  .chip {
+    position: absolute;
+    z-index: 2;
+    top: 20px;
+    left: 20px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: var(--cream);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 13px;
+    letter-spacing: 0;
+  }
+  .drift {
+    position: absolute;
+    inset: 40% -8% -16% 20%;
+  }
+  .card:nth-child(even) .drift {
+    inset: 40% 20% -16% -8%;
+  }
+  .browser {
+    height: 100%;
+    overflow: hidden;
+    border-radius: 14px 14px 0 0;
+    background: var(--win);
+    transform: rotate(-2.5deg);
+    transform-origin: 20% 100%;
+    transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .card:nth-child(even) .browser {
+    transform: rotate(2.5deg);
+    transform-origin: 80% 100%;
+  }
+  .card:hover .browser {
+    transform: rotate(0deg) translateY(-12px);
+  }
+  .bar {
+    display: flex;
+    gap: 6px;
+    padding: 12px 14px;
+    border-bottom: 1px solid color-mix(in srgb, var(--bar) 12%, transparent);
+  }
+  .bar b {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--bar) 22%, transparent);
+  }
+  .page {
+    position: relative;
+    padding: 18px;
+  }
+  .nav {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 26px;
+  }
+  .nav i {
+    width: 34px;
+    height: 6px;
+    border-radius: 3px;
+    background: color-mix(in srgb, var(--bar) 20%, transparent);
+  }
+  .nav i.logo {
+    width: 22px;
+    height: 22px;
+    margin-right: auto;
+    border-radius: 6px;
+    background: var(--accent);
+  }
+  .h {
+    height: 24px;
+    border-radius: 7px;
+    background: var(--bar);
+    margin-bottom: 10px;
+  }
+  .h1 { width: 64%; }
+  .h2 { width: 44%; margin-bottom: 18px; }
+  .p {
+    height: 7px;
+    width: 52%;
+    border-radius: 4px;
+    margin-bottom: 8px;
+    background: color-mix(in srgb, var(--bar) 18%, transparent);
+  }
+  .p.short { width: 36%; }
+  .cta {
+    margin-top: 18px;
+    width: 92px;
+    height: 28px;
+    border-radius: 999px;
+    background: var(--accent);
+  }
+  .blob {
+    position: absolute;
+    right: 8%;
+    top: 22%;
+    width: 30%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+  .card:nth-child(2) .blob { border-radius: 28% 72% 40% 60%; }
+  .card:nth-child(3) .blob { border-radius: 14px; }
+  .card:nth-child(4) .blob { border-radius: 50% 50% 0 0; }
+
+  .meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    padding-top: 18px;
+  }
+  .meta h3 {
+    font-size: 20px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+  }
+  .meta p {
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--muted-on-light);
+    font-size: 14px;
+  }
+  .meta i {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+
+  @media (max-width: 760px) {
+    .grid { grid-template-columns: 1fr; }
+  }
+</style>
+
+<script>
+  // Mockups drift against the scroll, one layer deeper than the card itself.
+  import { animate, scroll } from 'motion';
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll<HTMLElement>('.work .card').forEach((card) => {
+      const drift = card.querySelector<HTMLElement>('.drift');
+      if (!drift) return;
+      scroll(animate(drift, { y: [34, -34] }, { ease: 'linear' }), {
+        target: card,
+        offset: ['start end', 'end start'],
+      });
+    });
+  }
+</script>
