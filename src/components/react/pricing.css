@@ -41,7 +41,7 @@
   font-family: var(--font-display);
   font-weight: 500;
   font-size: 22px;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.04em;
 }
 .plan-price {
   margin: 4px 0 0;
@@ -50,13 +50,13 @@
   font-family: var(--font-display);
   font-weight: 600;
   font-size: clamp(56px, 5.6vw, 84px);
-  letter-spacing: -0.03em;
+  letter-spacing: -0.05em;
   line-height: 1;
 }
 .plan-price .cur {
   font-size: 0.4em;
   margin: 0.2em 4px 0 0;
-  letter-spacing: 0;
+  letter-spacing: -0.015em;
 }
 .plan-figure {
   display: flex;
@@ -107,7 +107,7 @@
   align-items: center;
   gap: 16px;
   height: 56px;
-  padding: 0 6px 0 24px;
+  padding: 0 8px 0 24px;
   border-radius: 999px;
   background: var(--cta-bg);
   color: var(--cta-fg);
@@ -122,11 +122,11 @@
   content: '';
   position: absolute;
   z-index: -1;
-  right: 6px;
+  right: 8px;
   top: 50%;
   width: 40px;
   height: 40px;
-  margin-top: -24px;
+  margin-top: -20px;
   border-radius: 50%;
   background: var(--cta-dot);
   transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1), background 0.5s;
