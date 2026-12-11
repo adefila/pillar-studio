@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import About from '../components/About.astro';
+import InfoGrid from '../components/InfoGrid.astro';
+
+const values = [
+  { title: 'Say it plainly', text: 'Clear words and clear prices. If something is not a fit, we say so on the first call.' },
+  { title: 'Build it fast', text: 'Most sites go live in about three weeks, and load quickly once they do.' },
+  { title: 'Show before building', text: 'You approve the design before we write the code, so there are no surprises.' },
+  { title: 'Leave you in control', text: 'You own the files and the domain, and edit the site yourself with a simple editor.' },
+];
+---
+
+<Base title="About | Pillar Studio" description="Pillar Studio is a small web design agency. We pair strategy, brand and clean code for studios, clinics and ambitious small businesses.">
+  <PageHead crumb="About" title="A small studio that builds sites that get people to call" intro="Pillar Studio pairs strategy, brand and clean code. You work with the people doing the work." />
+  <About bare />
+  <section class="vals">
+    <div class="container">
+      <h2>How we work</h2>
+      <InfoGrid items={values} cols={4} />
+    </div>
+  </section>
+</Base>
+
+<style>
+  .vals { background: var(--cream); color: var(--text-on-light); padding-block: 0 clamp(64px, 8vw, 96px); display: flow-root; }
+  h2 { margin-bottom: 32px; font-size: 32px; line-height: 40px; }
+</style>

@@ -97,12 +97,12 @@ const dropdowns = [
     align-items: start;
   }
   h2.big {
-    font-size: 48px;
+    font-size: clamp(40px, 5.5vw, 64px);
     margin: 0;
     color: #ffffff;
   }
   .copy p {
-    margin: 24px 0 0;
+    margin: 16px 0 0;
     max-width: 400px;
     color: #ffffff;
   }
@@ -366,6 +366,7 @@ const dropdowns = [
     display: none;
   }
   @media (max-width: 900px) {
+    .copy p { margin-top: 12px; }
     .inner { grid-template-columns: 1fr; }
   }
 </style>

@@ -1,0 +1,83 @@
+---
+// A grid of grey chamfered boxes: title and text.
+interface Props {
+  items: { title: string; text: string }[];
+  cols?: number;
+  dark?: boolean;
+}
+const { items, cols = 3, dark = false } = Astro.props;
+---
+
+<ul class:list={['ig', dark && 'dark']} style={`--cols:${cols}`}>
+  {items.map((i) => (
+    <li>
+      <h3>{i.title}</h3>
+      <p>{i.text}</p>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .ig {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+    gap: 8px;
+  }
+  li {
+    padding: 24px;
+    background: #f3f3f3;
+    color: var(--ink);
+    clip-path: polygon(24px 0, 100% 0, 100% 100%, 0 100%, 0 24px);
+    transition: background 0.35s, color 0.35s;
+  }
+  li:hover {
+    background: var(--ink);
+    color: #ffffff;
+  }
+  h3 {
+    font-size: 20px;
+    line-height: 24px;
+    font-weight: 400;
+    letter-spacing: -0.04em;
+  }
+  p {
+    margin-top: 12px;
+    font-size: 14px;
+    line-height: 24px;
+    color: rgba(20, 17, 15, 0.65);
+    transition: color 0.35s;
+  }
+  li:hover p {
+    color: rgba(255, 255, 255, 0.75);
+  }
+  .dark li {
+    background: #1e1a17;
+    color: #ffffff;
+  }
+  .dark li:hover {
+    background: #ffffff;
+    color: var(--ink);
+  }
+  .dark p {
+    color: rgba(255, 255, 255, 0.7);
+  }
+  .dark li:hover p {
+    color: rgba(20, 17, 15, 0.65);
+  }
+  @media (max-width: 860px) {
+    .ig {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    li:last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+    }
+  }
+  @media (max-width: 560px) {
+    .ig {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

@@ -1,9 +1,11 @@
 ---
+const { bare = false } = Astro.props;
 import { projects } from '../data/projects';
 ---
 
-<section class="work pat-light" id="work">
+<section class:list={['work', 'pat-light', bare && 'bare']} id="work">
   <div class="container">
+    {!bare && (
     <div class="head">
       <h2 class="wide"><span class="dim">Selected</span> work</h2>
       <a href="#contact" class="more">
@@ -11,6 +13,7 @@ import { projects } from '../data/projects';
         <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg>
       </a>
     </div>
+    )}
 
     <div class="grid">
       {projects.map((p) => (
@@ -39,7 +42,7 @@ import { projects } from '../data/projects';
   .work {
     background: var(--cream);
     color: var(--text-on-light);
-    padding-block: clamp(32px, 4vw, 64px) clamp(80px, 10vw, 144px);
+    padding-block: clamp(32px, 4vw, 64px) clamp(64px, 8vw, 96px);
   }
   .head {
     display: flex;
@@ -67,7 +70,7 @@ import { projects } from '../data/projects';
     transform: rotate(45deg);
   }
   .grid {
-    margin-top: clamp(32px, 4vw, 56px);
+    margin-top: clamp(24px, 3vw, 32px);
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 32px 8px;
@@ -98,9 +101,9 @@ import { projects } from '../data/projects';
     background: #f3f3f3;
     color: var(--text-on-light);
     display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
-    gap: 16px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
     transition: background 0.35s, color 0.35s;
   }
   .card:hover .info {
@@ -128,7 +131,7 @@ import { projects } from '../data/projects';
   .meta .line {
     display: block;
     margin-top: 16px;
-    max-width: 34ch;
+    max-width: none;
     font-size: 14px;
     line-height: 24px;
     color: var(--text-on-light);
@@ -159,6 +162,8 @@ import { projects } from '../data/projects';
   }
   @media (max-width: 700px) {
     .grid { grid-template-columns: 1fr; }
-    .info { flex-direction: column; align-items: flex-start; }
+  }
+  .work.bare {
+    padding-top: 1px;
   }
 </style>

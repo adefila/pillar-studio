@@ -1,0 +1,43 @@
+---
+// A photo drawn as reeded glass, graded onto flat orange: the same look as the About tiles on the home page.
+interface Props {
+  src: string;
+  label?: string;
+  ratio?: string;
+}
+const { src, label = '', ratio } = Astro.props;
+---
+
+<div class="gt" style={ratio ? `aspect-ratio:${ratio}` : undefined}>
+  <canvas data-glass={src} role={label ? 'img' : undefined} aria-label={label || undefined} aria-hidden={label ? undefined : 'true'}></canvas>
+</div>
+
+<style>
+  .gt {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    background: var(--orange);
+    clip-path: polygon(24px 0, 100% 0, 100% 100%, 0 100%, 0 24px);
+  }
+  canvas {
+    position: absolute;
+    inset: -2px;
+    display: block;
+    width: calc(100% + 4px);
+    height: calc(100% + 4px);
+    outline: none;
+    filter: grayscale(1) contrast(1.12) brightness(1.08);
+    mix-blend-mode: multiply;
+    transform: scale(1.02);
+    transition: transform 1.6s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .gt:hover canvas {
+    transform: scale(1.06);
+  }
+</style>
+
+<script>
+  import { glassImage } from '../scripts/glass';
+  document.querySelectorAll<HTMLCanvasElement>('.gt canvas[data-glass]').forEach((c) => glassImage(c, c.parentElement ?? c));
+</script>

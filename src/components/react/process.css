@@ -1,7 +1,7 @@
 .tl {
   position: relative;
   height: calc(460px + 220vh);
-  margin-top: clamp(32px, 4vw, 56px);
+  margin-top: clamp(24px, 3vw, 32px);
 }
 .tl-stick {
   position: sticky;
@@ -142,7 +142,7 @@
   .tl-view {
     overflow-x: auto;
     scroll-snap-type: x mandatory;
-    padding-bottom: 16px;
+    padding-bottom: 0;
     scrollbar-width: none;
   }
   .tl-beam {

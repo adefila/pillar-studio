@@ -67,7 +67,7 @@ h3 {
   font-family: var(--font-display);
   font-weight: 500;
   letter-spacing: -0.04em;
-  line-height: 1.02;
+  line-height: 1.15;
   margin: 0;
 }
 
@@ -76,7 +76,7 @@ h3 {
   font-family: var(--font-display);
   font-weight: 500;
   letter-spacing: -0.05em;
-  line-height: 1;
+  line-height: 1.15;
 }
 
 /* Two-tone headlines: the lead-in fades, the key words stay bright */
@@ -397,7 +397,7 @@ button,
 .swipe {
   display: none;
   gap: 8px;
-  margin-top: 16px;
+  margin-top: 8px;
 }
 .swipe button {
   width: 64px;
@@ -424,4 +424,11 @@ button,
 }
 @media (max-width: 860px) {
   .swipe-tl { display: flex; }
+}
+
+/* Section headers: 16px from headline to the text beside or below it, 12px on mobile */
+@media (max-width: 860px) {
+  .head {
+    row-gap: 12px !important;
+  }
 }

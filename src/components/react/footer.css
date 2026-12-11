@@ -4,12 +4,12 @@
   overflow: hidden;
   background: var(--ink);
   color: #ffffff;
-  padding-top: clamp(80px, 9vw, 128px);
+  padding-top: clamp(64px, 8vw, 96px);
 }
 .ft-main {
   margin-top: clamp(32px, 4vw, 64px);
   padding-top: clamp(40px, 4vw, 56px);
-  padding-bottom: clamp(40px, 5vw, 72px);
+  padding-bottom: clamp(32px, 4vw, 48px);
   display: flex;
   justify-content: space-between;
   gap: 48px;
@@ -20,7 +20,7 @@
   height: 32px;
 }
 .ft-ask {
-  margin: clamp(32px, 4vw, 56px) 0 8px;
+  margin: clamp(24px, 3vw, 32px) 0 8px;
   color: var(--muted-on-dark);
 }
 .ft-mail {

@@ -1,9 +1,11 @@
 ---
+const { bare = false } = Astro.props;
 import ProcessCards from './react/ProcessCards.tsx';
 ---
 
-<section class="process pat-light" id="process">
+<section class:list={['process', 'pat-light', bare && 'bare']} id="process">
   <div class="container">
+    {!bare && (
     <div class="head">
       <h2 class="wide"><span class="dim">How a</span> project runs</h2>
       <p>
@@ -11,6 +13,7 @@ import ProcessCards from './react/ProcessCards.tsx';
         we need from you next.
       </p>
     </div>
+    )}
     <ProcessCards client:visible />
   </div>
 </section>
@@ -24,7 +27,7 @@ import ProcessCards from './react/ProcessCards.tsx';
   .head {
     display: grid;
     grid-template-columns: 1fr 1.1fr;
-    gap: 12px clamp(32px, 6vw, 96px);
+    gap: 16px clamp(32px, 6vw, 96px);
     align-items: end;
   }
   h2 {
@@ -40,5 +43,8 @@ import ProcessCards from './react/ProcessCards.tsx';
   @media (max-width: 860px) {
     .process { padding-block: 56px; }
     .head { grid-template-columns: 1fr; }
+  }
+  .process.bare {
+    padding-top: 1px;
   }
 </style>

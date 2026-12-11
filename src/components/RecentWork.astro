@@ -1,0 +1,68 @@
+---
+import { projects } from '../data/projects';
+---
+
+<section class="recent">
+  <div class="container row">
+    <ul>
+      {projects.map((p) => (
+        <li>
+          <a href={`/work/${p.slug}`}><b>{p.name}</b><span>{p.type}</span></a>
+        </li>
+      ))}
+    </ul>
+    <a class="all" href="/work">
+      All work
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg>
+    </a>
+  </div>
+</section>
+
+<style>
+  .recent {
+    background: var(--cream);
+    color: var(--text-on-light);
+    padding-block: 24px 0;
+  }
+  .row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px 32px;
+    flex-wrap: wrap;
+  }
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 8px 32px;
+    flex-wrap: wrap;
+  }
+  li a {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 8px;
+    font-size: 14px;
+    line-height: 24px;
+  }
+  li b {
+    font-weight: 500;
+    font-size: 20px;
+    letter-spacing: -0.04em;
+  }
+  li span {
+    color: var(--muted-on-light);
+  }
+  li a:hover b,
+  .all:hover {
+    color: var(--orange-ui);
+  }
+  .all {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 500;
+  }
+</style>

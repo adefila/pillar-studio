@@ -1,13 +1,16 @@
 ---
+const { bare = false } = Astro.props;
 import ServicesPanels from './react/ServicesPanels.tsx';
 ---
 
-<section class="services pat-dark" id="services">
+<section class:list={['services', 'pat-dark', bare && 'bare']} id="services">
   <div class="container">
+    {!bare && (
     <div class="head">
       <h2 class="wide"><span class="dim">What</span> we do</h2>
       <p>One small team, from first sketch to a site that keeps working. Tap or hover a panel to see what is included.</p>
     </div>
+    )}
 
     <div class="stage">
       <ServicesPanels client:visible />
@@ -26,13 +29,13 @@ import ServicesPanels from './react/ServicesPanels.tsx';
   .services {
     background: var(--ink);
     color: var(--text-on-dark);
-    padding-block: clamp(88px, 11vw, 160px);
+    padding-block: clamp(64px, 8vw, 96px);
   }
   .head {
     display: flex;
     justify-content: space-between;
     align-items: flex-end;
-    gap: 12px 32px;
+    gap: 16px 32px;
     flex-wrap: wrap;
   }
   h2 {
@@ -44,7 +47,7 @@ import ServicesPanels from './react/ServicesPanels.tsx';
     color: var(--muted-on-dark);
   }
   .stage {
-    margin-top: clamp(40px, 5vw, 72px);
+    margin-top: 32px;
   }
 
   /* Pill with a circle that floods the whole button on hover */
@@ -97,5 +100,11 @@ import ServicesPanels from './react/ServicesPanels.tsx';
   .talk:hover .arr {
     transform: rotate(45deg);
     color: var(--ink);
+  }
+  .services.bare .stage {
+    margin-top: 0;
+  }
+  .services.bare {
+    padding-top: clamp(56px, 7vw, 96px);
   }
 </style>

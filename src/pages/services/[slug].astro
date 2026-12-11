@@ -1,0 +1,79 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import InfoGrid from '../../components/InfoGrid.astro';
+import GlassTile from '../../components/GlassTile.astro';
+import { services } from '../../data/services';
+
+export function getStaticPaths() {
+  return services.map((s) => ({ params: { slug: s.slug }, props: { s } }));
+}
+const { s } = Astro.props;
+const others = services.filter((o) => o.slug !== s.slug);
+---
+
+<Base title={`${s.name} | Pillar Studio`} description={s.intro}>
+  <PageHead crumb={s.name} trail={{ label: 'Services', href: '/services' }} title={s.name} intro={s.intro}>
+    <a href="#contact" class="btn btn-cream btn-on-light go">Book a free call <span class="arr"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></span></a>
+  </PageHead>
+
+  <section class="body">
+    <div class="container">
+      <dl class="facts">
+        <div><dd>{s.time}</dd><dt>Typical time</dt></div>
+        <div><dd>{s.price}</dd><dt>Price</dt></div>
+        <div><dd>Free first call</dd><dt>To start</dt></div>
+      </dl>
+
+      <h2>What is included</h2>
+      <ul class="incl">
+        {s.included.map((i) => (
+          <li>
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5" /></svg>
+            {i}
+          </li>
+        ))}
+      </ul>
+
+      <div class="band"><GlassTile src={s.band} ratio="21 / 9" /></div>
+
+      <h2>How it runs</h2>
+      <InfoGrid items={s.steps} cols={3} />
+
+      <h2>A good fit if</h2>
+      <InfoGrid items={s.fit.map((f) => ({ title: f, text: '' }))} cols={3} />
+
+      <h2>Other services</h2>
+      <ul class="more">
+        {others.map((o) => (
+          <li><a href={`/services/${o.slug}`}>{o.name}<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></a></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .body {
+    background: var(--cream);
+    color: var(--text-on-light);
+    padding-block: 0 clamp(64px, 8vw, 96px);
+    display: flow-root;
+  }
+  .band { margin-top: 48px; }
+  h2 { margin-top: 48px; margin-bottom: 32px; font-size: 32px; line-height: 40px; }
+  .facts { margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .facts div {
+    display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 8px; padding: 24px;
+    background: #f3f3f3; clip-path: polygon(24px 0, 100% 0, 100% 100%, 0 100%, 0 24px);
+  }
+  .facts dd { margin: 0; font-size: 20px; line-height: 24px; letter-spacing: -0.04em; }
+  .facts dt { font-size: 14px; line-height: 24px; color: rgba(20, 17, 15, 0.6); }
+  .incl { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 48px; }
+  .incl li { display: flex; gap: 12px; padding-block: 8px; font-size: 16px; line-height: 24px; border-bottom: 1px solid #e6e6e6; }
+  .incl svg { margin-top: 5px; flex: none; color: var(--orange); }
+  .more { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .more a { display: inline-flex; align-items: center; gap: 12px; padding: 12px 16px; background: #f3f3f3; font-size: 14px; clip-path: polygon(12px 0, 100% 0, 100% 100%, 0 100%, 0 12px); transition: background 0.35s, color 0.35s; }
+  .more a:hover { background: var(--ink); color: #ffffff; }
+  @media (max-width: 860px) { h2 { margin-bottom: 24px; } .band { margin-top: 32px; } .band :global(.gt) { aspect-ratio: 3 / 2 !important; } .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); } .incl { grid-template-columns: minmax(0, 1fr); } h2 { font-size: 28px; line-height: 36px; } }
+</style>

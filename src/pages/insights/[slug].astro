@@ -1,0 +1,47 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import { articles } from '../../data/insights';
+
+export function getStaticPaths() {
+  return articles.map((a, i) => ({ params: { slug: a.slug }, props: { a, next: articles[(i + 1) % articles.length] } }));
+}
+const { a, next } = Astro.props;
+---
+
+<Base title={`${a.title} | Pillar Studio`} description={a.summary}>
+  <PageHead narrow crumb={a.title} trail={{ label: 'Insights', href: '/insights' }} title={a.title} intro={`${a.date} · ${a.read}`} />
+  <article class="post">
+    <div class="container">
+      <div class="prose">
+        {a.body.map((s) => (
+          <section>
+            {s.h && <h2>{s.h}</h2>}
+            {s.p.map((t) => <p>{t}</p>)}
+          </section>
+        ))}
+        <a href="#contact" class="btn btn-cream btn-on-light go">Book a free call <span class="arr"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></span></a>
+      </div>
+      <a class="next" href={`/insights/${next.slug}`}>
+        <span>Next article</span>
+        <b>{next.title}</b>
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg>
+      </a>
+    </div>
+  </article>
+</Base>
+
+<style>
+  .post { display: flow-root; background: var(--cream); color: var(--text-on-light); padding-block: 0 clamp(64px, 8vw, 96px); }
+  .post .container { max-width: calc(720px + 2 * var(--page-pad)); }
+  .prose { max-width: none; }
+  h2 { margin: 32px 0 12px; font-size: 28px; line-height: 36px; }
+  .prose section:first-child h2 { margin-top: 0; }
+  p { margin-top: 12px; font-size: 16px; line-height: 24px; color: rgba(20, 17, 15, 0.8); }
+  .go { margin-top: 32px; }
+  .next { margin-top: 48px; display: flex; align-items: center; gap: 16px; padding: 24px; background: #f3f3f3; clip-path: polygon(24px 0, 100% 0, 100% 100%, 0 100%, 0 24px); transition: background 0.35s, color 0.35s; }
+  .next:hover { background: var(--ink); color: #ffffff; }
+  .next span { font-size: 14px; color: rgba(20, 17, 15, 0.6); }
+  .next:hover span { color: rgba(255, 255, 255, 0.75); }
+  .next b { flex: 1; font-weight: 400; font-size: 20px; line-height: 24px; letter-spacing: -0.04em; }
+</style>

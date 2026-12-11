@@ -38,6 +38,7 @@ const groups = [
     items: [
       { q: 'What happens after launch?', a: 'You get a month of free check-ins. After that, the Partner plan keeps a small team on call for updates and new pages.' },
       { q: 'Do you work with early-stage startups?', a: 'Often. A small, focused site is the fastest way to get a young company taken seriously.' },
+      { q: 'Do you sign NDAs?', a: 'Yes. We will sign yours, or send ours, before you share anything private. There is no charge for it.' },
       { q: 'Who owns the website?', a: 'You do. The code, design files and content are yours the day the final invoice is paid.' },
     ],
   },

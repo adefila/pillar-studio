@@ -9,11 +9,13 @@ const columns = [
   {
     title: 'Index',
     links: [
-      ['Work', '#work'],
-      ['Services', '#services'],
-      ['Process', '#process'],
-      ['About', '#about'],
-      ['Contact', '#contact'],
+      ['Work', '/work'],
+      ['Services', '/services'],
+      ['Process', '/process'],
+      ['Pricing', '/pricing'],
+      ['About', '/about'],
+      ['Insights', '/insights'],
+      ['Contact', '/contact'],
     ],
   },
   {

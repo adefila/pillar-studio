@@ -1,0 +1,39 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Ways from '../components/Ways.astro';
+import InfoGrid from '../components/InfoGrid.astro';
+import FAQ from '../components/FAQ.astro';
+
+const every = [
+  { title: 'A reply within one working day', text: 'Questions go to the people building your site, not an account manager.' },
+  { title: 'A note every Thursday', text: 'A short update on what changed and what we need from you.' },
+  { title: 'Design before build', text: 'You approve the layouts first, with two rounds of changes at each stage.' },
+  { title: 'You own the site', text: 'The code, design files and content are yours once the final invoice is paid.' },
+];
+const pay = [
+  { title: 'Fixed price', text: 'After the first call you get one price in writing. No hourly billing.' },
+  { title: 'Half to book, half on launch', text: 'Your slot is held once the first half is paid. The rest is due when the site goes live.' },
+  { title: 'Monthly plan', text: 'Billed at the start of each month. Cancel with a month\'s notice.' },
+];
+---
+
+<Base title="Pricing | Pillar Studio" description="Fixed prices for landing pages, full websites and a monthly partner plan. Landing pages from $2,500, websites from $4,000.">
+  <PageHead crumb="Pricing" title="Fixed prices, agreed after the first call" intro="Landing pages from $2,500, full websites from $4,000 and a monthly partner plan at $1,800. No hourly billing and no surprise invoices." />
+  <Ways bare />
+  <section class="more">
+    <div class="container">
+      <h2>Every plan includes</h2>
+      <InfoGrid items={every} cols={4} />
+      <h2>How payment works</h2>
+      <InfoGrid items={pay} cols={3} />
+    </div>
+  </section>
+  <FAQ />
+</Base>
+
+<style>
+  .more { background: var(--cream); color: var(--text-on-light); padding-block: clamp(32px, 4vw, 48px) clamp(64px, 8vw, 96px); }
+  h2 { margin-top: 48px; margin-bottom: 32px; font-size: 32px; line-height: 40px; }
+  h2:first-child { margin-top: 0; }
+</style>

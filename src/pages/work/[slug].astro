@@ -11,7 +11,7 @@ const { p, next } = Astro.props;
 <Base title={`${p.name} case study | Pillar Studio`} description={p.intro}>
   <article class="case">
     <div class="container">
-      <a class="crumb" href="/#work">Case studies <i>//</i> {p.name}</a>
+      <a class="crumb" href="/work">Case studies <i>//</i> {p.name}</a>
       <h1>{p.headline}</h1>
       <p class="intro">{p.intro}</p>
 
@@ -50,7 +50,7 @@ const { p, next } = Astro.props;
   .case {
     background: var(--cream);
     color: var(--text-on-light);
-    padding-block: 144px clamp(80px, 10vw, 144px);
+    padding-block: 144px clamp(64px, 8vw, 96px);
   }
   .crumb {
     display: inline-block;
@@ -65,7 +65,7 @@ const { p, next } = Astro.props;
   h1 {
     margin-top: 24px;
     max-width: 18ch;
-    font-size: clamp(40px, 6vw, 72px);
+    font-size: clamp(32px, 4vw, 48px);
     line-height: 1.04;
   }
   .intro {

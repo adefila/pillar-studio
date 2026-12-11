@@ -1,14 +1,15 @@
 ---
+const { bare = false } = Astro.props;
 import Art from './Art.astro';
 // Placeholder copy and numbers: replace with the real story.
 const stats = [
-  { value: '40+', label: 'Sites launched' },
-  { value: '3 wks', label: 'Time to launch' },
-  { value: '98', label: 'Lighthouse avg' },
+  { value: '3 wks', label: 'Typical time to launch' },
+  { value: '1 day', label: 'Reply to every message' },
+  { value: 'Fixed', label: 'Price after the first call' },
 ];
 ---
 
-<section class="about pat-light" id="about">
+<section class:list={['about', 'pat-light', bare && 'bare']} id="about">
   <div class="container">
     <p class="statement" data-fill>
       Most websites look worse than the business behind them. We close that gap with one clear
@@ -51,7 +52,7 @@ const stats = [
   .about {
     background: var(--cream);
     color: var(--text-on-light);
-    padding-block: clamp(88px, 12vw, 184px) clamp(72px, 9vw, 128px);
+    padding-block: clamp(64px, 8vw, 96px);
   }
   .statement {
     margin: 0;
@@ -77,7 +78,7 @@ const stats = [
     color: var(--orange);
   }
   .tiles {
-    margin-top: clamp(40px, 5vw, 72px);
+    margin-top: clamp(32px, 4vw, 48px);
     display: grid;
     grid-template-columns: 1.3fr 1fr 1fr;
     gap: 8px;
@@ -142,7 +143,7 @@ const stats = [
     display: grid;
     grid-template-columns: 1fr 1.3fr;
     gap: clamp(40px, 8vw, 120px);
-    margin-top: clamp(64px, 8vw, 120px);
+    margin-top: clamp(40px, 5vw, 64px);
     align-items: end;
   }
   .copy p {
@@ -184,6 +185,9 @@ const stats = [
     .stat:first-child { padding-left: 0; }
     .stat strong { font-size: 28px; }
     .stat dt { font-size: 12px; line-height: 16px; }
+  }
+  .about.bare {
+    padding-top: 1px;
   }
 </style>
 

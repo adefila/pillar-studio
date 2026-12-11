@@ -1,13 +1,16 @@
 ---
+const { bare = false } = Astro.props;
 import Pricing from './react/Pricing.tsx';
 ---
 
-<section class="ways pat-light" id="ways">
+<section class:list={['ways', 'pat-light', bare && 'bare']} id="ways">
   <div class="container">
+    {!bare && (
     <div class="head">
       <h2 class="wide"><span class="dim">Ways to</span> work</h2>
       <p>Fixed prices after the first call. No hourly billing and no surprise invoices.</p>
     </div>
+    )}
 
     <div class="body">
       <Pricing client:visible />
@@ -19,14 +22,14 @@ import Pricing from './react/Pricing.tsx';
   .ways {
     background: var(--cream);
     color: var(--text-on-light);
-    padding-top: clamp(88px, 11vw, 160px);
-    padding-bottom: clamp(56px, 6vw, 88px);
+    padding-top: clamp(64px, 8vw, 96px);
+    padding-bottom: clamp(48px, 6vw, 64px);
   }
   .head {
     display: flex;
     justify-content: space-between;
     align-items: flex-end;
-    gap: 12px 32px;
+    gap: 16px 32px;
     flex-wrap: wrap;
   }
   h2 {
@@ -38,6 +41,9 @@ import Pricing from './react/Pricing.tsx';
     color: var(--muted-on-light);
   }
   .body {
-    margin-top: clamp(40px, 6vw, 72px);
+    margin-top: 32px;
+  }
+  .ways.bare {
+    padding-top: 1px;
   }
 </style>
