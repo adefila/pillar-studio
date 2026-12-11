@@ -7,12 +7,12 @@ import './monument.css';
 export type MonumentName = 'design' | 'code' | 'brand' | 'care';
 
 type Pal = { l: string; m: string; d: string; t: string };
-const CREAM: Pal = { l: '#ffffff', m: '#f6f2ea', d: '#cfc3a8', t: '#ffffff' };
+const CREAM: Pal = { l: '#ffffff', m: '#ffffff', d: '#cfc3a8', t: '#ffffff' };
 const INK: Pal = { l: '#4a443f', m: '#26211e', d: '#0e0c0b', t: '#54504a' };
 const ORANGE: Pal = { l: '#f08a63', m: '#de542d', d: '#a93a18', t: '#f4a07f' };
 const SAND: Pal = { l: '#f4f0e9', m: '#e5dccb', d: '#c5bdb0', t: '#fbf9f5' };
 
-export const monumentBg: Record<MonumentName, string> = { design: '#de542d', code: '#f6f2ea', brand: '#b9411f', care: '#e5dccb' };
+export const monumentBg: Record<MonumentName, string> = { design: '#de542d', code: '#ffffff', brand: '#b9411f', care: '#e5dccb' };
 const FLOOR: Record<MonumentName, string> = { design: '#a93a18', code: '#e5dccb', brand: '#8a2f13', care: '#c5bdb0' };
 const SHADOW: Record<MonumentName, string> = { design: '#8a2f13', code: '#cfc3a8', brand: '#6e240e', care: '#a99f90' };
 
@@ -78,12 +78,12 @@ export default function Monument({ name }: { name: MonumentName }) {
           <g className="sc-bob">
             <path d="M92 36 112 22H474L454 36Z" fill="#ffffff" />
             <path d="M454 36 474 22V250L454 266Z" fill="#b9b1a4" />
-            <rect x="92" y="36" width="362" height="230" rx="4" fill="#f6f2ea" />
+            <rect x="92" y="36" width="362" height="230" rx="4" fill="#ffffff" />
             <rect x="92" y="36" width="362" height="30" fill="#e5dccb" />
             {[0, 1, 2].map((i) => (
               <circle key={i} cx={110 + i * 16} cy="51" r="4.5" fill={i === 0 ? '#de542d' : '#14110f'} />
             ))}
-            <rect x="170" y="43" width="160" height="16" rx="8" fill="#f6f2ea" />
+            <rect x="170" y="43" width="160" height="16" rx="8" fill="#ffffff" />
             <rect x="110" y="84" width="60" height="8" rx="4" fill="#14110f" />
             <rect x="330" y="84" width="22" height="8" rx="4" fill="#cfc3a8" />
             <rect x="362" y="84" width="22" height="8" rx="4" fill="#cfc3a8" />
@@ -131,13 +131,13 @@ export default function Monument({ name }: { name: MonumentName }) {
             <ellipse cx="300" cy="150" rx="215" ry="52" fill="none" stroke="#de542d" strokeWidth="16" transform="rotate(-14 300 150)" />
           </g>
           <g transform="rotate(-14 300 150)">
-            <circle r="13" fill="#f6f2ea" stroke="#14110f" strokeWidth="4">
+            <circle r="13" fill="#ffffff" stroke="#14110f" strokeWidth="4">
               <animateMotion dur="9s" repeatCount="indefinite" path="M85 150a215 52 0 1 0 430 0a215 52 0 1 0 -430 0" />
             </circle>
           </g>
           <g className="sc-bob b2">
             <rect x="60" y="238" width="72" height="44" rx="8" fill="#14110f" />
-            <rect x="72" y="250" width="30" height="6" rx="3" fill="#f6f2ea" />
+            <rect x="72" y="250" width="30" height="6" rx="3" fill="#ffffff" />
             <rect x="72" y="262" width="46" height="6" rx="3" fill="#de542d" />
           </g>
         </>
@@ -145,7 +145,7 @@ export default function Monument({ name }: { name: MonumentName }) {
 
       {name === 'brand' && (
         <>
-          <circle className="mn-sun" cx="450" cy="105" r="80" fill="#f6f2ea" />
+          <circle className="mn-sun" cx="450" cy="105" r="80" fill="#ffffff" />
           <rect x="0" y={B} width="600" height="190" fill={floor} />
           <path d={`M210 ${B}L410 ${B}L560 ${B + 30}L360 ${B + 30}Z`} fill={sh} />
           {/* monolith with the P mark: front, side and top faces */}
@@ -155,7 +155,7 @@ export default function Monument({ name }: { name: MonumentName }) {
           <image href="/brand/mark.png" x="196" y="110" width="80" height="86" />
           <rect x="150" y={B - 22} width="170" height="22" fill="#3a3430" />
           <g className="sc-bob b2"><rect x="400" y={B - 58} width="58" height="58" rx="6" fill="#de542d" /></g>
-          <g className="sc-bob"><rect x="468" y={B - 38} width="38" height="38" rx="5" fill="#f6f2ea" /></g>
+          <g className="sc-bob"><rect x="468" y={B - 38} width="38" height="38" rx="5" fill="#ffffff" /></g>
         </>
       )}
 

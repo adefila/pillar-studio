@@ -1,6 +1,6 @@
 .sp {
   display: flex;
-  gap: clamp(8px, 1vw, 16px);
+  gap: 8px;
   height: clamp(480px, 46vw, 584px);
 }
 .sp-panel {
@@ -49,13 +49,13 @@
 }
 .sp-card {
   position: absolute;
-  left: 8px;
-  right: 8px;
-  bottom: 8px;
+  left: 0;
+  right: 0;
+  bottom: 0;
   z-index: 2;
-  padding: 16px;
-  border-radius: 16px;
-  background: var(--cream);
+  padding: 24px;
+  border-radius: 0;
+  background: #f3f3f3;
   color: var(--ink);
 }
 .sp-card h3 {
@@ -72,14 +72,21 @@
   margin-bottom: 0;
 }
 .sp-time {
-  display: inline-block;
-  margin-top: 16px;
-  padding: 8px 16px;
-  border-radius: 999px;
-  background: var(--ink);
-  color: var(--cream);
-  font-size: 14px;
-  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 24px;
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.sp-time::after {
+  content: '';
+  border-left: 6px solid currentColor;
+  border-top: 4px solid transparent;
+  border-bottom: 4px solid transparent;
 }
 
 @media (max-width: 760px) {
@@ -96,9 +103,9 @@
     translate: 0 -50%;
   }
   .sp-card {
-    left: 8px;
-    right: 8px;
+    left: 0;
+    right: 0;
     width: auto;
-    bottom: 8px;
+    bottom: 0;
   }
 }

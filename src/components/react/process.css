@@ -1,191 +1,169 @@
-.pb {
-  display: grid;
-  grid-template-columns: 240px 1fr;
-  gap: clamp(32px, 6vw, 96px);
-  margin-top: clamp(40px, 5vw, 72px);
-  align-items: start;
+.tl {
+  position: relative;
+  height: 320vh;
+  margin-top: clamp(32px, 4vw, 56px);
 }
-.pb-pillar {
+.tl-stick {
   position: sticky;
-  top: 112px;
-}
-.pb-pillar svg {
-  display: block;
-  width: 100%;
-  height: auto;
-  max-height: calc(100vh - 160px);
-}
-/* Unbuilt parts are a dashed outline, built parts fill with orange */
-.pb-seg rect,
-.pb-seg path {
-  fill: transparent;
-  stroke: rgba(20, 17, 15, 0.35);
-  stroke-width: 1.5;
-  stroke-dasharray: 6 6;
-  transition: fill 0.7s cubic-bezier(0.2, 0.8, 0.2, 1), stroke 0.7s;
-}
-.pb-seg.on rect,
-.pb-seg.on path {
-  fill: var(--orange);
-  stroke: var(--orange);
-  stroke-dasharray: none;
-}
-.pb-flute {
-  stroke: rgba(20, 17, 15, 0.2);
-  stroke-width: 3;
-  transition: stroke 0.7s;
-}
-.pb-seg.on .pb-flute {
-  stroke: #b9411f;
-}
-
-.pb-steps {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.pb-step {
+  top: 0;
+  height: 100vh;
   display: flex;
-  align-items: center;
-  min-height: 40vh;
-  padding-block: 24px;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 32px;
+  padding-top: 120px;
 }
-.pb-text {
-  max-width: 640px;
-  display: grid;
-  grid-template-columns: auto 1fr;
-  column-gap: clamp(24px, 3vw, 48px);
-  align-items: start;
-  justify-items: start;
-  opacity: 0.38;
-  transition: opacity 0.5s;
-}
-.is-active .pb-text {
-  opacity: 1;
-}
-.pb-text > .pb-num {
-  grid-row: 1 / span 3;
-}
-.pb-text > :not(.pb-num) {
-  grid-column: 2;
-}
-.pb-num {
+.tl-count {
   font-family: var(--font-display);
-  font-weight: 500;
-  font-size: clamp(56px, 6vw, 88px);
-  line-height: 0.9;
-  letter-spacing: -0.04em;
-  color: rgba(20, 17, 15, 0.3);
-  transition: color 0.5s;
+  font-size: 20px;
+  letter-spacing: -0.03em;
+  color: var(--muted-on-light);
 }
-.is-active .pb-num {
+.tl-count b {
+  font-weight: 500;
   color: var(--orange);
 }
-.pb-step h3 {
+.tl-view {
+  position: relative;
+  overflow: hidden;
+}
+/* The beam: a thick flat bar that fills orange as the project moves on */
+.tl-beam {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 8px;
+  height: 8px;
+  background: #e6e6e6;
+}
+.tl-beam i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--orange);
+  transform-origin: left;
+}
+.tl-track {
+  list-style: none;
   margin: 0;
-  font-size: clamp(36px, 4vw, 56px);
+  padding: 0;
+  display: flex;
+  gap: 8px;
+  width: max-content;
+}
+.tl-step {
+  position: relative;
+  width: min(440px, 78vw);
+  padding-top: 0;
+}
+.tl-node {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 24px;
+  height: 24px;
+  background: #e6e6e6;
+  transition: background 0.4s;
+}
+.tl-step.on .tl-node {
+  background: var(--orange);
+}
+.tl-box {
+  margin-top: 24px;
+  min-height: 340px;
+  padding: 32px;
+  background: #f3f3f3;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  opacity: 0.5;
+  transition: opacity 0.4s, background 0.4s;
+}
+.tl-step.now .tl-box {
+  opacity: 1;
+  background: var(--ink);
+  color: #ffffff;
+}
+.tl-num {
+  font-family: var(--font-display);
+  font-size: 56px;
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  line-height: 0.9;
+  color: var(--orange);
+}
+.tl-box h3 {
+  margin: 24px 0 0;
+  font-size: 36px;
   font-weight: 500;
   letter-spacing: -0.045em;
   line-height: 1;
 }
-.pb-step p {
-  margin: 12px 0 24px;
-  max-width: 380px;
+.tl-box p {
+  margin: 12px 0 0;
   font-size: 14px;
   line-height: 1.5;
   color: var(--muted-on-light);
 }
-.pb-get {
-  display: block;
-  margin-top: 16px;
-  color: var(--text-on-light);
+.tl-step.now .tl-box p {
+  color: #ffffff;
 }
-.pb-get b {
+.tl-box .tl-get b {
   display: block;
   font-weight: 500;
   opacity: 0.6;
 }
-.pb-time {
-  padding: 8px 16px;
-  border-radius: 999px;
-  background: #14110f;
-  color: #ffffff;
-  font-size: 14px;
+.tl-time {
+  margin-top: auto;
+  padding-top: 24px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.tl-time::after {
+  content: '';
+  border-left: 6px solid currentColor;
+  border-top: 4px solid transparent;
+  border-bottom: 4px solid transparent;
 }
 
+/* Small screens: no pinning, swipe the timeline sideways */
 @media (max-width: 860px) {
-  .pb {
-    display: block;
-    margin-top: 32px;
+  .tl {
+    height: auto;
   }
-  .pb-pillar {
+  .tl-stick {
+    position: static;
+    height: auto;
+    padding-top: 0;
+  }
+  .tl-count {
     display: none;
   }
-  /* Steps become a swipeable row of cards with a slim custom scrollbar */
-  .pb-steps {
-    display: flex;
-    gap: 12px;
-    margin-inline: -20px;
-    padding: 0 20px 20px;
+  .tl-view {
     overflow-x: auto;
     scroll-snap-type: x mandatory;
-    scroll-padding-inline: 20px;
-    overscroll-behavior-x: contain;
+    padding-bottom: 16px;
     scrollbar-width: thin;
-    scrollbar-color: var(--orange) rgba(20, 17, 15, 0.12);
+    scrollbar-color: var(--orange) #e6e6e6;
   }
-  .pb-steps::-webkit-scrollbar {
-    height: 6px;
+  .tl-beam {
+    display: none;
   }
-  .pb-steps::-webkit-scrollbar-track {
-    margin-inline: 20px;
-    border-radius: 999px;
-    background: rgba(20, 17, 15, 0.12);
-  }
-  .pb-steps::-webkit-scrollbar-thumb {
-    border-radius: 999px;
-    background: var(--orange);
-  }
-  .pb-step {
-    flex: 0 0 min(84vw, 360px);
-    grid-template-columns: 1fr;
-    gap: 8px;
-    min-height: 0;
-    padding: 16px;
-    border: 0;
-    border-radius: 24px;
-    background: var(--bg);
-    color: var(--fg);
+  .tl-step {
     scroll-snap-align: start;
   }
-  .pb-step:last-child {
-    border: 0;
-  }
-  .pb-text,
-  .is-active .pb-text {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
+  .tl-box,
+  .tl-step.now .tl-box {
     opacity: 1;
-    padding: 16px 8px 8px;
+    background: #f3f3f3;
+    color: var(--ink);
   }
-  .pb-get {
-    color: var(--fg);
-  }
-  .pb-step h3 {
-    margin-top: 24px;
-  }
-  .pb-num,
-  .is-active .pb-num {
-    color: currentColor;
-    opacity: 0.35;
-  }
-  .pb-step p {
-    color: currentColor;
-    opacity: 0.85;
-  }
-  .pb-time {
-    background: var(--pill);
-    color: var(--pillfg);
+  .tl-step.now .tl-box p {
+    color: var(--muted-on-light);
   }
 }

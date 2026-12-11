@@ -1,7 +1,7 @@
 .pricing {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: clamp(16px, 1.6vw, 24px);
+  gap: 8px;
   align-items: stretch;
 }
 

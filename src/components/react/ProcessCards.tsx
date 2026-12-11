@@ -1,83 +1,69 @@
 import { useEffect, useRef, useState } from 'react';
+import { motion, useMotionValueEvent, useScroll, useTransform } from 'motion/react';
 import './process.css';
 
 // Placeholder timings: edit to match the real way you run projects.
 const steps: { title: string; text: string; get: string; time: string; photo: string; tint: string; bg: string; fg: string; pill: string; pillFg: string }[] = [
   { title: 'Listen', get: 'A one-page brief and a clear goal', text: 'A short call and a written brief. We learn the business, the customer and what a win looks like.', time: 'Week 1', photo: '/photos/proc-1.webp', tint: '#de542d', bg: '#e5dccb', fg: '#14110f', pill: '#14110f', pillFg: '#ffffff' },
   { title: 'Design', get: 'Page layouts you approve before we build', text: 'Layouts for the key pages, reviewed with you before any code is written.', time: 'Weeks 1 to 2', photo: '/photos/proc-2.webp', tint: '#de542d', bg: '#14110f', fg: '#ffffff', pill: '#de542d', pillFg: '#14110f' },
-  { title: 'Build', get: 'A working site to review every Thursday', text: 'We build it, test it on real devices and load in your content. You see progress every Thursday.', time: 'Weeks 2 to 3', photo: '/photos/proc-3.webp', tint: '#f6f2ea', bg: '#de542d', fg: '#14110f', pill: '#14110f', pillFg: '#ffffff' },
-  { title: 'Launch', get: 'A live site and a short editing video', text: 'Go-live checks, redirects, analytics and a handover so your team can edit with confidence.', time: 'Week 3', photo: '/photos/proc-4.webp', tint: '#e5dccb', bg: '#b9411f', fg: '#ffffff', pill: '#f6f2ea', pillFg: '#14110f' },
+  { title: 'Build', get: 'A working site to review every Thursday', text: 'We build it, test it on real devices and load in your content. You see progress every Thursday.', time: 'Weeks 2 to 3', photo: '/photos/proc-3.webp', tint: '#ffffff', bg: '#de542d', fg: '#14110f', pill: '#14110f', pillFg: '#ffffff' },
+  { title: 'Launch', get: 'A live site and a short editing video', text: 'Go-live checks, redirects, analytics and a handover so your team can edit with confidence.', time: 'Week 3', photo: '/photos/proc-4.webp', tint: '#e5dccb', bg: '#b9411f', fg: '#ffffff', pill: '#ffffff', pillFg: '#14110f' },
 ];
 
-// Flutes sit on the two shaft sections (segments 1 and 2)
-const flutes = (y: number, h: number) =>
-  [1, 2, 3, 4, 5].map((k) => <line key={k} x1={48 + (144 * k) / 6} x2={48 + (144 * k) / 6} y1={y + 6} y2={y + h - 6} className="pb-flute" />);
 
-// The project goes up like a pillar: each step raises the next part of it.
+// A horizontal timeline: scrolling down slides the project along its beam, one step at a time.
 export default function ProcessCards() {
+  const outer = useRef<HTMLDivElement>(null);
+  const view = useRef<HTMLDivElement>(null);
+  const track = useRef<HTMLOListElement>(null);
+  const [max, setMax] = useState(0);
+  const [wide, setWide] = useState(true);
   const [active, setActive] = useState(0);
-  const refs = useRef<(HTMLLIElement | null)[]>([]);
 
   useEffect(() => {
-    const io = new IntersectionObserver(
-      (es) =>
-        es.forEach((e) => {
-          if (e.isIntersecting) setActive(Number((e.target as HTMLElement).dataset.i));
-        }),
-      { rootMargin: '-45% 0px -45% 0px' }
-    );
-    refs.current.forEach((el) => el && io.observe(el));
-    return () => io.disconnect();
+    const measure = () => {
+      setWide(innerWidth > 860);
+      if (view.current && track.current) setMax(Math.max(0, track.current.scrollWidth - view.current.clientWidth));
+    };
+    measure();
+    addEventListener('resize', measure);
+    return () => removeEventListener('resize', measure);
   }, []);
 
-  const seg = (i: number) => (i <= active ? 'pb-seg on' : 'pb-seg');
+  const { scrollYProgress } = useScroll({ target: outer, offset: ['start start', 'end end'] });
+  const x = useTransform(scrollYProgress, [0.04, 0.96], [0, -max], { clamp: true });
+  const beam = useTransform(scrollYProgress, [0.04, 0.96], [0, 1], { clamp: true });
+  useMotionValueEvent(scrollYProgress, 'change', (v) => setActive(Math.min(steps.length - 1, Math.max(0, Math.round(v * (steps.length - 1))))));
 
   return (
-    <div className="pb">
-      <aside className="pb-pillar" aria-hidden="true">
-        <svg viewBox="0 0 240 640" width="240" height="640">
-          <g className={seg(0)}>
-            <rect x="10" y="586" width="220" height="34" rx="4" />
-            <rect x="28" y="556" width="184" height="30" rx="15" />
-          </g>
-          <g className={seg(1)}>
-            <rect x="48" y="336" width="144" height="220" />
-            {flutes(336, 220)}
-          </g>
-          <g className={seg(2)}>
-            <rect x="48" y="136" width="144" height="200" />
-            {flutes(136, 200)}
-          </g>
-          <g className={seg(3)}>
-            <path d="M48 136 28 100h184l-20 36Z" />
-            <rect x="10" y="62" width="220" height="38" rx="4" />
-          </g>
-        </svg>
-      </aside>
-
-      <ol className="pb-steps">
-        {steps.map((s, i) => (
-          <li
-            key={s.title}
-            ref={(el) => { refs.current[i] = el; }}
-            data-i={i}
-            className={`pb-step${i === active ? ' is-active' : ''}`}
-            style={{ ['--bg' as string]: s.bg, ['--fg' as string]: s.fg, ['--pill' as string]: s.pill, ['--pillfg' as string]: s.pillFg }}
-          >
-            <div className="pb-text">
-              <span className="pb-num">0{i + 1}</span>
-              <h3>{s.title}</h3>
-              <p>
-                {s.text}
-                <span className="pb-get">
-                  <b>You get</b> {s.get}
-                </span>
-              </p>
-              <span className="pb-time">{s.time}</span>
-            </div>
-          </li>
-        ))}
-      </ol>
+    <div className="tl" ref={outer}>
+      <div className="tl-stick">
+        <div className="tl-count" aria-hidden="true">
+          <b>0{active + 1}</b> / 0{steps.length}
+        </div>
+        <div className="tl-view" ref={view}>
+          <div className="tl-beam" aria-hidden="true">
+            <motion.i style={{ scaleX: wide ? beam : 1 }} />
+          </div>
+          <motion.ol className="tl-track" ref={track} style={{ x: wide ? x : 0 }}>
+            {steps.map((s, i) => (
+              <li key={s.title} className={`tl-step${i <= active ? ' on' : ''}${i === active ? ' now' : ''}`}>
+                <span className="tl-node" aria-hidden="true" />
+                <div className="tl-box">
+                  <span className="tl-num">0{i + 1}</span>
+                  <h3>{s.title}</h3>
+                  <p>{s.text}</p>
+                  <p className="tl-get">
+                    <b>You get</b>
+                    {s.get}
+                  </p>
+                  <span className="tl-time">{s.time}</span>
+                </div>
+              </li>
+            ))}
+          </motion.ol>
+        </div>
+      </div>
     </div>
   );
 }

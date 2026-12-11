@@ -113,14 +113,12 @@ export default function FaqTabs() {
                     <motion.span
                       className="faq-icon"
                       animate={{
-                        rotate: isOpen ? 45 : 0,
-                        backgroundColor: isOpen ? '#de542d' : 'rgba(222,84,45,0)',
                       }}
                       transition={{ duration: 0.35, ease }}
                     >
-                      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+                      <motion.svg animate={{ rotate: isOpen ? 45 : 0 }} transition={{ duration: 0.35, ease }} viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
                         <path d="M12 5v14M5 12h14" />
-                      </svg>
+                      </motion.svg>
                     </motion.span>
                   </button>
                   <AnimatePresence initial={false}>

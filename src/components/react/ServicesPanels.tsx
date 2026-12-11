@@ -19,7 +19,7 @@ const items = [
     text: 'Built no-code or coded from scratch, whichever suits you. Fast, accessible, SEO-ready, and yours to edit without us.',
     time: 'Two to three weeks',
     scene: 'code',
-    bg: '#f6f2ea',
+    bg: '#ffffff',
     fg: '#14110f',
     icon: '<path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/>',
   },
@@ -29,7 +29,7 @@ const items = [
     time: 'Three to five weeks',
     scene: 'brand',
     bg: '#b9411f',
-    fg: '#f6f2ea',
+    fg: '#ffffff',
     icon: '<circle cx="8" cy="8" r="5"/><rect x="12" y="12" width="9" height="9" rx="1.5"/>',
   },
   {
@@ -104,9 +104,9 @@ export default function ServicesPanels() {
               {on && (
                 <motion.div
                   className="sp-card"
-                  initial={{ clipPath: 'inset(100% 0% 0% 0% round 12px)' }}
-                  animate={{ clipPath: 'inset(0% 0% 0% 0% round 12px)', transition: { duration: 0.75, ease, delay: 0.45 } }}
-                  exit={{ clipPath: 'inset(100% 0% 0% 0% round 12px)', transition: { duration: 0.3, ease } }}
+                  initial={{ clipPath: 'polygon(24px 100%, 100% 100%, 100% 100%, 0px 100%, 0px 100%)' }}
+                  animate={{ clipPath: 'polygon(24px 0%, 100% 0%, 100% 100%, 0px 100%, 0px 24px)', transition: { duration: 0.75, ease, delay: 0.45 } }}
+                  exit={{ clipPath: 'polygon(24px 100%, 100% 100%, 100% 100%, 0px 100%, 0px 100%)', transition: { duration: 0.3, ease } }}
                 >
                   {[<h3 key="h">{s.title}</h3>, <p key="p">{s.text}</p>, <span key="t" className="sp-time">{s.time}</span>].map((el, i) => (
                     <motion.div

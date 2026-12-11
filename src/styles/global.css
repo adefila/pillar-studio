@@ -11,8 +11,8 @@
   --ink: #14110f;
   --ink-2: #1e1a17;
   --ink-line: #34302c;
-  --cream: #f6f2ea;
-  --cream-2: #ece5d6;
+  --cream: #ffffff;
+  --cream-2: #f3f3f3;
   --text-on-dark: #ffffff;
   --muted-on-dark: #ffffff;
   --text-on-light: #14110f;
@@ -261,4 +261,126 @@ html.loading .in {
 .talk {
   text-transform: none;
   letter-spacing: -0.015em;
+}
+
+
+/* ---- v2: square, flat, pure white, pillar pattern ---- */
+*,
+*::before,
+*::after {
+  border-radius: 0 !important;
+}
+/* Pillar backdrop: one fixed-size picture per section that slowly drifts in a loop */
+.pat-light,
+.pat-dark {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+}
+.pat-light::before,
+.pat-dark::before {
+  content: '';
+  position: sticky;
+  top: 0;
+  z-index: -1;
+  display: block;
+  height: calc(100vh + 200px);
+  margin: -200px 0 -100vh;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  pointer-events: none;
+  opacity: 0.55;
+  will-change: transform;
+  animation: pat-drift 32s ease-in-out infinite alternate;
+}
+.pat-light::before {
+  background-image: url('/pattern/colonnade-light.webp');
+}
+.pat-dark::before {
+  background-image: url('/pattern/colonnade-dark.webp');
+}
+@keyframes pat-drift {
+  from { transform: scale(1.04) translate3d(-1.5%, -1%, 0); }
+  to { transform: scale(1.14) translate3d(1.5%, 1%, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pat-light::before,
+  .pat-dark::before { animation: none; }
+}
+
+/* Regular weight, tighter headlines */
+h1,
+h2,
+h3,
+.wide,
+.statement {
+  font-weight: 400 !important;
+  letter-spacing: -0.06em !important;
+}
+
+/* Cut-corner buttons: one chamfered corner, square elsewhere */
+.btn,
+.btn-cream,
+.btn-dark,
+.pricing-cta,
+.talk,
+.sheet-cta {
+  clip-path: polygon(12px 0, 100% 0, 100% 100%, 0 100%, 0 12px);
+}
+
+/* Cut-corner cards */
+.tl-box,
+.info,
+.sp-card,
+.faq-item,
+.phone {
+  clip-path: polygon(24px 0, 100% 0, 100% 100%, 0 100%, 0 24px);
+}
+
+/* Cut-corner outline: the card colour sits inside a 1px edge that follows the cut */
+.plan-card {
+  position: relative;
+  isolation: isolate;
+  background: #cfcfcf !important;
+  clip-path: polygon(24px 0, 100% 0, 100% 100%, 0 100%, 0 24px);
+  box-shadow: none !important;
+  transition: color 0.35s;
+}
+.plan-card::before {
+  content: '';
+  position: absolute;
+  inset: 0.5px;
+  z-index: -1;
+  background: #ffffff;
+  clip-path: polygon(23.7px 0, 100% 0, 100% 100%, 0 100%, 0 23.7px);
+  transition: background 0.35s;
+}
+.plan-card:hover::before {
+  background: var(--ink);
+}
+.plan-card:hover,
+.plan-card:hover h3,
+.plan-card:hover .plan-price,
+.plan-card:hover li {
+  color: #ffffff;
+}
+.plan-card:hover .plan-pre,
+.plan-card:hover .plan-suffix,
+.plan-card:hover .plan-blurb,
+.plan-card:hover li svg {
+  color: rgba(255, 255, 255, 0.75);
+}
+
+/* Cards share the button's hover: they flood to ink and the text turns white */
+.info {
+  transition: background 0.35s, color 0.35s;
+}
+.card:hover .info {
+  background: var(--ink);
+  color: #ffffff;
+}
+.card:hover .info .stat span,
+.card:hover .info .meta p {
+  color: rgba(255, 255, 255, 0.75);
 }

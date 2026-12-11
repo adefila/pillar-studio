@@ -8,11 +8,11 @@ const { variant, tone = 'orange' } = Astro.props;
 
 // [background, main, contrast, accent]
 const tones = {
-  orange: ['#de542d', '#14110f', '#f6f2ea', '#b9411f'],
-  ink: ['#14110f', '#de542d', '#f6f2ea', '#34302c'],
-  sand: ['#e5dccb', '#de542d', '#14110f', '#f6f2ea'],
-  rust: ['#b9411f', '#f6f2ea', '#14110f', '#de542d'],
-  cream: ['#f6f2ea', '#de542d', '#14110f', '#e5dccb'],
+  orange: ['#de542d', '#14110f', '#ffffff', '#b9411f'],
+  ink: ['#14110f', '#de542d', '#ffffff', '#34302c'],
+  sand: ['#e5dccb', '#de542d', '#14110f', '#ffffff'],
+  rust: ['#b9411f', '#ffffff', '#14110f', '#de542d'],
+  cream: ['#ffffff', '#de542d', '#14110f', '#e5dccb'],
 } as const;
 const [bg, c1, c2, c3] = tones[tone];
 

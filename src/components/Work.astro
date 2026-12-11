@@ -2,14 +2,14 @@
 import Art from './Art.astro';
 // Placeholder projects: swap for real ones. Each card draws a code mockup until a real screenshot is added.
 const projects = [
-  { name: 'Northwind Studio', type: 'Website and brand', year: '2026', metric: 'Enquiries +212%', tone: 'orange', art: 'pillars' },
-  { name: 'Lumen Clinic', type: 'Website design', year: '2026', metric: 'Bookings 3.1x', tone: 'ink', art: 'arches' },
-  { name: 'Oakline Homes', type: 'Custom build', year: '2025', metric: 'Loads in 0.9s', tone: 'sand', art: 'blocks' },
-  { name: 'Brightpath', type: 'Brand and website', year: '2025', metric: 'Sign-ups +64%', tone: 'rust', art: 'steps' },
+  { name: 'Northwind Studio', type: 'Website and brand', year: '2026', stat: '+212%', label: 'More enquiries after launch', tone: 'orange', art: 'pillars' },
+  { name: 'Lumen Clinic', type: 'Website design', year: '2026', stat: '3.1x', label: 'More bookings in the first quarter', tone: 'ink', art: 'arches' },
+  { name: 'Oakline Homes', type: 'Custom build', year: '2025', stat: '0.9s', label: 'Average page load on mobile', tone: 'sand', art: 'blocks' },
+  { name: 'Brightpath', type: 'Brand and website', year: '2025', stat: '+64%', label: 'More sign-ups from the new site', tone: 'rust', art: 'steps' },
 ];
 ---
 
-<section class="work" id="work">
+<section class="work pat-light" id="work">
   <div class="container">
     <div class="head">
       <h2 class="wide"><span class="dim">Selected</span> work</h2>
@@ -24,7 +24,6 @@ const projects = [
         <article class={`card ${p.tone}`}>
           <div class="panel">
             <Art variant={p.art} tone={p.tone} />
-            <span class="chip">{p.metric}</span>
             <div class="drift">
               <div class="browser">
                 <div class="bar"><b></b><b></b><b></b></div>
@@ -40,9 +39,15 @@ const projects = [
               </div>
             </div>
           </div>
-          <div class="meta">
-            <h3>{p.name}</h3>
-            <p>{p.type}<i></i>{p.year}</p>
+          <div class="info">
+            <div class="meta">
+              <h3>{p.name}</h3>
+              <p>{p.type}<i></i>{p.year}</p>
+            </div>
+            <div class="stat">
+              <b>{p.stat}</b>
+              <span>{p.label}</span>
+            </div>
           </div>
         </article>
       ))}
@@ -85,12 +90,12 @@ const projects = [
     margin-top: clamp(32px, 4vw, 56px);
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: clamp(40px, 4vw, 56px) clamp(16px, 2vw, 32px);
+    gap: 32px 8px;
   }
 
   .card {
     --bg: #de542d;
-    --win: #f6f2ea;
+    --win: #ffffff;
     --bar: #14110f;
     --accent: #de542d;
   }
@@ -224,12 +229,34 @@ const projects = [
   .card:nth-child(3) .blob { border-radius: 8px; }
   .card:nth-child(4) .blob { border-radius: 50% 50% 0 0; }
 
+  /* Flat grey info box under the art, with the result as a big number */
+  .info {
+    margin-top: 8px;
+    padding: 24px;
+    background: #f3f3f3;
+  }
   .meta {
     display: flex;
     justify-content: space-between;
     align-items: baseline;
     gap: 16px;
-    padding-top: 16px;
+  }
+  .stat {
+    margin-top: 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .stat b {
+    font-family: var(--font-display);
+    font-size: 40px;
+    font-weight: 500;
+    letter-spacing: -0.05em;
+    line-height: 1;
+  }
+  .stat span {
+    color: var(--muted-on-light);
+    font-size: 14px;
   }
   .meta h3 {
     font-size: 20px;
