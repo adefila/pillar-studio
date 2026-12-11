@@ -1,0 +1,138 @@
+---
+import Base from '../../layouts/Base.astro';
+import { projects } from '../../data/projects';
+
+export function getStaticPaths() {
+  return projects.map((p, i) => ({ params: { slug: p.slug }, props: { p, next: projects[(i + 1) % projects.length] } }));
+}
+const { p, next } = Astro.props;
+---
+
+<Base title={`${p.name} case study | Pillar Studio`} description={p.intro}>
+  <article class="case">
+    <div class="container">
+      <a class="crumb" href="/#work">Case studies <i>//</i> {p.name}</a>
+      <h1>{p.headline}</h1>
+      <p class="intro">{p.intro}</p>
+
+      <dl class="facts">
+        {p.facts.map((f) => (
+          <div class="fact">
+            <dd>{f.value}</dd>
+            <dt>{f.label}</dt>
+          </div>
+        ))}
+        <div class="fact">
+          <dd>{p.year}</dd>
+          <dt>Year</dt>
+        </div>
+      </dl>
+
+      <div class="shots">
+        {p.images.map((im) => (
+          <figure>
+            <img src={im.src} alt={im.alt} loading="lazy" decoding="async" />
+            <figcaption>{im.caption}</figcaption>
+          </figure>
+        ))}
+      </div>
+
+      <a class="next" href={`/work/${next.slug}`}>
+        <span>Next project</span>
+        <b>{next.name}</b>
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg>
+      </a>
+    </div>
+  </article>
+</Base>
+
+<style>
+  .case {
+    background: var(--cream);
+    color: var(--text-on-light);
+    padding-block: 144px clamp(80px, 10vw, 144px);
+  }
+  .crumb {
+    display: inline-block;
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: rgba(20, 17, 15, 0.6);
+  }
+  .crumb i { font-style: normal; margin-inline: 4px; }
+  .crumb:hover { color: var(--ink); }
+  h1 {
+    margin-top: 24px;
+    max-width: 18ch;
+    font-size: clamp(40px, 6vw, 72px);
+    line-height: 1.04;
+  }
+  .intro {
+    margin-top: 24px;
+    max-width: 56ch;
+    font-size: 16px;
+    line-height: 24px;
+    color: rgba(20, 17, 15, 0.7);
+  }
+  .facts {
+    margin-top: 48px;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .fact {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+    gap: 8px;
+    padding: 24px;
+    background: #f3f3f3;
+    clip-path: polygon(24px 0, 100% 0, 100% 100%, 0 100%, 0 24px);
+    transition: background 0.35s, color 0.35s;
+  }
+  .fact:hover { background: var(--ink); color: #ffffff; }
+  .fact dd { margin: 0; font-size: 20px; line-height: 24px; letter-spacing: -0.04em; font-weight: 400; }
+  .fact dt { font-size: 14px; line-height: 24px; color: rgba(20, 17, 15, 0.6); }
+  .fact:hover dt { color: rgba(255, 255, 255, 0.75); }
+  .shots {
+    margin-top: 8px;
+    display: grid;
+    gap: 8px;
+  }
+  figure { margin: 0; }
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    background: #f3f3f3;
+  }
+  figcaption {
+    padding: 16px 0 32px;
+    font-size: 14px;
+    line-height: 24px;
+    color: rgba(20, 17, 15, 0.6);
+    max-width: 60ch;
+  }
+  .next {
+    margin-top: 32px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 24px;
+    background: #f3f3f3;
+    clip-path: polygon(24px 0, 100% 0, 100% 100%, 0 100%, 0 24px);
+    transition: background 0.35s, color 0.35s;
+  }
+  .next span { font-size: 14px; color: rgba(20, 17, 15, 0.6); }
+  .next b { margin-right: auto; font-size: 32px; font-weight: 400; letter-spacing: -0.06em; }
+  .next:hover { background: var(--ink); color: #ffffff; }
+  .next:hover span { color: rgba(255, 255, 255, 0.75); }
+  @media (max-width: 860px) {
+    .case { padding-top: 112px; }
+    .facts { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 480px) {
+    .facts { grid-template-columns: 1fr; }
+  }
+</style>

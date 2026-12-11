@@ -96,7 +96,7 @@ export default function Pricing() {
             <p className="plan-blurb">{p.blurb}</p>
 
             <a href="#contact" className="pricing-cta" style={{ '--cta-bg': p.btn[0], '--cta-fg': p.btn[1], '--cta-dot': p.btn[2], '--cta-arrow': p.btn[3], '--cta-flood': p.btn[4], '--cta-hover-fg': p.btn[5] } as React.CSSProperties}>
-              Get started
+              Book a free call
               <span className="pricing-arr">
                 <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                   <path d="M7 17 17 7M8 7h9v9" />

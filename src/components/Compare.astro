@@ -3,7 +3,7 @@
 const cols = ['Pillar Studio', 'Typical agency', 'Freelancer'];
 const rows: { label: string; vals: [string, boolean][] }[] = [
   { label: 'Price', vals: [['Fixed after the first call', true], ['Hourly, often over budget', false], ['Low, but scope drifts', false]] },
-  { label: 'Time to launch', vals: [['1 to 3 weeks', true], ['2 to 4 months', false], ['Depends on their queue', false]] },
+  { label: 'Time to launch', vals: [['About 3 weeks', true], ['2 to 4 months', false], ['Depends on their queue', false]] },
   { label: 'Page speed', vals: [['Fast builds, almost no bloat', true], ['Heavy page builders', false], ['Varies with the theme', false]] },
   { label: 'Edit it yourself', vals: [['Simple editor and a short video', true], ['Pay for each change', false], ['Sometimes', false]] },
   { label: 'Who you talk to', vals: [['The people building it', true], ['An account manager', false], ['One person, if free', false]] },
@@ -91,9 +91,9 @@ const rows: { label: string; vals: [string, boolean][] }[] = [
     align-items: center;
     gap: 16px;
     font-family: var(--font-display);
-    font-size: 20px;
+    font-size: 16px;
     font-weight: 500;
-    line-height: 1.2;
+    line-height: 24px;
     letter-spacing: -0.03em;
   }
   .tick {
@@ -102,19 +102,19 @@ const rows: { label: string; vals: [string, boolean][] }[] = [
   }
   .them {
     font-family: var(--font-display);
-    font-size: 20px;
+    font-size: 16px;
     font-weight: 500;
-    line-height: 1.2;
+    line-height: 24px;
     letter-spacing: -0.03em;
     opacity: 0.62;
   }
   .them s {
-    text-decoration-thickness: 1.5px;
+    text-decoration-thickness: 1px;
     text-decoration-color: rgba(255, 255, 255, 0.55);
   }
   .label {
     font-family: var(--font-display);
-    font-size: 20px;
+    font-size: 16px;
     letter-spacing: -0.03em;
   }
   .row:not(.hd) {
@@ -137,7 +137,7 @@ const rows: { label: string; vals: [string, boolean][] }[] = [
     .us,
     .them,
     .label {
-      font-size: 18px;
+      font-size: 16px;
     }
     .them::before {
       content: attr(data-who) ': ';

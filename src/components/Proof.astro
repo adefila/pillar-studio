@@ -27,7 +27,7 @@ const glyphs = [
 import Col from './Col.astro';
 ---
 
-<section class="proof" id="proof">
+<section class="proof pat-light" id="proof">
   <div class="container">
     <h2 class="wide">
       Hear stories
@@ -50,8 +50,6 @@ import Col from './Col.astro';
     </h2>
 
     <div class="stage">
-      <Col class="dc-col l" width={44} flutes={3} />
-      <Col class="dc-col r" width={44} flutes={3} />
     <div class="deck" data-deck tabindex="0" aria-roledescription="carousel" aria-label="Client testimonials">
       {quotes.map((q, i) => (
         <figure class:list={['card', q.tone]} data-pos={i}>
