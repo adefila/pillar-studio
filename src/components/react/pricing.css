@@ -171,3 +171,10 @@
 @media (max-width: 960px) {
   .pricing::-webkit-scrollbar { display: none; }
 }
+
+.plan-incl {
+  margin: 12px 0 0;
+  font-size: 14px;
+  line-height: 24px;
+  color: rgba(20, 17, 15, 0.6);
+}

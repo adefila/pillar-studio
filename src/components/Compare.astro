@@ -121,28 +121,49 @@ const rows: { label: string; vals: [string, boolean][] }[] = [
     transition: opacity 0.35s;
   }
   /* Point at one row and the others fade back */
-  .list:has(.row:not(.hd):hover) .row:not(.hd):not(:hover) {
-    opacity: 0.25;
+  @media (hover: hover) and (min-width: 861px) {
+    .list:has(.row:not(.hd):hover) .row:not(.hd):not(:hover) {
+      opacity: 0.25;
+    }
   }
 
   @media (max-width: 860px) {
     .hd {
       display: none;
     }
+    .list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
     .row {
       grid-template-columns: 1fr;
+      align-content: start;
       row-gap: 8px;
-      padding-block: 24px;
+      padding: 24px;
+      background: #1e1a17;
+      clip-path: polygon(24px 0, 100% 0, 100% 100%, 0 100%, 0 24px);
     }
-    .us,
-    .them,
     .label {
+      font-size: 14px;
+      opacity: 0.6;
+    }
+    .us {
       font-size: 16px;
+      padding-bottom: 8px;
+    }
+    .them {
+      font-size: 14px;
     }
     .them::before {
       content: attr(data-who) ': ';
       text-decoration: none;
       font-weight: 500;
+    }
+  }
+  @media (max-width: 560px) {
+    .list {
+      grid-template-columns: minmax(0, 1fr);
     }
   }
 

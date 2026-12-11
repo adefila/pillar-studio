@@ -22,6 +22,7 @@ import { projects } from '../data/projects';
             <div class="meta">
               <h3>{p.name}</h3>
               <p>{p.type}<i></i>{p.year}</p>
+              <span class="line">{p.line}</span>
             </div>
             <span class="go">
               View case study
@@ -123,6 +124,18 @@ import { projects } from '../data/projects';
   }
   .card:hover .meta p {
     color: rgba(255, 255, 255, 0.75);
+  }
+  .meta .line {
+    display: block;
+    margin-top: 16px;
+    max-width: 34ch;
+    font-size: 14px;
+    line-height: 24px;
+    color: var(--text-on-light);
+    transition: color 0.35s;
+  }
+  .card:hover .meta .line {
+    color: #ffffff;
   }
   .meta i {
     width: 4px;

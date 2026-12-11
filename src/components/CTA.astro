@@ -425,6 +425,23 @@ const dropdowns = [
     });
   });
 
+  // A pricing card's button pre-selects its plan in the budget dropdown
+  document.addEventListener('click', (e) => {
+    const a = (e.target as HTMLElement).closest<HTMLElement>('[data-budget]');
+    if (!a) return;
+    const value = a.dataset.budget ?? '';
+    const dd = document.getElementById('budget-list')?.closest<HTMLElement>('[data-dd]');
+    if (!dd) return;
+    const opts = Array.from(dd.querySelectorAll<HTMLElement>('[role="option"]'));
+    const hit = opts.find((o) => o.dataset.value === value);
+    if (!hit) return;
+    opts.forEach((o) => o.setAttribute('aria-selected', String(o === hit)));
+    const input = dd.querySelector<HTMLInputElement>('input[type="hidden"]');
+    const val = dd.querySelector<HTMLElement>('.val');
+    if (input) input.value = value;
+    if (val) val.textContent = value;
+  });
+
   const form = document.getElementById('contact-form') as HTMLFormElement | null;
   if (form) {
     const status = form.querySelector('.status') as HTMLElement;

@@ -65,6 +65,12 @@ function Price({ value, go }: { value: number; go: boolean }) {
   return <>{n.toLocaleString('en-US')}</>;
 }
 
+const budgetFor: Record<string, string> = {
+  landing: 'Landing page, from $2,500',
+  site: 'Full website, from $4,000',
+  partner: 'Monthly partner, $1,800 a month',
+};
+
 export default function Pricing() {
   const ref = useRef<HTMLDivElement>(null);
   const seen = useInView(ref, { once: true, margin: '0px 0px -15% 0px' });
@@ -96,8 +102,9 @@ export default function Pricing() {
               <span className="plan-suffix">{p.suffix}</span>
             </div>
             <p className="plan-blurb">{p.blurb}</p>
+            <p className="plan-incl">A reply within one working day. A progress note every Thursday. Your first call is free.</p>
 
-            <a href="#contact" className="pricing-cta" style={{ '--cta-bg': p.btn[0], '--cta-fg': p.btn[1], '--cta-dot': p.btn[2], '--cta-arrow': p.btn[3], '--cta-flood': p.btn[4], '--cta-hover-fg': p.btn[5] } as React.CSSProperties}>
+            <a href="#contact" data-budget={budgetFor[p.id]} className="pricing-cta" style={{ '--cta-bg': p.btn[0], '--cta-fg': p.btn[1], '--cta-dot': p.btn[2], '--cta-arrow': p.btn[3], '--cta-flood': p.btn[4], '--cta-hover-fg': p.btn[5] } as React.CSSProperties}>
               Book a free call
               <span className="pricing-arr">
                 <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">

@@ -5,6 +5,7 @@ export interface Project {
   type: string;
   year: string;
   card: string;
+  line: string;
   headline: string;
   intro: string;
   facts: { label: string; value: string }[];
@@ -18,6 +19,7 @@ export const projects: Project[] = [
     type: 'Website redesign',
     year: '2026',
     card: '/work/emea-b.webp',
+    line: 'A recruitment site where candidates reach the right specialism in one click.',
     headline: 'A recruitment website that shows every specialism at a glance',
     intro:
       'EMEA places mid to senior people across Switzerland, the Netherlands and the wider region. The redesign puts job search at the top and turns eight specialisms into one panel you can scan, open and act on.',
@@ -38,6 +40,7 @@ export const projects: Project[] = [
     type: 'Brand identity',
     year: '2026',
     card: '/work/triadra-card.webp',
+    line: 'A brand a security lead can trust at first sight.',
     headline: 'A brand for the moment a deal goes quiet',
     intro:
       'Triadra is a concept B2B SaaS product: an AI tool that drafts vendor security questionnaires from a company’s own policies and evidence, with a source attached to every answer. It needed an identity a security lead would trust at first sight.',
