@@ -1,7 +1,8 @@
 ---
-// A grid of grey chamfered boxes: title and text.
+// A grid of grey chamfered boxes: optional photo, title and text.
+import GlassTile from './GlassTile.astro';
 interface Props {
-  items: { title: string; text: string }[];
+  items: { title: string; text: string; photo?: string }[];
   cols?: number;
   dark?: boolean;
 }
@@ -11,6 +12,7 @@ const { items, cols = 3, dark = false } = Astro.props;
 <ul class:list={['ig', dark && 'dark']} style={`--cols:${cols}`}>
   {items.map((i) => (
     <li>
+      {i.photo && <div class="ph"><GlassTile src={i.photo} ratio="16 / 10" /></div>}
       <h3>{i.title}</h3>
       <p>{i.text}</p>
     </li>
@@ -36,6 +38,12 @@ const { items, cols = 3, dark = false } = Astro.props;
   li:hover {
     background: var(--ink);
     color: #ffffff;
+  }
+  .ph {
+    margin-bottom: 24px;
+  }
+  .ph :global(.gt) {
+    clip-path: none;
   }
   h3 {
     font-size: 20px;

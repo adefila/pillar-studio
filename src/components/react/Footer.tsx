@@ -11,7 +11,6 @@ const columns = [
     links: [
       ['Work', '/work'],
       ['Services', '/services'],
-      ['Process', '/process'],
       ['Pricing', '/pricing'],
       ['About', '/about'],
       ['Insights', '/insights'],

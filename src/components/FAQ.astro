@@ -1,5 +1,6 @@
 ---
 import FaqTabs from './react/FaqTabs.tsx';
+const { initial = 'process' } = Astro.props;
 ---
 
 <section class="faq pat-dark" id="faq">
@@ -13,7 +14,7 @@ import FaqTabs from './react/FaqTabs.tsx';
       </div>
     </div>
 
-    <FaqTabs client:visible />
+    <FaqTabs client:visible initial={initial} />
   </div>
 </section>
 

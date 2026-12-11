@@ -46,8 +46,8 @@ const groups = [
 
 const ease = [0.2, 0.8, 0.2, 1] as const;
 
-export default function FaqTabs() {
-  const [tab, setTab] = useState(0);
+export default function FaqTabs({ initial = 'process' }: { initial?: string }) {
+  const [tab, setTab] = useState(Math.max(0, groups.findIndex((g) => g.id === initial)));
   const [open, setOpen] = useState<number | null>(0);
   const group = groups[tab];
 
