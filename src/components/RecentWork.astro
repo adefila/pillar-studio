@@ -1,11 +1,13 @@
 ---
 import { projects } from '../data/projects';
+const { only = [] } = Astro.props;
+const list = only.length ? only.map((s) => projects.find((x) => x.slug === s)).filter(Boolean) : projects;
 ---
 
 <section class="recent">
   <div class="container row">
     <ul>
-      {projects.map((p) => (
+      {list.map((p) => (
         <li>
           <a href={`/work/${p.slug}`}><b>{p.name}</b><span>{p.type}</span></a>
         </li>
