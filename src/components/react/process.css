@@ -1,15 +1,16 @@
 .tl {
   position: relative;
-  height: calc(440px + 220vh);
+  height: 320vh;
   margin-top: clamp(32px, 4vw, 56px);
 }
 .tl-stick {
   position: sticky;
-  top: 88px;
-  height: 440px;
+  top: 0;
+  height: 100vh;
+  padding-top: 56px;
+  justify-content: center;
   display: flex;
   flex-direction: column;
-  justify-content: flex-start;
   gap: 32px;
 }
 .tl-count {
@@ -138,6 +139,7 @@
   .tl-stick {
     position: static;
     height: auto;
+    padding-top: 0;
   }
   .tl-count {
     display: none;

@@ -30,7 +30,7 @@ export default function ProcessCards() {
     return () => removeEventListener('resize', measure);
   }, []);
 
-  const { scrollYProgress } = useScroll({ target: outer, offset: ['start 88px', 'end 528px'] });
+  const { scrollYProgress } = useScroll({ target: outer, offset: ['start start', 'end end'] });
   const x = useTransform(scrollYProgress, [0.04, 0.96], [0, -max], { clamp: true });
   const beam = useTransform(scrollYProgress, [0.04, 0.96], [0, 1], { clamp: true });
   useMotionValueEvent(scrollYProgress, 'change', (v) => setActive(Math.min(steps.length - 1, Math.max(0, Math.round(v * (steps.length - 1))))));
