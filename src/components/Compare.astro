@@ -18,28 +18,22 @@ const rows: { label: string; vals: [string, boolean][] }[] = [
       <p>The usual options next to working with a small, focused team.</p>
     </div>
 
-    <div class="scroller">
-      <div class="table" data-table role="table" aria-label="Pillar Studio compared with other options">
-        <div class="row hd" role="row">
-          <span></span>
-          {cols.map((c, i) => <span class:list={['cell', 'colhead', i === 0 && 'us']} role="columnheader">{c}</span>)}
-        </div>
-        {rows.map((r, ri) => (
-          <div class="row" role="row" style={`--i:${ri}`}>
-            <span class="label" role="rowheader">{r.label}</span>
-            {r.vals.map(([text, good], i) => (
-              <span class:list={['cell', i === 0 && 'us', i === 0 && ri === rows.length - 1 && 'last']} role="cell">
-                <span class="cb">
-                <svg class:list={['ico', good ? 'yes' : 'no']} viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  {good ? <path d="m5 12.5 4.5 4.5L19 7.5" /> : <path d="M6 12h12" />}
-                </svg>
-                <span>{text}</span>
-                </span>
-              </span>
-            ))}
-          </div>
-        ))}
+    <div class="list" data-table role="table" aria-label="Pillar Studio compared with other options">
+      <div class="row hd" role="row">
+        <span></span>
+        {cols.map((c, i) => <span class:list={['colhead', i === 0 && 'us-h']} role="columnheader">{c}</span>)}
       </div>
+      {rows.map((r, ri) => (
+        <div class="row" role="row" style={`--i:${ri}`}>
+          <span class="label" role="rowheader">{r.label}</span>
+          <span class="us" role="cell">
+            <svg class="tick" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5" /></svg>
+            <span>{r.vals[0][0]}</span>
+          </span>
+          <span class="them" role="cell" data-who={cols[1]}><s>{r.vals[1][0]}</s></span>
+          <span class="them" role="cell" data-who={cols[2]}><s>{r.vals[2][0]}</s></span>
+        </div>
+      ))}
     </div>
   </div>
 </section>
@@ -59,175 +53,110 @@ const rows: { label: string; vals: [string, boolean][] }[] = [
   }
   h2 {
     font-size: 48px;
+    color: #ffffff;
   }
   .head p {
     margin: 0 0 6px;
     max-width: 300px;
     color: #ffffff;
   }
-  .scroller {
-    margin-top: clamp(24px, 4vw, 56px);
-    padding: 56px 24px 56px;
-    overflow-x: auto;
-  }
-  .table {
-    min-width: 800px;
+  .list {
+    margin-top: clamp(48px, 6vw, 80px);
   }
   .row {
     display: grid;
-    grid-template-columns: 0.8fr repeat(3, 1fr);
-    column-gap: 8px;
-    align-items: stretch;
+    grid-template-columns: 0.7fr 1.6fr 1fr 1fr;
+    column-gap: 56px;
+    align-items: center;
+    padding-block: 32px;
+  }
+  .hd {
+    padding-block: 8px 0;
+  }
+  .colhead {
+    font-size: 14px;
+    font-weight: 500;
+    opacity: 0.5;
+  }
+  .colhead.us-h {
+    opacity: 1;
+    color: var(--orange);
   }
   .label {
-    display: flex;
-    align-items: center;
-    padding: 24px 16px 24px 0;
-    font-family: var(--font-display);
-    font-size: 20px;
+    font-size: 14px;
     font-weight: 500;
-    letter-spacing: -0.04em;
   }
-  .cell {
+  .us {
     display: flex;
     align-items: center;
     gap: 16px;
-    margin-block: 5px;
-    padding: 24px 24px;
-    border-radius: 8px;
-    background: #1f1b18;
-    font-size: 14px;
-    line-height: 1.3;
-    transition: background 0.3s, transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+    font-family: var(--font-display);
+    font-size: 20px;
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: -0.03em;
   }
-  .row:not(.hd):hover .cell:not(.us) {
-    background: #2b2622;
-  }
-  .row:not(.hd):hover .label {
+  .tick {
+    flex-shrink: 0;
     color: var(--orange);
   }
-  .colhead {
-    background: transparent;
+  .them {
     font-family: var(--font-display);
-    font-size: 22px;
-    font-weight: 600;
-    letter-spacing: -0.04em;
-    padding-block: 24px;
-  }
-  /* Our column is a fluted orange pillar with a capital and a base */
-  .cb {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    flex: 1;
-    min-width: 0;
-  }
-  .row:not(.hd) .us {
-    padding: 8px 16px;
-  }
-  .us .cb {
-    padding: 16px;
-    border-radius: 12px;
-    background: #14110f;
-    color: #ffffff;
-  }
-  .us .ico.yes {
-    background: var(--orange);
-    color: var(--ink);
-  }
-  .us {
-    position: relative;
-    margin-block: 0;
-    border-radius: 0;
-    background-color: #de542d;
-    background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2012%208%27%20preserveAspectRatio%3D%27none%27%3E%3Crect%20width%3D%2712%27%20height%3D%278%27%20fill%3D%27%23de542d%27/%3E%3Crect%20width%3D%271.4%27%20height%3D%278%27%20fill%3D%27%23e66a43%27/%3E%3Crect%20x%3D%2710%27%20width%3D%272%27%20height%3D%278%27%20fill%3D%27%23d44b25%27/%3E%3Crect%20x%3D%2711.4%27%20width%3D%270.6%27%20height%3D%278%27%20fill%3D%27%23bb4120%27/%3E%3C/svg%3E");
-    background-size: 64px 100%;
-    background-repeat: repeat-x;
-    border-inline: 1px solid #8a2f13;
-    color: var(--ink);
+    font-size: 20px;
     font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: -0.03em;
+    opacity: 0.62;
   }
-  .row:not(.hd):hover .us {
-    background-color: #e4623b;
+  .them s {
+    text-decoration-thickness: 1.5px;
+    text-decoration-color: rgba(255, 255, 255, 0.55);
   }
-  .hd .us {
-    border-radius: 0;
+  .label {
+    font-family: var(--font-display);
+    font-size: 20px;
+    letter-spacing: -0.03em;
   }
-  /* Capital: abacus slab over a flared echinus */
-  .hd .us::before {
-    content: '';
-    position: absolute;
-    left: -16px;
-    right: -16px;
-    top: -40px;
-    height: 24px;
-    border-radius: 3px;
-    background: #de542d;
-    border-top: 4px solid #f07a52;
-    border-bottom: 4px solid #b9411f;
+  .row:not(.hd) {
+    transition: opacity 0.35s;
   }
-  .hd .us::after {
-    content: '';
-    position: absolute;
-    left: -7px;
-    right: -7px;
-    top: -16px;
-    height: 24px;
-    background: #de542d;
-    border-right: 4px solid #b9411f;
-    clip-path: polygon(0 0, 100% 0, calc(100% - 7px) 100%, 7px 100%);
+  /* Point at one row and the others fade back */
+  .list:has(.row:not(.hd):hover) .row:not(.hd):not(:hover) {
+    opacity: 0.25;
   }
-  .us.last {
-    border-radius: 0;
-    margin-bottom: 0;
+
+  @media (max-width: 860px) {
+    .hd {
+      display: none;
+    }
+    .row {
+      grid-template-columns: 1fr;
+      row-gap: 8px;
+      padding-block: 24px;
+    }
+    .us,
+    .them,
+    .label {
+      font-size: 18px;
+    }
+    .them::before {
+      content: attr(data-who) ': ';
+      text-decoration: none;
+      font-weight: 500;
+    }
   }
-  /* Base: torus over a wide plinth */
-  .us.last::before {
-    content: '';
-    position: absolute;
-    left: -7px;
-    right: -7px;
-    bottom: -16px;
-    height: 16px;
-    border-radius: 999px / 70%;
-    background: #de542d;
-    border-top: 4px solid #f07a52;
-  }
-  .us.last::after {
-    content: '';
-    position: absolute;
-    left: -16px;
-    right: -16px;
-    bottom: -40px;
-    height: 24px;
-    border-radius: 3px;
-    background: #b9411f;
-    border-top: 4px solid #de542d;
-  }
-  .ico {
-    flex-shrink: 0;
-    display: block;
-    padding: 4px;
-    width: 32px;
-    height: 32px;
-    border-radius: 50%;
-  }
-  .ico.yes {
-    background: var(--ink);
-    color: #ffffff;
-  }
-  .ico.no {
-    background: #3a342f;
-    color: #ffffff;
-  }
-  .table.armed .row {
+
+  .list.armed .row {
     opacity: 0;
     transform: translateY(18px);
   }
-  .table.in .row {
+  .list.in .row {
     opacity: 1;
     transform: none;
     transition: opacity 0.6s calc(var(--i) * 0.08s), transform 0.7s calc(var(--i) * 0.08s) cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .list.in.settled .row {
+    transition: opacity 0.35s;
   }
 </style>
 
@@ -238,6 +167,7 @@ const rows: { label: string; vals: [string, boolean][] }[] = [
     new IntersectionObserver((es, o) => {
       if (es[0].isIntersecting) {
         t.classList.add('in');
+        setTimeout(() => t.classList.add('settled'), 1600);
         o.disconnect();
       }
     }, { threshold: 0.15 }).observe(t);

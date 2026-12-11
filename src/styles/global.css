@@ -5,6 +5,8 @@
 /* Pillar Studio design tokens. Colours sampled from the logo files. Flat fills only. */
 :root {
   --orange: #de542d;
+  /* Deeper orange for buttons that carry white text: 4.6:1 contrast, passes WCAG AA */
+  --orange-ui: #cc4a22;
   --orange-dark: #b9411f;
   --ink: #14110f;
   --ink-2: #1e1a17;

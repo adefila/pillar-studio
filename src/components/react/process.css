@@ -1,64 +1,121 @@
-.pc {
+.pb {
   display: grid;
-  gap: clamp(24px, 3vw, 40px);
+  grid-template-columns: 240px 1fr;
+  gap: clamp(32px, 6vw, 96px);
   margin-top: clamp(40px, 5vw, 72px);
+  align-items: start;
 }
-.pc-card {
+.pb-pillar {
   position: sticky;
-  display: grid;
-  grid-template-columns: 1fr 1.05fr;
-  gap: clamp(24px, 3vw, 48px);
-  min-height: clamp(360px, 36vw, 440px);
-  padding: 16px;
-  border-radius: 8px;
-  box-shadow: 0 -18px 40px rgba(20, 17, 15, 0.08);
+  top: 112px;
 }
-.pc-text {
+.pb-pillar svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: calc(100vh - 160px);
+}
+/* Unbuilt parts are a dashed outline, built parts fill with orange */
+.pb-seg rect,
+.pb-seg path {
+  fill: transparent;
+  stroke: rgba(20, 17, 15, 0.35);
+  stroke-width: 1.5;
+  stroke-dasharray: 6 6;
+  transition: fill 0.7s cubic-bezier(0.2, 0.8, 0.2, 1), stroke 0.7s;
+}
+.pb-seg.on rect,
+.pb-seg.on path {
+  fill: var(--orange);
+  stroke: var(--orange);
+  stroke-dasharray: none;
+}
+.pb-flute {
+  stroke: rgba(20, 17, 15, 0.2);
+  stroke-width: 3;
+  transition: stroke 0.7s;
+}
+.pb-seg.on .pb-flute {
+  stroke: #b9411f;
+}
+
+.pb-steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pb-step {
   display: flex;
-  flex-direction: column;
-  padding: clamp(16px, 2.4vw, 40px);
+  align-items: center;
+  min-height: 40vh;
+  padding-block: 24px;
 }
-.pc-num {
+.pb-text {
+  max-width: 640px;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: clamp(24px, 3vw, 48px);
+  align-items: start;
+  justify-items: start;
+  opacity: 0.38;
+  transition: opacity 0.5s;
+}
+.is-active .pb-text {
+  opacity: 1;
+}
+.pb-text > .pb-num {
+  grid-row: 1 / span 3;
+}
+.pb-text > :not(.pb-num) {
+  grid-column: 2;
+}
+.pb-num {
   font-family: var(--font-display);
   font-weight: 500;
-  font-size: clamp(56px, 7vw, 104px);
-  letter-spacing: -0.04em;
+  font-size: clamp(56px, 6vw, 88px);
   line-height: 0.9;
-  opacity: 0.35;
+  letter-spacing: -0.04em;
+  color: rgba(20, 17, 15, 0.3);
+  transition: color 0.5s;
 }
-.pc-card h3 {
-  margin: auto 0 0;
-  font-size: clamp(36px, 4.6vw, 64px);
+.is-active .pb-num {
+  color: var(--orange);
+}
+.pb-step h3 {
+  margin: 0;
+  font-size: clamp(36px, 4vw, 56px);
   font-weight: 500;
   letter-spacing: -0.045em;
   line-height: 1;
 }
-.pc-card p {
+.pb-step p {
   margin: 16px 0 24px;
-  max-width: 420px;
+  max-width: 380px;
   font-size: 14px;
-  line-height: 1.4;
-  opacity: 0.85;
+  line-height: 1.5;
+  color: var(--muted-on-light);
 }
-.pc-time {
-  align-self: flex-start;
+.pb-time {
   padding: 8px 16px;
   border-radius: 999px;
+  background: #14110f;
+  color: #ffffff;
   font-size: 14px;
-}
-.pc-art {
-  position: relative;
-  overflow: hidden;
-  border-radius: 8px;
-  min-height: 264px;
 }
 
 @media (max-width: 860px) {
-  /* Cards become a swipeable row with a slim custom scrollbar */
-  .pc {
+  .pb {
+    display: block;
+    margin-top: 32px;
+  }
+  .pb-pillar {
+    display: none;
+  }
+  /* Steps become a swipeable row of cards with a slim custom scrollbar */
+  .pb-steps {
     display: flex;
     gap: 12px;
-    margin: 32px -20px 0;
+    margin-inline: -20px;
     padding: 0 20px 20px;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
@@ -67,38 +124,55 @@
     scrollbar-width: thin;
     scrollbar-color: var(--orange) rgba(20, 17, 15, 0.12);
   }
-  .pc::-webkit-scrollbar {
+  .pb-steps::-webkit-scrollbar {
     height: 6px;
   }
-  .pc::-webkit-scrollbar-track {
+  .pb-steps::-webkit-scrollbar-track {
     margin-inline: 20px;
     border-radius: 999px;
     background: rgba(20, 17, 15, 0.12);
   }
-  .pc::-webkit-scrollbar-thumb {
+  .pb-steps::-webkit-scrollbar-thumb {
     border-radius: 999px;
     background: var(--orange);
   }
-  .pc-card {
+  .pb-step {
     flex: 0 0 min(84vw, 360px);
     grid-template-columns: 1fr;
     gap: 8px;
     min-height: 0;
-    position: relative;
-    top: auto !important;
-    scroll-snap-align: start;
+    padding: 16px;
+    border: 0;
     border-radius: 24px;
-    box-shadow: none;
+    background: var(--bg);
+    color: var(--fg);
+    scroll-snap-align: start;
   }
-  .pc-card h3 {
-    margin-top: 16px;
+  .pb-step:last-child {
+    border: 0;
   }
-  .pc-text {
+  .pb-text,
+  .is-active .pb-text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    opacity: 1;
     padding: 16px 8px 8px;
   }
-  .pc-art {
-    order: -1;
-    min-height: 192px;
-    border-radius: 16px;
+  .pb-step h3 {
+    margin-top: 24px;
+  }
+  .pb-num,
+  .is-active .pb-num {
+    color: currentColor;
+    opacity: 0.35;
+  }
+  .pb-step p {
+    color: currentColor;
+    opacity: 0.85;
+  }
+  .pb-time {
+    background: var(--pill);
+    color: var(--pillfg);
   }
 }

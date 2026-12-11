@@ -4,7 +4,10 @@ const email = 'hello@pillarstudio.com';
 // Set PUBLIC_FORM_ENDPOINT in .env to a form service URL (Formspree, Web3Forms, etc).
 // Without it, the form opens the visitor's email app with the message filled in.
 const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT ?? '';
-const types = ['New website', 'Redesign', 'Branding', 'Not sure yet'];
+const dropdowns = [
+  { id: 'type', name: 'type', label: 'What do you need?', options: ['New website', 'Redesign', 'Branding', 'Not sure yet'] },
+  { id: 'budget', name: 'budget', label: 'Budget', options: ['Landing page, from $2,500', 'Full website, from $4,000', 'Monthly partner, $1,800 a month', 'Not sure yet'] },
+];
 ---
 
 <section class="cta" id="contact">
@@ -36,24 +39,26 @@ const types = ['New website', 'Redesign', 'Branding', 'Not sure yet'];
         <small class="err" data-for="email"></small>
       </div>
 
-      <div class="field dd" data-dd>
-        <button type="button" class="box dd-btn" id="type-btn" aria-haspopup="listbox" aria-expanded="false" aria-controls="type-list" aria-labelledby="type-lab type-val">
-          <span class="stack">
-            <span class="lab" id="type-lab">What do you need?</span>
-            <span class="val" id="type-val">{types[0]}</span>
-          </span>
-          <svg class="chev" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
-        </button>
-        <ul class="list" id="type-list" role="listbox" aria-labelledby="type-lab" tabindex="-1" hidden>
-          {types.map((t, i) => (
-            <li role="option" id={`type-opt-${i}`} data-value={t} aria-selected={i === 0 ? 'true' : 'false'}>
-              <span>{t}</span>
-              <svg class="tick" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10" /></svg>
-            </li>
-          ))}
-        </ul>
-        <input type="hidden" name="type" value={types[0]} />
-      </div>
+      {dropdowns.map((d) => (
+        <div class="field dd" data-dd>
+          <button type="button" class="box dd-btn" id={`${d.id}-btn`} aria-haspopup="listbox" aria-expanded="false" aria-controls={`${d.id}-list`} aria-labelledby={`${d.id}-lab ${d.id}-val`}>
+            <span class="stack">
+              <span class="lab" id={`${d.id}-lab`}>{d.label}</span>
+              <span class="val" id={`${d.id}-val`}>{d.options[0]}</span>
+            </span>
+            <svg class="chev" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+          </button>
+          <ul class="list" id={`${d.id}-list`} role="listbox" aria-labelledby={`${d.id}-lab`} tabindex="-1" hidden>
+            {d.options.map((t, i) => (
+              <li role="option" id={`${d.id}-opt-${i}`} data-value={t} aria-selected={i === 0 ? 'true' : 'false'}>
+                <span>{t}</span>
+                <svg class="tick" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10" /></svg>
+              </li>
+            ))}
+          </ul>
+          <input type="hidden" name={d.name} value={d.options[0]} />
+        </div>
+      ))}
 
       <div class="field">
         <label class="box tall">
@@ -132,7 +137,7 @@ const types = ['New website', 'Redesign', 'Branding', 'Not sure yet'];
     gap: 16px;
     width: 100%;
     min-height: 80px;
-    padding: 16px 24px;
+    padding: 16px;
     border: 1.5px solid rgba(255, 255, 255, 0.35);
     border-radius: 8px;
     background: rgba(20, 17, 15, 0.82);
@@ -297,8 +302,8 @@ const types = ['New website', 'Redesign', 'Branding', 'Not sure yet'];
     padding: 0 8px 0 32px;
     font-size: 14px;
     font-weight: 500;
-    background: var(--orange);
-    color: var(--ink);
+    background: var(--orange-ui);
+    color: #ffffff;
     transition: color 0.35s;
   }
   .btn-dark .arr {
@@ -361,12 +366,11 @@ const types = ['New website', 'Redesign', 'Branding', 'Not sure yet'];
 </style>
 
 <script>
-  const dd = document.querySelector<HTMLElement>('[data-dd]');
-  if (dd) {
+  document.querySelectorAll<HTMLElement>('[data-dd]').forEach((dd) => {
     const btn = dd.querySelector<HTMLButtonElement>('.dd-btn')!;
     const list = dd.querySelector<HTMLElement>('.list')!;
     const val = dd.querySelector<HTMLElement>('.val')!;
-    const input = dd.querySelector<HTMLInputElement>('input[name="type"]')!;
+    const input = dd.querySelector<HTMLInputElement>('input[type="hidden"]')!;
     const opts = Array.from(list.querySelectorAll<HTMLElement>('[role="option"]'));
     let active = 0;
     const setActive = (i: number) => {
@@ -414,7 +418,7 @@ const types = ['New website', 'Redesign', 'Branding', 'Not sure yet'];
     document.addEventListener('click', (e) => {
       if (!list.hidden && !dd.contains(e.target as Node)) close(false);
     });
-  }
+  });
 
   const form = document.getElementById('contact-form') as HTMLFormElement | null;
   if (form) {
@@ -450,7 +454,7 @@ const types = ['New website', 'Redesign', 'Branding', 'Not sure yet'];
       delete payload.company;
 
       if (!endpoint) {
-        const body = `${payload.message}\n\nProject: ${payload.type}\nFrom: ${payload.name} (${payload.email})`;
+        const body = `${payload.message}\n\nProject: ${payload.type}\nBudget: ${payload.budget}\nFrom: ${payload.name} (${payload.email})`;
         location.href = `mailto:${form.dataset.email}?subject=${encodeURIComponent('Project enquiry from ' + payload.name)}&body=${encodeURIComponent(body)}`;
         status.textContent = 'Opening your email app with the message filled in.';
         return;

@@ -61,8 +61,7 @@ const projects = [
     justify-content: space-between;
     align-items: flex-end;
     gap: 24px;
-    padding-bottom: 24px;
-    border-bottom: 1px solid #d3cdc4;
+    padding-bottom: 8px;
   }
   h2 {
     font-size: 48px;
@@ -105,12 +104,12 @@ const projects = [
     position: relative;
     aspect-ratio: 4 / 3;
     overflow: hidden;
-    border-radius: 8px;
+    border-radius: 24px;
     background: var(--bg);
     transition: border-radius 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
   }
   .card:hover .panel {
-    border-radius: 8px 24px 44px 24px;
+    border-radius: 24px 44px 24px 44px;
   }
   @media (max-width: 700px) {
     .panel,

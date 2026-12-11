@@ -9,7 +9,6 @@
 .ft-main {
   margin-top: clamp(32px, 4vw, 64px);
   padding-top: clamp(40px, 4vw, 56px);
-  border-top: 1px solid rgba(255, 255, 255, 0.25);
   padding-bottom: clamp(40px, 5vw, 72px);
   display: flex;
   justify-content: space-between;
@@ -146,7 +145,6 @@
   align-items: center;
   gap: 16px;
   padding-block: 24px;
-  border-top: 1px solid var(--ink-line);
   color: var(--muted-on-dark);
   font-size: 13px;
 }

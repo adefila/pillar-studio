@@ -16,11 +16,10 @@ const plans = [
     blurb: 'One focused page that explains your offer and gets people to call.',
     includes: ['Copy direction and page structure', 'Custom design in your brand', 'Fast build with a simple editor', 'One round of changes'],
     bg: '#14110f',
-    fg: '#ffffff',
-    btn: ['#de542d', '#14110f', '#14110f', '#ffffff', '#ffffff', '#14110f'],
+    btn: ['#efe9dc', '#14110f', '#de542d', '#14110f', '#14110f', '#ffffff'],
     photo: '/photos/plan-1.webp',
     tint: '#de542d',
-    artH: 200,
+    artH: 112,
   },
   {
     id: 'site',
@@ -32,11 +31,10 @@ const plans = [
     blurb: 'A complete site, from strategy to launch, built to be updated by your own team.',
     includes: ['Strategy, sitemap and copy direction', 'Design for every key page', 'Fast build, SEO and speed tuned', 'Two rounds of changes per stage', 'Handover and a month of check-ins'],
     bg: '#de542d',
-    fg: '#14110f',
-    btn: ['#14110f', '#ffffff', '#de542d', '#ffffff', '#f6f2ea', '#14110f'],
+    btn: ['#cc4a22', '#ffffff', '#14110f', '#ffffff', '#14110f', '#ffffff'],
     photo: '/photos/plan-2.webp',
     tint: '#e5dccb',
-    artH: 200,
+    artH: 112,
     pick: true,
   },
   {
@@ -48,12 +46,11 @@ const plans = [
     suffix: "Cancel with a month's notice",
     blurb: 'A small team on call after launch: updates, new pages and speed checks.',
     includes: ['Reserved studio days each month', 'One point of contact', 'Weekly Thursday review', 'New pages and campaign work'],
-    bg: '#e5dccb',
-    fg: '#14110f',
-    btn: ['#de542d', '#14110f', '#14110f', '#ffffff', '#14110f', '#ffffff'],
+    bg: '#c9bda4',
+    btn: ['#efe9dc', '#14110f', '#de542d', '#14110f', '#14110f', '#ffffff'],
     photo: '/photos/plan-3.webp',
     tint: '#de542d',
-    artH: 200,
+    artH: 112,
   },
 ] as const;
 
@@ -76,8 +73,8 @@ export default function Pricing() {
       {plans.map((p, i) => (
         <motion.article
           key={p.id}
-          className="plan"
-          style={{ background: p.bg, color: p.fg }}
+          className={`plan${'pick' in p && p.pick ? ' plan-pick' : ''}`}
+          
           initial={{ opacity: 0, y: 70 }}
           animate={seen ? { opacity: 1, y: 0 } : undefined}
           transition={{ duration: 0.9, delay: i * 0.12, ease: [0.2, 0.8, 0.2, 1] }}
@@ -86,7 +83,7 @@ export default function Pricing() {
             <GlassPhoto src={p.photo} tint={p.tint} />
           </div>
 
-          <div className="plan-body">
+          <div className="plan-card">
             <h3>{p.name}</h3>
             <div className="plan-figure">
               <span className="plan-pre">{p.prefix}</span>
@@ -98,17 +95,6 @@ export default function Pricing() {
             </div>
             <p className="plan-blurb">{p.blurb}</p>
 
-            <ul>
-              {p.includes.map((item) => (
-                <li key={item}>
-                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                    <path d="m5 12.5 4.5 4.5L19 7.5" />
-                  </svg>
-                  {item}
-                </li>
-              ))}
-            </ul>
-
             <a href="#contact" className="pricing-cta" style={{ '--cta-bg': p.btn[0], '--cta-fg': p.btn[1], '--cta-dot': p.btn[2], '--cta-arrow': p.btn[3], '--cta-flood': p.btn[4], '--cta-hover-fg': p.btn[5] } as React.CSSProperties}>
               Get started
               <span className="pricing-arr">
@@ -117,6 +103,17 @@ export default function Pricing() {
                 </svg>
               </span>
             </a>
+
+            <ul>
+              {p.includes.map((item) => (
+                <li key={item}>
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="m4 12.5 5 5L20 6.5" />
+                  </svg>
+                  {item}
+                </li>
+              ))}
+            </ul>
           </div>
         </motion.article>
       ))}
