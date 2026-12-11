@@ -65,7 +65,11 @@ import FaqTabs from './react/FaqTabs.tsx';
   }
   @media (max-width: 860px) {
     .grid { grid-template-columns: minmax(0, 1fr); }
-    .side { position: static; }
-    .more { padding-top: 32px; }
+    .grid { gap: 24px; }
+    .side { display: contents; }
+    .side h2 { order: 1; }
+    .side > p { order: 2; }
+    .grid > :global(astro-island) > :global(*) { order: 3; }
+    .more { order: 4; padding-top: 16px; }
   }
 </style>

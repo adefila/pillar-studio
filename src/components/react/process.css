@@ -1,14 +1,11 @@
 .tl {
   position: relative;
-  height: 320vh;
+  height: calc(460px + 220vh);
   margin-top: clamp(32px, 4vw, 56px);
 }
 .tl-stick {
   position: sticky;
-  top: 0;
-  height: 100vh;
-  padding-top: 56px;
-  justify-content: center;
+  top: max(72px, calc((100vh - 460px) / 2));
   display: flex;
   flex-direction: column;
   gap: 32px;
@@ -138,32 +135,25 @@
   }
   .tl-stick {
     position: static;
-    height: auto;
-    padding-top: 0;
   }
   .tl-count {
-    display: none;
+    display: block;
   }
   .tl-view {
     overflow-x: auto;
     scroll-snap-type: x mandatory;
     padding-bottom: 16px;
-    scrollbar-width: thin;
-    scrollbar-color: var(--orange) #e6e6e6;
+    scrollbar-width: none;
   }
   .tl-beam {
     display: none;
   }
   .tl-step {
+    width: calc(100vw - 112px);
     scroll-snap-align: start;
   }
-  .tl-box,
-  .tl-step.now .tl-box {
-    opacity: 1;
-    background: #f3f3f3;
-    color: var(--ink);
-  }
-  .tl-step.now .tl-box p {
-    color: var(--muted-on-light);
-  }
+}
+
+@media (max-width: 860px) {
+  .tl-view::-webkit-scrollbar { display: none; }
 }

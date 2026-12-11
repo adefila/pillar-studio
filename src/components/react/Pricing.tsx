@@ -1,3 +1,4 @@
+import SwipeArrows from './SwipeArrows';
 import { useEffect, useRef, useState } from 'react';
 import { animate, motion, useInView } from 'motion/react';
 import GlassPhoto from './GlassPhoto';
@@ -69,14 +70,15 @@ export default function Pricing() {
   const seen = useInView(ref, { once: true, margin: '0px 0px -15% 0px' });
 
   return (
+    <>
     <div className="pricing" ref={ref}>
       {plans.map((p, i) => (
         <motion.article
           key={p.id}
           className={`plan${'pick' in p && p.pick ? ' plan-pick' : ''}`}
           
-          initial={{ opacity: 0, y: 70 }}
-          animate={seen ? { opacity: 1, y: 0 } : undefined}
+          initial={{ opacity: 0 }}
+          animate={seen ? { opacity: 1 } : undefined}
           transition={{ duration: 0.9, delay: i * 0.12, ease: [0.2, 0.8, 0.2, 1] }}
         >
           <div className="plan-art" style={{ height: p.artH }}>
@@ -118,5 +120,7 @@ export default function Pricing() {
         </motion.article>
       ))}
     </div>
+    <SwipeArrows target={ref} kind="pr" />
+    </>
   );
 }

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { motion, useMotionValueEvent, useScroll, useTransform } from 'motion/react';
+import SwipeArrows from './SwipeArrows';
+import { motion, useMotionValue, useMotionValueEvent, useTransform } from 'motion/react';
 import './process.css';
 
 // Placeholder timings: edit to match the real way you run projects.
@@ -30,18 +31,48 @@ export default function ProcessCards() {
     return () => removeEventListener('resize', measure);
   }, []);
 
-  const { scrollYProgress } = useScroll({ target: outer, offset: ['start start', 'end end'] });
+  const scrollYProgress = useMotionValue(0);
+  const stick = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const update = () => {
+      const o = outer.current;
+      const s = stick.current;
+      if (!o || !s) return;
+      const top = parseFloat(getComputedStyle(s).top) || 0;
+      const dist = o.offsetHeight - s.offsetHeight;
+      const p = dist > 0 ? (top - o.getBoundingClientRect().top) / dist : 0;
+      scrollYProgress.set(Math.min(1, Math.max(0, p)));
+    };
+    update();
+    addEventListener('scroll', update, { passive: true });
+    addEventListener('resize', update);
+    return () => {
+      removeEventListener('scroll', update);
+      removeEventListener('resize', update);
+    };
+  }, [scrollYProgress]);
   const x = useTransform(scrollYProgress, [0.04, 0.96], [0, -max], { clamp: true });
   const beam = useTransform(scrollYProgress, [0.04, 0.96], [0, 1], { clamp: true });
-  useMotionValueEvent(scrollYProgress, 'change', (v) => setActive(Math.min(steps.length - 1, Math.max(0, Math.round(v * (steps.length - 1))))));
+  useMotionValueEvent(scrollYProgress, 'change', (v) => wide && setActive(Math.min(steps.length - 1, Math.max(0, Math.round(v * (steps.length - 1))))));
 
   return (
     <div className="tl" ref={outer}>
-      <div className="tl-stick">
+      <div className="tl-stick" ref={stick}>
         <div className="tl-count" aria-hidden="true">
           <b>0{active + 1}</b> / 0{steps.length}
         </div>
-        <div className="tl-view" ref={view}>
+        <div
+          className="tl-view"
+          ref={view}
+          onScroll={(e) => {
+            if (wide) return;
+            const el = e.currentTarget;
+            const first = el.querySelector<HTMLElement>('.tl-step');
+            if (!first) return;
+            const i = Math.round(el.scrollLeft / (first.offsetWidth + 8));
+            setActive(Math.min(steps.length - 1, Math.max(0, i)));
+          }}
+        >
           <div className="tl-beam" aria-hidden="true">
             <motion.i style={{ scaleX: wide ? beam : 1 }} />
           </div>
@@ -63,6 +94,7 @@ export default function ProcessCards() {
             ))}
           </motion.ol>
         </div>
+        <SwipeArrows target={view} kind="tl" />
       </div>
     </div>
   );

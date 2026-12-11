@@ -155,7 +155,19 @@
 
 @media (max-width: 960px) {
   .pricing {
-    grid-template-columns: 1fr;
-    align-items: stretch;
+    display: flex;
+    min-width: 0;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 16px;
+    scrollbar-width: none;
   }
+  .plan {
+    flex: 0 0 calc(100% - 72px);
+    scroll-snap-align: start;
+  }
+}
+
+@media (max-width: 960px) {
+  .pricing::-webkit-scrollbar { display: none; }
 }

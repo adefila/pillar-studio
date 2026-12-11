@@ -384,3 +384,44 @@ h3,
 .card:hover .info .meta p {
   color: rgba(255, 255, 255, 0.75);
 }
+
+/* Touch: one tap triggers buttons and links, no 300ms wait or sticky hover look */
+a,
+button,
+[role='button'] {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Arrow buttons for rows that swipe sideways on small screens */
+.swipe {
+  display: none;
+  gap: 8px;
+  margin-top: 16px;
+}
+.swipe button {
+  width: 64px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  background: var(--ink);
+  color: #ffffff;
+  cursor: pointer;
+  clip-path: polygon(12px 0, 100% 0, 100% 100%, 0 100%, 0 12px);
+  transition: background 0.25s;
+}
+.swipe button:active {
+  background: var(--orange-ui);
+}
+@media (hover: hover) {
+  .swipe button:hover {
+    background: var(--orange-ui);
+  }
+}
+@media (max-width: 960px) {
+  .swipe-pr { display: flex; }
+}
+@media (max-width: 860px) {
+  .swipe-tl { display: flex; }
+}

@@ -299,10 +299,12 @@ import Col from './Col.astro';
     overflow: hidden;
     display: grid;
     place-items: center;
-    width: 56px;
-    height: 56px;
+    width: 64px;
+    height: 48px;
     border: 0;
-    border-radius: 50%;
+    clip-path: polygon(12px 0, 100% 0, 100% 100%, 0 100%, 0 12px);
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
     background: var(--ink);
     color: #ffffff;
     cursor: pointer;
@@ -318,14 +320,21 @@ import Col from './Col.astro';
     transform: scale(0);
     transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
   }
-  .dc:hover,
   .dc:focus-visible {
     color: var(--ink);
     background: var(--cream);
   }
-  .dc:hover::before,
   .dc:focus-visible::before {
     transform: scale(1.1);
+  }
+  @media (hover: hover) {
+    .dc:hover {
+      color: var(--ink);
+      background: var(--cream);
+    }
+    .dc:hover::before {
+      transform: scale(1.1);
+    }
   }
   .count {
     min-width: 56px;

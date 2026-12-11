@@ -314,6 +314,9 @@ const dropdowns = [
     border-radius: 50%;
     background: var(--ink);
     color: #ffffff;
+    transition: background 0.35s, color 0.35s;
+  }
+  .btn-dark .arr svg {
     transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
   }
   .btn-dark::before {
@@ -342,9 +345,11 @@ const dropdowns = [
     transition: color 0.35s, background 0s 0.45s;
   }
   .btn-dark:hover .arr {
-    transform: rotate(45deg);
     background: var(--orange);
     color: var(--ink);
+  }
+  .btn-dark:hover .arr svg {
+    transform: rotate(45deg);
   }
   .btn-dark:disabled {
     opacity: 0.6;
