@@ -149,18 +149,3 @@ import { projects } from '../data/projects';
     .info { flex-direction: column; align-items: flex-start; }
   }
 </style>
-
-<script>
-  // Mockups drift against the scroll, one layer deeper than the card itself.
-  import { animate, scroll } from 'motion';
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    document.querySelectorAll<HTMLElement>('.work .card').forEach((card) => {
-      const drift = card.querySelector<HTMLElement>('.drift');
-      if (!drift) return;
-      scroll(animate(drift, { y: [34, -34] }, { ease: 'linear' }), {
-        target: card,
-        offset: ['start end', 'end start'],
-      });
-    });
-  }
-</script>

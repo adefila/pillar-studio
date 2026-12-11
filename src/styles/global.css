@@ -342,7 +342,7 @@ h3,
 .plan-card {
   position: relative;
   isolation: isolate;
-  background: #cfcfcf !important;
+  background: #d8d8d8 !important;
   clip-path: polygon(24px 0, 100% 0, 100% 100%, 0 100%, 0 24px);
   box-shadow: none !important;
   transition: color 0.35s;
@@ -350,10 +350,10 @@ h3,
 .plan-card::before {
   content: '';
   position: absolute;
-  inset: 0.5px;
+  inset: 1px;
   z-index: -1;
   background: #ffffff;
-  clip-path: polygon(23.7px 0, 100% 0, 100% 100%, 0 100%, 0 23.7px);
+  clip-path: polygon(23.4px 0, 100% 0, 100% 100%, 0 100%, 0 23.4px);
   transition: background 0.35s;
 }
 .plan-card:hover::before {
