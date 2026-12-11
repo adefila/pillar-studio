@@ -1,0 +1,269 @@
+---
+// Placeholder copy: the replies and timings below are an example of how the studio works.
+const points = [
+  {
+    title: 'Talk to the builders',
+    text: 'One shared chat with the designer and the developer. Each question gets an answer the same working day.',
+    icon: 'M21 11.5a8.4 8.4 0 0 1-9 8.4 8.5 8.5 0 0 1-3.8-.9L3 21l1.9-5.1A8.4 8.4 0 0 1 3.5 11.5a8.5 8.5 0 0 1 17.5 0Z',
+  },
+  {
+    title: 'Fast fixes, no queue',
+    text: 'A text fix or a swapped photo goes live within one day, so small changes never wait for the next call.',
+    icon: 'M13 2 3 14h9l-1 8 10-12h-9l1-8Z',
+  },
+  {
+    title: 'Weekly progress note',
+    text: 'You see the site grow, with a short note on what changed and what we need from you every Thursday.',
+    icon: 'M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z',
+  },
+];
+const chat = [
+  { who: 'you', text: 'Can we swap the hero photo before Friday?', time: '9:02' },
+  { who: 'us', text: 'Swapped. The new one is live on your preview now.', time: '9:14' },
+  { who: 'you', text: 'Great. Could we also add a pricing page?', time: '9:15' },
+  { who: 'us', text: 'Yes. A draft will be ready for Thursday’s review.', time: '9:20' },
+  { who: 'you', text: 'Perfect, thank you!', time: '9:21' },
+];
+---
+
+<section class="together" id="together">
+  <div class="container">
+    <div class="grid">
+      <div class="left">
+        <h2 class="wide"><span class="dim">How we</span> work with you</h2>
+        <p class="lead">No account managers and no ticket queue. You talk to the people building your site.</p>
+
+        <ul class="points">
+          {points.map((it) => (
+            <li>
+              <span class="ic">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={it.icon} /></svg>
+              </span>
+              <div>
+                <h3>{it.title}</h3>
+                <p>{it.text}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="phone" data-chat aria-label="Example of a project chat with the studio" role="img">
+        <div class="bar">
+          <span class="av">P</span>
+          <span class="who"><b>Your project thread</b><i>Pillar Studio is online</i></span>
+        </div>
+        <div class="msgs">
+          {chat.map((m, i) => (
+            <div class:list={['row', m.who]} data-i={i}>
+              <div class="bubble">{m.text}<time>{m.time}</time></div>
+            </div>
+          ))}
+          <div class="row us typing" aria-hidden="true"><div class="bubble"><span></span><span></span><span></span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .together {
+    background: #fbfaf7;
+    color: var(--text-on-light);
+    padding-block: clamp(72px, 9vw, 128px);
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+    gap: clamp(40px, 7vw, 112px);
+    align-items: center;
+  }
+  h2 {
+    font-size: 48px;
+  }
+  .lead {
+    margin: 12px 0 0;
+    max-width: 340px;
+    color: var(--muted-on-light);
+  }
+  .points {
+    list-style: none;
+    margin: clamp(32px, 4vw, 56px) 0 0;
+    padding: 0;
+    display: grid;
+    gap: 32px;
+  }
+  .points li {
+    display: grid;
+    grid-template-columns: 40px 1fr;
+    gap: 16px;
+    align-items: start;
+  }
+  .ic {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--orange-ui);
+    color: #ffffff;
+  }
+  h3 {
+    font-size: 22px;
+    font-weight: 500;
+    letter-spacing: -0.04em;
+  }
+  .points p {
+    margin: 12px 0 0;
+    max-width: 380px;
+    color: var(--muted-on-light);
+  }
+
+  /* A real-looking project thread that types itself out */
+  .phone {
+    border-radius: 36px;
+    background: var(--ink);
+    color: #ffffff;
+    padding: 8px 8px 24px;
+    min-height: 460px;
+  }
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 16px 16px;
+    border-radius: 28px;
+    background: #24201d;
+  }
+  .av {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--orange-ui);
+    color: #ffffff;
+    font-family: var(--font-display);
+    font-weight: 600;
+  }
+  .who {
+    display: grid;
+    gap: 2px;
+    font-size: 14px;
+  }
+  .who b {
+    font-weight: 500;
+  }
+  .who i {
+    font-style: normal;
+    opacity: 0.65;
+    font-size: 12px;
+  }
+  .msgs {
+    display: grid;
+    gap: 12px;
+    padding: 24px 16px 0;
+  }
+  .row {
+    display: flex;
+  }
+  .row.us {
+    justify-content: flex-start;
+  }
+  .row.you {
+    justify-content: flex-end;
+  }
+  .bubble {
+    max-width: 82%;
+    padding: 12px 16px;
+    border-radius: 20px;
+    font-size: 14px;
+    line-height: 1.4;
+  }
+  .us .bubble {
+    background: var(--orange-ui);
+    color: #ffffff;
+    border-bottom-left-radius: 6px;
+  }
+  .you .bubble {
+    background: #2e2925;
+    color: #ffffff;
+    border-bottom-right-radius: 6px;
+  }
+  time {
+    display: block;
+    margin-top: 4px;
+    font-size: 11px;
+    opacity: 0.65;
+  }
+  .typing .bubble {
+    display: flex;
+    gap: 4px;
+    padding: 16px;
+  }
+  .typing span {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #ffffff;
+    animation: dot 1s infinite;
+  }
+  .typing span:nth-child(2) { animation-delay: 0.15s; }
+  .typing span:nth-child(3) { animation-delay: 0.3s; }
+  @keyframes dot {
+    0%, 60%, 100% { opacity: 0.35; transform: none; }
+    30% { opacity: 1; transform: translateY(-3px); }
+  }
+
+  .phone.armed .row:not(.typing) {
+    opacity: 0;
+    transform: translateY(14px) scale(0.97);
+  }
+  .phone.armed .row.show {
+    opacity: 1;
+    transform: none;
+    transition: opacity 0.4s, transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .phone.armed .typing {
+    display: none;
+  }
+  .phone.armed .typing.on {
+    display: flex;
+  }
+
+  @media (max-width: 860px) {
+    .grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>
+
+<script>
+  const phone = document.querySelector<HTMLElement>('[data-chat]');
+  if (phone && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    phone.classList.add('armed');
+    const rows = [...phone.querySelectorAll<HTMLElement>('.row:not(.typing)')];
+    const typing = phone.querySelector<HTMLElement>('.typing')!;
+    const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+    const play = async () => {
+      for (const r of rows) {
+        if (r.classList.contains('us')) {
+          r.before(typing);
+          typing.classList.add('on');
+          await wait(900);
+          typing.classList.remove('on');
+        } else {
+          await wait(700);
+        }
+        r.classList.add('show');
+        await wait(500);
+      }
+    };
+    new IntersectionObserver((es, o) => {
+      if (es[0].isIntersecting) {
+        o.disconnect();
+        play();
+      }
+    }, { threshold: 0.4 }).observe(phone);
+  }
+</script>

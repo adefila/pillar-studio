@@ -89,11 +89,21 @@
   line-height: 1;
 }
 .pb-step p {
-  margin: 16px 0 24px;
+  margin: 12px 0 24px;
   max-width: 380px;
   font-size: 14px;
   line-height: 1.5;
   color: var(--muted-on-light);
+}
+.pb-get {
+  display: block;
+  margin-top: 16px;
+  color: var(--text-on-light);
+}
+.pb-get b {
+  display: block;
+  font-weight: 500;
+  opacity: 0.6;
 }
 .pb-time {
   padding: 8px 16px;
@@ -158,6 +168,9 @@
     align-items: flex-start;
     opacity: 1;
     padding: 16px 8px 8px;
+  }
+  .pb-get {
+    color: var(--fg);
   }
   .pb-step h3 {
     margin-top: 24px;

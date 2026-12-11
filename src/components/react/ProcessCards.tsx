@@ -2,11 +2,11 @@ import { useEffect, useRef, useState } from 'react';
 import './process.css';
 
 // Placeholder timings: edit to match the real way you run projects.
-const steps: { title: string; text: string; time: string; photo: string; tint: string; bg: string; fg: string; pill: string; pillFg: string }[] = [
-  { title: 'Listen', text: 'A short call and a written brief. We learn the business, the customer and what a win looks like.', time: 'Week 1', photo: '/photos/proc-1.webp', tint: '#de542d', bg: '#e5dccb', fg: '#14110f', pill: '#14110f', pillFg: '#ffffff' },
-  { title: 'Design', text: 'Layouts for the key pages, reviewed with you before any code is written.', time: 'Weeks 1 to 2', photo: '/photos/proc-2.webp', tint: '#de542d', bg: '#14110f', fg: '#ffffff', pill: '#de542d', pillFg: '#14110f' },
-  { title: 'Build', text: 'We build it, test it on real devices and load in your content. You see progress every Thursday.', time: 'Weeks 2 to 3', photo: '/photos/proc-3.webp', tint: '#f6f2ea', bg: '#de542d', fg: '#14110f', pill: '#14110f', pillFg: '#ffffff' },
-  { title: 'Launch', text: 'Go-live checks, redirects, analytics and a handover so your team can edit with confidence.', time: 'Week 3', photo: '/photos/proc-4.webp', tint: '#e5dccb', bg: '#b9411f', fg: '#ffffff', pill: '#f6f2ea', pillFg: '#14110f' },
+const steps: { title: string; text: string; get: string; time: string; photo: string; tint: string; bg: string; fg: string; pill: string; pillFg: string }[] = [
+  { title: 'Listen', get: 'A one-page brief and a clear goal', text: 'A short call and a written brief. We learn the business, the customer and what a win looks like.', time: 'Week 1', photo: '/photos/proc-1.webp', tint: '#de542d', bg: '#e5dccb', fg: '#14110f', pill: '#14110f', pillFg: '#ffffff' },
+  { title: 'Design', get: 'Page layouts you approve before we build', text: 'Layouts for the key pages, reviewed with you before any code is written.', time: 'Weeks 1 to 2', photo: '/photos/proc-2.webp', tint: '#de542d', bg: '#14110f', fg: '#ffffff', pill: '#de542d', pillFg: '#14110f' },
+  { title: 'Build', get: 'A working site to review every Thursday', text: 'We build it, test it on real devices and load in your content. You see progress every Thursday.', time: 'Weeks 2 to 3', photo: '/photos/proc-3.webp', tint: '#f6f2ea', bg: '#de542d', fg: '#14110f', pill: '#14110f', pillFg: '#ffffff' },
+  { title: 'Launch', get: 'A live site and a short editing video', text: 'Go-live checks, redirects, analytics and a handover so your team can edit with confidence.', time: 'Week 3', photo: '/photos/proc-4.webp', tint: '#e5dccb', bg: '#b9411f', fg: '#ffffff', pill: '#f6f2ea', pillFg: '#14110f' },
 ];
 
 // Flutes sit on the two shaft sections (segments 1 and 2)
@@ -67,7 +67,12 @@ export default function ProcessCards() {
             <div className="pb-text">
               <span className="pb-num">0{i + 1}</span>
               <h3>{s.title}</h3>
-              <p>{s.text}</p>
+              <p>
+                {s.text}
+                <span className="pb-get">
+                  <b>You get</b> {s.get}
+                </span>
+              </p>
               <span className="pb-time">{s.time}</span>
             </div>
           </li>
