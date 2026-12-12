@@ -1,0 +1,66 @@
+---
+// A top-bar link: the label rolls up on hover and a marker shows the current page.
+// The sliding highlight behind the links lives in Nav.astro.
+interface Props {
+  href: string;
+  label: string;
+}
+const { href, label } = Astro.props;
+const path = Astro.url.pathname;
+const current = path === href || path.startsWith(href + '/');
+---
+
+<a class="nl" href={href} aria-current={current ? 'page' : undefined}>
+  <span class="roll">
+    <span class="a">{label}</span>
+    <span class="b" aria-hidden="true">{label}</span>
+  </span>
+</a>
+
+<style>
+  .nl {
+    position: relative;
+    z-index: 1;
+    display: block;
+    padding: 6px clamp(10px, 1.3vw, 16px);
+    color: var(--muted-on-dark);
+    transition: color 0.3s;
+  }
+  .nl::before {
+    content: '';
+    position: absolute;
+    left: 4px;
+    top: 50%;
+    width: 4px;
+    height: 4px;
+    margin-top: -2px;
+    background: var(--orange);
+    transform: scale(0);
+    transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .nl[aria-current='page']::before {
+    transform: scale(1);
+  }
+  .roll {
+    display: block;
+    height: 24px;
+    overflow: hidden;
+  }
+  .a,
+  .b {
+    display: block;
+    line-height: 24px;
+    transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .nl:hover,
+  .nl:focus-visible,
+  .nl[aria-current='page'] {
+    color: #ffffff;
+  }
+  .nl:hover .a,
+  .nl:hover .b,
+  .nl:focus-visible .a,
+  .nl:focus-visible .b {
+    transform: translateY(-100%);
+  }
+</style>

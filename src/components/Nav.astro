@@ -1,11 +1,13 @@
 ---
+import NavLink from './NavLink.astro';
 const links = [
   { href: '/work', label: 'Work' },
   { href: '/services', label: 'Services' },
   { href: '/pricing', label: 'Pricing' },
   { href: '/about', label: 'About' },
+  { href: '/insights', label: 'Insights' },
 ];
-const sheetLinks = [...links, { href: '/insights', label: 'Insights' }, { href: '/contact', label: 'Contact' }];
+const sheetLinks = [...links, { href: '/contact', label: 'Contact' }];
 ---
 
 <header class="nav">
@@ -15,7 +17,8 @@ const sheetLinks = [...links, { href: '/insights', label: 'Insights' }, { href: 
     </a>
 
     <nav class="links" aria-label="Primary">
-      {links.map((l) => <a href={l.href}>{l.label}</a>)}
+      <span class="hl" aria-hidden="true"></span>
+      {links.map((l) => <NavLink href={l.href} label={l.label} />)}
     </nav>
 
     <button class="menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="sheet">
@@ -23,7 +26,6 @@ const sheetLinks = [...links, { href: '/insights', label: 'Insights' }, { href: 
     </button>
 
     <div class="right">
-    <a href="/insights" class="ins">Insights</a>
     <a href="#contact" class="cta">
       Book a free call
       <span class="arr">
@@ -42,6 +44,41 @@ const sheetLinks = [...links, { href: '/insights', label: 'Insights' }, { href: 
     <a href="#contact" class="sheet-cta" style={`--i:${sheetLinks.length}`}>Book a free call</a>
   </div>
 </header>
+
+<script>
+  // A single highlight slides between the links, and rests behind the current page.
+  const links = document.querySelector<HTMLElement>('.links');
+  const hl = links?.querySelector<HTMLElement>('.hl');
+  if (links && hl) {
+    const items = [...links.querySelectorAll<HTMLElement>('a')];
+    const rest = items.find((a) => a.getAttribute('aria-current') === 'page') ?? null;
+    const place = (a: HTMLElement | null, instant = false) => {
+      if (!a) {
+        hl.style.opacity = '0';
+        return;
+      }
+      if (instant) hl.style.transition = 'none';
+      hl.style.width = a.offsetWidth + 'px';
+      hl.style.height = a.offsetHeight + 'px';
+      hl.style.transform = `translate(${a.offsetLeft}px, ${a.offsetTop}px)`;
+      hl.style.opacity = '1';
+      if (instant) {
+        void hl.offsetWidth;
+        hl.style.transition = '';
+      }
+    };
+    items.forEach((a) => {
+      a.addEventListener('mouseenter', () => place(a));
+      a.addEventListener('focus', () => place(a));
+    });
+    links.addEventListener('mouseleave', () => place(rest));
+    links.addEventListener('focusout', () => place(rest));
+    const reset = () => place(rest, true);
+    reset();
+    addEventListener('resize', reset);
+    document.fonts?.ready.then(reset);
+  }
+</script>
 
 <script>
   const nav = document.querySelector<HTMLElement>('.nav')!;
@@ -75,7 +112,7 @@ const sheetLinks = [...links, { href: '/insights', label: 'Insights' }, { href: 
     display: grid;
     grid-template-columns: 1fr auto 1fr;
     align-items: center;
-    padding: 8px max(var(--page-pad), calc((100% - var(--max)) / 2 + var(--page-pad)));
+    padding: 16px max(var(--page-pad), calc((100% - var(--max)) / 2 + var(--page-pad)));
     background: var(--ink-2);
     border: 0;
   }
@@ -84,17 +121,26 @@ const sheetLinks = [...links, { href: '/insights', label: 'Insights' }, { href: 
     width: auto;
   }
   .links {
+    position: relative;
     display: flex;
-    gap: clamp(16px, 2vw, 32px);
+    align-items: center;
     white-space: nowrap;
     font-size: 14px;
     font-weight: 500;
     letter-spacing: -0.015em;
     text-transform: none;
-    color: var(--muted-on-dark);
   }
-  .links a:hover {
-    color: #ffffff;
+  .hl {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 0;
+    height: 0;
+    opacity: 0;
+    background: rgba(255, 255, 255, 0.1);
+    clip-path: polygon(8px 0, 100% 0, 100% 100%, 0 100%, 0 8px);
+    pointer-events: none;
+    transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), width 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), height 0.3s, opacity 0.3s;
   }
   .right {
     white-space: nowrap;
@@ -107,15 +153,6 @@ const sheetLinks = [...links, { href: '/insights', label: 'Insights' }, { href: 
     .right {
       gap: 16px;
     }
-  }
-  .ins {
-    font-size: 14px;
-    font-weight: 500;
-    letter-spacing: -0.015em;
-    color: var(--muted-on-dark);
-  }
-  .ins:hover {
-    color: #ffffff;
   }
   .cta {
     position: relative;
@@ -175,8 +212,7 @@ const sheetLinks = [...links, { href: '/insights', label: 'Insights' }, { href: 
     display: none;
   }
   @media (max-width: 760px) {
-    .links,
-    .ins {
+    .links {
       display: none;
     }
     .nav {
@@ -185,7 +221,7 @@ const sheetLinks = [...links, { href: '/insights', label: 'Insights' }, { href: 
     .pill {
       grid-template-columns: 1fr auto auto;
       gap: 8px;
-      padding: 6px 6px 6px 16px;
+      padding: 8px 8px 8px 16px;
     }
     .brand img {
       height: 22px;
