@@ -30,6 +30,23 @@ const schema = [{ '@type': 'CreativeWork', name: `${p.name}: ${p.headline}`, des
         </div>
       </dl>
 
+      <div class="story">
+        <section>
+          <h2>The brief</h2>
+          <p>{p.brief}</p>
+        </section>
+        <section>
+          <h2>What we did</h2>
+          <p>{p.did}</p>
+        </section>
+        {p.result && (
+          <section>
+            <h2>The result</h2>
+            <p>{p.result}</p>
+          </section>
+        )}
+      </div>
+
       <div class="shots">
         {p.images.map((im) => (
           <figure>
@@ -97,6 +114,19 @@ const schema = [{ '@type': 'CreativeWork', name: `${p.name}: ${p.headline}`, des
   .fact dd { margin: 0; font-size: 20px; line-height: 24px; letter-spacing: -0.04em; font-weight: 400; }
   .fact dt { font-size: 14px; line-height: 24px; color: rgba(20, 17, 15, 0.6); }
   .fact:hover dt { color: rgba(255, 255, 255, 0.75); }
+  .story {
+    margin-top: 8px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 8px;
+  }
+  .story section {
+    padding: 24px;
+    background: #f3f3f3;
+    clip-path: polygon(24px 0, 100% 0, 100% 100%, 0 100%, 0 24px);
+  }
+  .story h2 { font-size: 20px; line-height: 24px; font-weight: 400; letter-spacing: -0.04em; }
+  .story p { margin-top: 12px; font-size: 14px; line-height: 24px; color: rgba(20, 17, 15, 0.7); }
   .shots {
     margin-top: 8px;
     display: grid;

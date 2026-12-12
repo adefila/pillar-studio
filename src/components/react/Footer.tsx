@@ -54,23 +54,6 @@ function BackToTop() {
   );
 }
 
-function StudioTime() {
-  const [time, setTime] = useState('');
-  useEffect(() => {
-    const fmt = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/London' });
-    const tick = () => setTime(fmt.format(new Date()));
-    tick();
-    const id = setInterval(tick, 30_000);
-    return () => clearInterval(id);
-  }, []);
-  return (
-    <span className="ft-time">
-      <i className="ft-live" />
-      UK time {time || '--:--'}
-    </span>
-  );
-}
-
 export default function Footer({ children }: { children?: ReactNode }) {
   const year = new Date().getFullYear();
   const host = useRef<HTMLDivElement>(null);
@@ -112,7 +95,6 @@ export default function Footer({ children }: { children?: ReactNode }) {
 
       <div className="container ft-bottom">
         <span>© {year} Pillar Studio</span>
-        <StudioTime />
         <BackToTop />
       </div>
     </div>

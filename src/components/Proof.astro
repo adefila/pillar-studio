@@ -1,66 +1,25 @@
 ---
-// Placeholder people, companies, quote and numbers: replace with real clients and real results.
-// The portraits are stock photos standing in for real client photos.
-const people = [
-  { name: 'Tomas Ward', role: 'Director', company: 'Northwind Studio', img: '/photos/person-1.webp' },
-  { name: 'Amara Okafor', role: 'Founder', company: 'Lumen Clinic', img: '/photos/person-2.webp' },
-  { name: 'Marcus Kane', role: 'Owner', company: 'Oakline Homes', img: '/photos/person-3.webp' },
-  { name: 'Sofia Lopez', role: 'Marketing lead', company: 'Brightpath', img: '/photos/person-4.webp' },
-  { name: 'Jonas Daniels', role: 'Co-founder', company: 'Harbor and Co', img: '/photos/person-5.webp' },
-];
-// Placeholder quotes and company marks: replace with real client words and real logos.
+// Real client words, quoted as they were written. Add more only with the client's permission.
 const quotes = [
-  { who: 0, tone: 'cream', text: 'They asked better questions in two weeks than our last agency did in a year. The new site paid for itself by March.' },
-  { who: 1, tone: 'ink', text: 'Bookings went up the month we launched, and my team edits everything without calling anyone.' },
-  { who: 2, tone: 'sand', text: 'Clear prices, weekly updates and a site that loads instantly. Exactly what we asked for.' },
-  { who: 3, tone: 'rust', text: 'Calm, fast and honest. They told us what not to build, which saved us a month.' },
-  { who: 4, tone: 'orange', text: 'The handover video alone was worth it. We were live and editing on day one.' },
-];
-// Simple stand-in glyphs, one per company
-const glyphs = [
-  '<path d="M4 24 14 4l10 20-10-6Z" />',
-  '<circle cx="14" cy="14" r="11" /><path d="M14 8v12M8 14h12" />',
-  '<path d="M3 14 14 4l11 10M7 12v12h14V12" />',
-  '<path d="M3 24c6 0 4-10 11-10s5-10 11-10" /><circle cx="25" cy="4" r="2" />',
-  '<circle cx="14" cy="7" r="3" /><path d="M14 10v14M6 17c0 5 4 7 8 7s8-2 8-7M9 14h10" />',
+  { tone: 'cream', company: 'The Initial Agency', name: 'Johnno Van Den Brink', text: 'I’ve found 5+ new clients through it.' },
+  { tone: 'ink', company: 'Leadopo', name: 'Michal Kouril', text: 'They conducted a thorough audit of our current Framer setup and quickly identified why styles were breaking across different language versions.' },
 ];
 import Col from './Col.astro';
 ---
 
 <section class="proof pat-light" id="proof">
   <div class="container">
-    <h2 class="wide">
-      Hear stories
-      <span class="faces">
-        {people.map((p) => (
-          <button type="button" class="face" aria-label={`${p.name}, ${p.role}, ${p.company}`}>
-            <img src={p.img} alt="" width="46" height="46" loading="lazy" />
-            <span class="pop" role="tooltip">
-              <img src={p.img} alt="" width="56" height="56" loading="lazy" />
-              <span class="pop-text">
-                <strong>{p.name}</strong>
-                <small>{p.role}</small>
-                <em>{p.company}</em>
-              </span>
-            </span>
-          </button>
-        ))}
-      </span>
-      straight from the people we helped
-    </h2>
+    <h2 class="wide">What clients say</h2>
 
     <div class="stage">
     <div class="deck" data-deck tabindex="0" aria-roledescription="carousel" aria-label="Client testimonials">
       {quotes.map((q, i) => (
         <figure class:list={['card', q.tone]} data-pos={i}>
-          <span class="logo">
-            <svg viewBox="0 0 28 28" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={glyphs[q.who]} />
-            <b>{people[q.who].company}</b>
-          </span>
+          <span class="logo"><b>{q.company}</b></span>
           <blockquote>{q.text}</blockquote>
           <figcaption>
-            <strong>{people[q.who].name}</strong>
-            <span>{people[q.who].role}, {people[q.who].company}</span>
+            <strong>{q.name}</strong>
+            <span>{q.company}</span>
           </figcaption>
         </figure>
       ))}
@@ -94,104 +53,6 @@ import Col from './Col.astro';
   }
   h2 :global(.dot) {
     color: var(--cream);
-  }
-
-  /* Portraits in the headline: hover or focus pops a card with the person and their company */
-  .faces {
-    display: inline-flex;
-    vertical-align: middle;
-    margin: -4px 6px 0 8px;
-  }
-  .face {
-    position: relative;
-    display: block;
-    width: 48px;
-    height: 48px;
-    margin-left: -16px;
-    padding: 0;
-    border: 3px solid #ffffff;
-    border-radius: 8px;
-    background: var(--ink);
-    cursor: pointer;
-    transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
-  }
-  .face:first-child {
-    margin-left: 0;
-  }
-  .face > img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    border-radius: 8px;
-    object-fit: cover;
-  }
-  .face:hover,
-  .face:focus-visible {
-    z-index: 5;
-    transform: translateY(-6px) scale(1.14);
-  }
-  .face:focus-visible {
-    outline: 2px solid var(--ink);
-    outline-offset: 3px;
-  }
-  .pop {
-    position: absolute;
-    z-index: 6;
-    top: calc(100% + 16px);
-    left: 50%;
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    width: max-content;
-    padding: 16px 16px 16px 16px;
-    border-radius: 8px;
-    background: var(--cream);
-    color: var(--ink);
-    text-align: left;
-    box-shadow: 0 14px 40px rgba(20, 17, 15, 0.22);
-    opacity: 0;
-    visibility: hidden;
-    transform: translate(-50%, 10px) scale(0.92);
-    transform-origin: top center;
-    transition: opacity 0.3s, transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0.3s;
-    pointer-events: none;
-  }
-  .face:hover .pop,
-  .face:focus-visible .pop {
-    opacity: 1;
-    visibility: visible;
-    transform: translate(-50%, 0) scale(1);
-  }
-  .pop img {
-    width: 56px;
-    height: 56px;
-    border-radius: 8px;
-    object-fit: cover;
-  }
-  .pop-text strong {
-    display: block;
-    font-family: var(--font-display);
-    font-size: 18px;
-    font-weight: 600;
-    letter-spacing: -0.04em;
-    line-height: 1.1;
-  }
-  .pop-text small {
-    display: block;
-    margin-top: 2px;
-    font-size: 13px;
-    line-height: 1.2;
-    color: var(--muted-on-light);
-  }
-  .pop-text em {
-    display: inline-block;
-    margin-top: 8px;
-    padding: 4px 8px;
-    border-radius: 999px;
-    background: var(--ink);
-    color: #ffffff;
-    font-style: normal;
-    font-size: 12px;
   }
 
   .stage {
@@ -347,7 +208,7 @@ import Col from './Col.astro';
     .card { min-height: 420px; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .face, .pop, .card { transition: none; }
+    .card { transition: none; }
   }
 </style>
 
