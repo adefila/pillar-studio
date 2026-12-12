@@ -1,10 +1,11 @@
 ---
 import FooterIsland from './react/Footer.tsx';
 import CTA from './CTA.astro';
+const { form = true } = Astro.props;
 ---
 
 <footer id="footer">
   <FooterIsland client:visible>
-    <CTA />
+    {form && <CTA />}
   </FooterIsland>
 </footer>

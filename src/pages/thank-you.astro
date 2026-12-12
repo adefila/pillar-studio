@@ -1,0 +1,96 @@
+---
+import Base from '../layouts/Base.astro';
+import GlassTile from '../components/GlassTile.astro';
+
+const next = [
+  { title: 'Check your inbox', text: 'We just sent you a confirmation with a copy of your message. If it is not there in a few minutes, look in spam.' },
+  { title: 'We reply within one working day', text: 'A real person reads your message and writes back with next steps and a time for your free call.' },
+  { title: 'You get a fixed price', text: 'After the call you receive one price in writing, with the timeline and exactly what is included.' },
+];
+const arrow = '<path d="M7 17 17 7M8 7h9v9" />';
+---
+
+<Base title="Thank you | Pillar Studio" description="Your message has reached Pillar Studio. We reply within one working day." noindex noForm>
+  <header class="sent pat-light">
+    <div class="container">
+      <span class="badge" aria-hidden="true">
+        <svg viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><path class="tick" d="M10 25l9 9 19-21" /></svg>
+      </span>
+      <h1>Thanks, we have your message</h1>
+      <p class="intro">A real person replies within one working day.</p>
+    </div>
+  </header>
+
+  <section class="next">
+    <div class="container">
+      <h2>What happens next</h2>
+      <ol class="steps">
+        {next.map((n) => (
+          <li>
+            <i aria-hidden="true"></i>
+            <h3>{n.title}</h3>
+            <p>{n.text}</p>
+          </li>
+        ))}
+      </ol>
+      <div class="wide"><GlassTile src="/photos/proc-4.webp" ratio="21 / 8" /></div>
+    </div>
+  </section>
+
+  <section class="while">
+    <div class="container">
+      <h2>While you wait</h2>
+      <p>See how we have solved problems like yours, or read a short guide before our call.</p>
+      <div class="links">
+        <a href="/work" class="btn btn-cream btn-on-light">See our work <span class="arr"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={arrow} /></span></a>
+        <a href="/insights" class="more">Read website advice</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  // Greet by first name when the form stored it in this browser tab (nothing is put in the URL)
+  try {
+    const name = sessionStorage.getItem('ps-first-name');
+    const h1 = document.querySelector('.sent h1');
+    if (name && h1) h1.textContent = `Thanks, ${name}. We have your message`;
+    sessionStorage.removeItem('ps-first-name');
+  } catch {}
+</script>
+
+<style>
+  .sent { background: var(--cream); color: var(--text-on-light); padding-block: 112px 48px; }
+  .badge {
+    display: grid;
+    place-items: center;
+    width: 96px;
+    height: 96px;
+    background: var(--orange);
+    color: var(--ink);
+    clip-path: polygon(24px 0, 100% 0, 100% 100%, 0 100%, 0 24px);
+    animation: pop 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+  .tick { stroke-dasharray: 60; stroke-dashoffset: 60; animation: draw 0.6s 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) forwards; }
+  @keyframes pop { from { transform: scale(0.6); opacity: 0; } }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  h1 { margin-top: 32px; max-width: 18ch; font-size: clamp(40px, 6vw, 64px); line-height: 1.04; }
+  .intro { margin-top: 16px; font-size: 16px; line-height: 24px; color: rgba(20, 17, 15, 0.7); }
+
+  .next { background: var(--cream); color: var(--text-on-light); padding-block: 0 64px; display: flow-root; }
+  .next h2 { margin-bottom: 40px; font-size: 32px; line-height: 40px; }
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px; }
+  .steps i { display: block; width: 16px; height: 16px; margin-bottom: 24px; background: var(--orange); }
+  .steps h3 { font-size: 24px; line-height: 28px; font-weight: 400; letter-spacing: -0.04em; }
+  .steps p { margin-top: 12px; font-size: 14px; line-height: 24px; color: rgba(20, 17, 15, 0.7); }
+  .wide { margin-top: 56px; }
+  @media (max-width: 700px) { .steps { grid-template-columns: 1fr; gap: 32px; } .wide { margin-top: 40px; } }
+
+  .while { background: var(--orange); color: var(--ink); padding-block: clamp(48px, 6vw, 72px); }
+  .while h2 { font-size: 32px; line-height: 40px; }
+  .while p { margin-top: 12px; max-width: 48ch; font-size: 14px; line-height: 24px; color: rgba(20, 17, 15, 0.8); }
+  .links { display: flex; flex-wrap: wrap; align-items: center; gap: 24px; margin-top: 32px; }
+  .more { font-size: 14px; font-weight: 500; text-decoration: underline; text-underline-offset: 4px; }
+  @media (max-width: 760px) { .sent { padding-block: 96px 32px; } .badge { width: 72px; height: 72px; } }
+  @media (prefers-reduced-motion: reduce) { .badge, .tick { animation: none; stroke-dashoffset: 0; } }
+</style>

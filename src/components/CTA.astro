@@ -2,9 +2,19 @@
 const email = 'hello@thepillarstudio.com';
 // The form posts to the Worker in src/worker.ts, which emails the studio and sends the visitor a confirmation.
 const endpoint = '/api/contact';
+// What the visitor needs decides what the second dropdown offers, so every choice matches a real service.
+const web = ['Landing page, from $2,500', 'Full website, from $4,000', 'Not sure yet'];
+const needs: Record<string, { label: string; options: string[] }> = {
+  'New website': { label: 'Budget', options: web },
+  'Redesign': { label: 'Budget', options: web },
+  'Brand identity': { label: 'Scope', options: ['Logo, colours and type', 'Full identity with guidelines', 'Not sure yet'] },
+  'Website care': { label: 'Plan', options: ['Monthly partner, $1,800 a month', 'One-off update or fix', 'Not sure yet'] },
+  'Not sure yet': { label: 'Budget', options: ['Not sure yet'] },
+};
+const first = Object.keys(needs)[0];
 const dropdowns = [
-  { id: 'type', name: 'type', label: 'What do you need?', options: ['New website', 'Redesign', 'Branding', 'Not sure yet'] },
-  { id: 'budget', name: 'budget', label: 'Budget', options: ['Landing page, from $2,500', 'Full website, from $4,000', 'Monthly partner, $1,800 a month', 'Not sure yet'] },
+  { id: 'type', name: 'type', label: 'What do you need?', options: Object.keys(needs) },
+  { id: 'budget', name: 'budget', label: needs[first].label, options: needs[first].options },
 ];
 ---
 
@@ -16,7 +26,7 @@ const dropdowns = [
       <a href={`mailto:${email}`} class="mail">{email}</a>
     </div>
 
-    <form id="contact-form" data-endpoint={endpoint} data-email={email} novalidate>
+    <form id="contact-form" data-endpoint={endpoint} data-email={email} data-needs={JSON.stringify(needs)} novalidate>
       <div class="field">
         <label class="box">
           <span class="stack">
@@ -370,14 +380,20 @@ const dropdowns = [
 </style>
 
 <script>
+  type Api = { set(value: string): boolean; setOptions(options: string[], label: string): void };
+  const apis: Record<string, Api> = {};
+
   document.querySelectorAll<HTMLElement>('[data-dd]').forEach((dd) => {
     const btn = dd.querySelector<HTMLButtonElement>('.dd-btn')!;
     const list = dd.querySelector<HTMLElement>('.list')!;
     const val = dd.querySelector<HTMLElement>('.val')!;
+    const lab = dd.querySelector<HTMLElement>('.lab')!;
     const input = dd.querySelector<HTMLInputElement>('input[type="hidden"]')!;
-    const opts = Array.from(list.querySelectorAll<HTMLElement>('[role="option"]'));
+    const getOpts = () => Array.from(list.querySelectorAll<HTMLElement>('[role="option"]'));
+    const template = getOpts()[0].cloneNode(true) as HTMLElement;
     let active = 0;
     const setActive = (i: number) => {
+      const opts = getOpts();
       active = (i + opts.length) % opts.length;
       opts.forEach((o, k) => o.classList.toggle('active', k === active));
       list.setAttribute('aria-activedescendant', opts[active].id);
@@ -385,7 +401,7 @@ const dropdowns = [
     const open = () => {
       list.hidden = false;
       btn.setAttribute('aria-expanded', 'true');
-      setActive(opts.findIndex((o) => o.getAttribute('aria-selected') === 'true'));
+      setActive(getOpts().findIndex((o) => o.getAttribute('aria-selected') === 'true'));
       list.focus();
     };
     const close = (focus = true) => {
@@ -393,11 +409,40 @@ const dropdowns = [
       btn.setAttribute('aria-expanded', 'false');
       if (focus) btn.focus();
     };
-    const pick = (i: number) => {
+    const choose = (i: number) => {
+      const opts = getOpts();
       opts.forEach((o, k) => o.setAttribute('aria-selected', String(k === i)));
       input.value = opts[i].dataset.value ?? '';
       val.textContent = input.value;
+      dd.dispatchEvent(new CustomEvent('dd-change', { detail: input.value }));
+    };
+    const pick = (i: number) => {
+      choose(i);
       close();
+    };
+    apis[input.name] = {
+      set(value) {
+        const i = getOpts().findIndex((o) => o.dataset.value === value);
+        if (i < 0) return false;
+        choose(i);
+        return true;
+      },
+      setOptions(options, label) {
+        list.replaceChildren(
+          ...options.map((t, i) => {
+            const li = template.cloneNode(true) as HTMLElement;
+            li.id = `${input.name}-opt-${i}`;
+            li.dataset.value = t;
+            li.setAttribute('aria-selected', i === 0 ? 'true' : 'false');
+            li.classList.remove('active');
+            li.querySelector('span')!.textContent = t;
+            return li;
+          })
+        );
+        lab.textContent = label;
+        input.value = options[0];
+        val.textContent = options[0];
+      },
     };
     btn.addEventListener('click', () => (list.hidden ? open() : close()));
     btn.addEventListener('keydown', (e) => {
@@ -410,35 +455,38 @@ const dropdowns = [
       if (e.key === 'ArrowDown') { e.preventDefault(); setActive(active + 1); }
       else if (e.key === 'ArrowUp') { e.preventDefault(); setActive(active - 1); }
       else if (e.key === 'Home') { e.preventDefault(); setActive(0); }
-      else if (e.key === 'End') { e.preventDefault(); setActive(opts.length - 1); }
+      else if (e.key === 'End') { e.preventDefault(); setActive(getOpts().length - 1); }
       else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(active); }
       else if (e.key === 'Escape') { e.preventDefault(); close(); }
       else if (e.key === 'Tab') close(false);
     });
-    opts.forEach((o, i) => {
-      o.addEventListener('click', () => pick(i));
-      o.addEventListener('mousemove', () => setActive(i));
+    list.addEventListener('click', (e) => {
+      const li = (e.target as HTMLElement).closest<HTMLElement>('[role="option"]');
+      if (li) pick(getOpts().indexOf(li));
+    });
+    list.addEventListener('mousemove', (e) => {
+      const li = (e.target as HTMLElement).closest<HTMLElement>('[role="option"]');
+      if (li) setActive(getOpts().indexOf(li));
     });
     document.addEventListener('click', (e) => {
       if (!list.hidden && !dd.contains(e.target as Node)) close(false);
     });
   });
 
-  // A pricing card's button pre-selects its plan in the budget dropdown
+  // Choosing what you need changes what the second dropdown offers
+  const formEl = document.getElementById('contact-form') as HTMLFormElement | null;
+  const needs = JSON.parse(formEl?.dataset.needs ?? '{}') as Record<string, { label: string; options: string[] }>;
+  document.getElementById('type-list')?.closest('[data-dd]')?.addEventListener('dd-change', (e) => {
+    const n = needs[(e as CustomEvent<string>).detail];
+    if (n) apis.budget?.setOptions(n.options, n.label);
+  });
+
+  // A pricing card's button pre-selects the need and the plan
   document.addEventListener('click', (e) => {
     const a = (e.target as HTMLElement).closest<HTMLElement>('[data-budget]');
     if (!a) return;
-    const value = a.dataset.budget ?? '';
-    const dd = document.getElementById('budget-list')?.closest<HTMLElement>('[data-dd]');
-    if (!dd) return;
-    const opts = Array.from(dd.querySelectorAll<HTMLElement>('[role="option"]'));
-    const hit = opts.find((o) => o.dataset.value === value);
-    if (!hit) return;
-    opts.forEach((o) => o.setAttribute('aria-selected', String(o === hit)));
-    const input = dd.querySelector<HTMLInputElement>('input[type="hidden"]');
-    const val = dd.querySelector<HTMLElement>('.val');
-    if (input) input.value = value;
-    if (val) val.textContent = value;
+    if (a.dataset.need) apis.type?.set(a.dataset.need);
+    apis.budget?.set(a.dataset.budget ?? '');
   });
 
   const form = document.getElementById('contact-form') as HTMLFormElement | null;
@@ -490,8 +538,9 @@ const dropdowns = [
           body: JSON.stringify(payload),
         });
         if (!res.ok) throw new Error(String(res.status));
-        form.reset();
-        status.textContent = 'Thanks. We sent a confirmation to your email, and a real person will reply within one working day.';
+        try { sessionStorage.setItem('ps-first-name', (payload.name || '').trim().split(' ')[0]); } catch {}
+        location.href = '/thank-you/';
+        return;
       } catch {
         status.textContent = `Something went wrong. Please email ${form.dataset.email} instead.`;
       } finally {

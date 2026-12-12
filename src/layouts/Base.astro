@@ -22,6 +22,10 @@ interface Props {
   faq?: boolean;
   /** Extra schema.org nodes for the page, such as Service or Article. */
   schema?: Record<string, unknown>[];
+  /** Keep the page out of search results (thank-you and 404 pages). */
+  noindex?: boolean;
+  /** Hide the contact form in the footer. */
+  noForm?: boolean;
 }
 const {
   title = 'Pillar Studio | Web design agency for small businesses',
@@ -32,6 +36,8 @@ const {
   breadcrumbs = [],
   faq = false,
   schema = [],
+  noindex = false,
+  noForm = false,
 } = Astro.props;
 const site = 'https://thepillarstudio.com';
 const url = new URL(Astro.url.pathname, site).href;
@@ -90,7 +96,7 @@ const ld = {
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
-    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <meta name="robots" content={noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large, max-snippet:-1'} />
     <meta name="theme-color" content="#14110f" />
     <link rel="canonical" href={url} />
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
@@ -133,7 +139,7 @@ const ld = {
     <main id="main">
       <slot />
     </main>
-    <Footer />
+    <Footer form={!noForm} />
     <script>
       // Site-wide motion, powered by Motion (the Framer Motion engine).
       // Content stays visible if JS is off: hidden states are only set from here.
