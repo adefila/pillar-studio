@@ -55,7 +55,9 @@ async function handleContact(request: Request, env: Env): Promise<Response> {
       text: `${message}\n\nName: ${name}\nEmail: ${email}\nProject: ${type}\nBudget: ${budget}`,
       html: `<p style="white-space:pre-wrap">${esc(message)}</p><hr><p><b>Name:</b> ${esc(name)}<br><b>Email:</b> ${esc(email)}<br><b>Project:</b> ${esc(type)}<br><b>Budget:</b> ${esc(budget)}</p>`,
     });
-  } catch {
+  } catch (e) {
+    const err = e as { code?: string; message?: string };
+    console.error('studio email failed', err.code, err.message);
     return json({ ok: false, error: 'send_failed' }, 502);
   }
 
@@ -69,7 +71,9 @@ async function handleContact(request: Request, env: Env): Promise<Response> {
       text: `Hi ${first},\n\nThanks for getting in touch. We have your message and a real person will reply within one working day with next steps and a fixed price. The first call is free, with no obligation.\n\nWhat you sent us:\n${message}\n\nPillar Studio\nhttps://thepillarstudio.com`,
       html: `<div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.6;color:#14110f"><p>Hi ${esc(first)},</p><p>Thanks for getting in touch. We have your message and a real person will reply within one working day with next steps and a fixed price. The first call is free, with no obligation.</p><p style="color:#6b6560">What you sent us:</p><blockquote style="margin:0;padding-left:12px;border-left:3px solid #de542d;white-space:pre-wrap">${esc(message)}</blockquote><p>Pillar Studio<br><a href="https://thepillarstudio.com">thepillarstudio.com</a></p></div>`,
     });
-  } catch {
+  } catch (e) {
+    const err = e as { code?: string; message?: string };
+    console.error('confirmation email failed', err.code, err.message);
     /* enquiry delivered; confirmation is best effort */
   }
   return json({ ok: true });
