@@ -41,7 +41,7 @@ const crumbs = [{ name: 'Home', path: '/' }, ...breadcrumbs];
 const ld = {
   '@context': 'https://schema.org',
   '@graph': [
-    { '@type': 'Organization', '@id': `${site}/#org`, name: 'Pillar Studio', url: site, logo: `${site}/brand/logo.png`, image: `${site}/og.jpg`, description: 'Pillar Studio is a small web design agency that designs and builds fast, clear websites for studios, clinics and small businesses.' },
+    { '@type': 'Organization', '@id': `${site}/#org`, name: 'Pillar Studio', url: site, logo: `${site}/brand/logo.png`, email: 'hello@thepillarstudio.com', image: `${site}/og.jpg`, description: 'Pillar Studio is a small web design agency that designs and builds fast, clear websites for studios, clinics and small businesses.' },
     { '@type': 'WebSite', '@id': `${site}/#site`, url: site, name: 'Pillar Studio', inLanguage: 'en', publisher: { '@id': `${site}/#org` } },
     {
       '@type': 'ProfessionalService',

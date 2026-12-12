@@ -1,9 +1,7 @@
 ---
-// Placeholder email: replace with the real address.
-const email = 'hello@pillarstudio.com';
-// Set PUBLIC_FORM_ENDPOINT in .env to a form service URL (Formspree, Web3Forms, etc).
-// Without it, the form opens the visitor's email app with the message filled in.
-const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT ?? '';
+const email = 'hello@thepillarstudio.com';
+// The form posts to the Worker in src/worker.ts, which emails the studio and sends the visitor a confirmation.
+const endpoint = '/api/contact';
 const dropdowns = [
   { id: 'type', name: 'type', label: 'What do you need?', options: ['New website', 'Redesign', 'Branding', 'Not sure yet'] },
   { id: 'budget', name: 'budget', label: 'Budget', options: ['Landing page, from $2,500', 'Full website, from $4,000', 'Monthly partner, $1,800 a month', 'Not sure yet'] },
@@ -493,7 +491,7 @@ const dropdowns = [
         });
         if (!res.ok) throw new Error(String(res.status));
         form.reset();
-        status.textContent = 'Thanks. We will reply within one working day.';
+        status.textContent = 'Thanks. We sent a confirmation to your email, and a real person will reply within one working day.';
       } catch {
         status.textContent = `Something went wrong. Please email ${form.dataset.email} instead.`;
       } finally {
