@@ -6,9 +6,11 @@ export function getStaticPaths() {
   return projects.map((p, i) => ({ params: { slug: p.slug }, props: { p, next: projects[(i + 1) % projects.length] } }));
 }
 const { p, next } = Astro.props;
+const site = 'https://thepillarstudio.com';
+const schema = [{ '@type': 'CreativeWork', name: `${p.name}: ${p.headline}`, description: p.metaDescription, image: `${site}${p.card}`, dateCreated: p.year, genre: p.type, url: `${site}/work/${p.slug}/`, creator: { '@id': `${site}/#org` } }];
 ---
 
-<Base title={`${p.name} case study | Pillar Studio`} description={p.intro}>
+<Base title={p.metaTitle} description={p.metaDescription} image={p.card} schema={schema} breadcrumbs={[{ name: 'Work', path: '/work' }, { name: p.name, path: `/work/${p.slug}` }]}>
   <article class="case">
     <div class="container">
       <a class="crumb" href="/work">Case studies <i>//</i> {p.name}</a>

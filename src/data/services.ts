@@ -1,6 +1,8 @@
 // Service pages. Prices and timings match the pricing section and FAQ.
 export interface Service {
   slug: string;
+  metaTitle: string;
+  metaDescription: string;
   name: string;
   photo: string;
   band: string;
@@ -16,6 +18,8 @@ export interface Service {
 export const services: Service[] = [
   {
     slug: 'website-design',
+    metaTitle: "Website design for small businesses | Pillar Studio",
+    metaDescription: "Website design that explains what you do in seconds and makes the next step obvious. Strategy, copy direction and custom layouts, from $2,500.",
     photo: '/photos/about-1.webp',
     band: '/photos/proc-2.webp',
     name: 'Website design',
@@ -45,6 +49,8 @@ export const services: Service[] = [
   },
   {
     slug: 'builds',
+    metaTitle: "No-code and custom website builds | Pillar Studio",
+    metaDescription: "Fast, editable website builds in a no-code tool or custom code, whichever fits your needs. Approved design to live site in weeks, with a handover.",
     photo: '/photos/proc-3.webp',
     band: '/photos/proc-4.webp',
     name: 'No-code and custom builds',
@@ -74,6 +80,8 @@ export const services: Service[] = [
   },
   {
     slug: 'brand-identity',
+    metaTitle: "Brand identity design | Pillar Studio",
+    metaDescription: "Logo, colours and type, plus written guidelines, so your site, documents and social posts all look like they come from the same place.",
     photo: '/photos/about-3.webp',
     band: '/photos/about-2.webp',
     name: 'Brand identity',
@@ -103,6 +111,8 @@ export const services: Service[] = [
   },
   {
     slug: 'care-and-growth',
+    metaTitle: "Website care and monthly partner plan | Pillar Studio",
+    metaDescription: "A small team on call after launch for updates, new pages and speed checks, on a $1,800 monthly plan you can cancel with a month’s notice.",
     photo: '/photos/proc-4.webp',
     band: '/photos/proc-1.webp',
     name: 'Care and growth',

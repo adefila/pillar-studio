@@ -1,6 +1,9 @@
 // Articles. General advice only: no client results or market statistics are claimed.
 export interface Article {
   slug: string;
+  metaTitle: string;
+  metaDescription: string;
+  iso: string;
   title: string;
   photo: string;
   summary: string;
@@ -12,6 +15,9 @@ export interface Article {
 export const articles: Article[] = [
   {
     slug: 'what-a-small-business-website-costs',
+    metaTitle: "What a small business website costs | Pillar Studio",
+    metaDescription: "The five things that move the price of a website, and how to stop a quote growing after you sign. Plain advice from a small web design studio.",
+    iso: '2026-12-10',
     photo: '/photos/proc-3.webp',
     title: 'What a small business website costs, and what changes the price',
     summary: 'The five things that move the price of a website, and how to keep a quote from growing after you sign.',
@@ -44,6 +50,9 @@ export const articles: Article[] = [
   },
   {
     slug: 'what-to-send-before-your-first-design-call',
+    metaTitle: "What to send before a design call | Pillar Studio",
+    metaDescription: "A short list that makes your first design call useful: your goal, three sites you like and what you already have, plus what you can skip.",
+    iso: '2026-12-08',
     photo: '/photos/about-1.webp',
     title: 'What to send before your first design call',
     summary: 'A short list that makes the first call useful: your goal, three sites you like and what you already have.',
@@ -73,6 +82,9 @@ export const articles: Article[] = [
   },
   {
     slug: 'is-your-homepage-doing-its-job',
+    metaTitle: "Is your homepage working? A 5-second test | Pillar Studio",
+    metaDescription: "Show your homepage to someone for five seconds, then ask three questions. A simple test, how to read the answers and the common fixes.",
+    iso: '2026-12-05',
     photo: '/photos/proc-2.webp',
     title: 'Is your homepage doing its job? A five-second test',
     summary: 'Show your homepage to someone for five seconds, then ask three questions. How to read the answers.',

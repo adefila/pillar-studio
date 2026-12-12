@@ -5,6 +5,8 @@ export interface Project {
   type: string;
   year: string;
   card: string;
+  metaTitle: string;
+  metaDescription: string;
   line: string;
   headline: string;
   intro: string;
@@ -15,6 +17,8 @@ export interface Project {
 export const projects: Project[] = [
   {
     slug: 'emea',
+    metaTitle: "EMEA case study: recruitment website redesign | Pillar Studio",
+    metaDescription: "A recruitment website redesign that puts job search first and turns eight specialisms into one clear panel. See how we built it for EMEA.",
     name: 'EMEA',
     type: 'Website redesign',
     year: '2026',
@@ -36,6 +40,8 @@ export const projects: Project[] = [
   },
   {
     slug: 'triadra',
+    metaTitle: "Triadra case study: SaaS brand identity | Pillar Studio",
+    metaDescription: "A concept brand identity for a security SaaS product, with logo, colour, type and motion built to earn a security lead’s trust at first sight.",
     name: 'Triadra',
     type: 'Brand identity',
     year: '2026',
@@ -60,6 +66,8 @@ export const projects: Project[] = [
   },
   {
     slug: "the-initial",
+    metaTitle: "The Initial case study: landing page | Pillar Studio",
+    metaDescription: "A Framer landing page and social proof page for an A/B testing agency. The founder reports 5+ new clients from the page. See how we built it.",
     name: "The Initial",
     type: "Landing page",
     year: "2025",
@@ -81,6 +89,8 @@ export const projects: Project[] = [
   },
   {
     slug: "dlp-africa",
+    metaTitle: "DLP Africa case study: website redesign | Pillar Studio",
+    metaDescription: "A 12-page telecom website with a CMS for seven products and custom forms, live four weeks after kickoff with every old link redirected.",
     name: "DLP Africa",
     type: "Website redesign",
     year: "2026",
@@ -102,6 +112,8 @@ export const projects: Project[] = [
   },
   {
     slug: "swiftlyr",
+    metaTitle: "Swiftlyr case study: SaaS website design | Pillar Studio",
+    metaDescription: "A demo-led marketing site for a bulk-hauling platform, designed and built in three weeks with a role switcher and real product screens.",
     name: "Swiftlyr",
     type: "Website design",
     year: "2024",
@@ -124,6 +136,8 @@ export const projects: Project[] = [
   },
   {
     slug: "ink-removal",
+    metaTitle: "Ink Removal case study: directory website | Pillar Studio",
+    metaDescription: "A tattoo removal directory built to rank in local search, with a cost calculator, state and city pages and clinic listings. See the build.",
     name: "Ink Removal",
     type: "Directory website",
     year: "2026",
@@ -146,6 +160,8 @@ export const projects: Project[] = [
   },
   {
     slug: "gild-beauty-bar",
+    metaTitle: "Gild Beauty Bar case study: salon website | Pillar Studio",
+    metaDescription: "A calm, spacious website for a beauty studio that groups a long treatment menu the way clients ask for it and keeps booking one tap away.",
     name: "Gild Beauty Bar",
     type: "Website design",
     year: "2025",
@@ -168,6 +184,8 @@ export const projects: Project[] = [
   },
   {
     slug: "pixelworx-studio",
+    metaTitle: "Pixelworx Studio case study: video studio site | Pillar Studio",
+    metaDescription: "A Framer site for a London video studio, built in four weeks with the showreel leading, motion paced like an edit and pages that load fast.",
     name: "Pixelworx Studio",
     type: "Website build",
     year: "2024",
@@ -190,6 +208,8 @@ export const projects: Project[] = [
   },
   {
     slug: "lunderstorm",
+    metaTitle: "Lunderstorm case study: IT services website | Pillar Studio",
+    metaDescription: "A fast Framer site for an infrastructure provider, built in two weeks around the questions sceptical IT buyers ask, with a clear next step.",
     name: "Lunderstorm",
     type: "Website design",
     year: "2025",
@@ -212,6 +232,8 @@ export const projects: Project[] = [
   },
   {
     slug: "raising-shasta",
+    metaTitle: "Raising Shasta case study: nonprofit website | Pillar Studio",
+    metaDescription: "A warm multipage nonprofit website with a clear path for families, donors, volunteers and partner organisations, built in Framer.",
     name: "Raising Shasta",
     type: "Website design",
     year: "2026",

@@ -7,9 +7,11 @@ export function getStaticPaths() {
   return articles.map((a, i) => ({ params: { slug: a.slug }, props: { a, next: articles[(i + 1) % articles.length] } }));
 }
 const { a, next } = Astro.props;
+const site = 'https://thepillarstudio.com';
+const schema = [{ '@type': 'Article', headline: a.title, description: a.metaDescription, image: `${site}${a.photo}`, datePublished: a.iso, dateModified: a.iso, author: { '@type': 'Organization', '@id': `${site}/#org`, name: 'Pillar Studio' }, publisher: { '@id': `${site}/#org` }, mainEntityOfPage: `${site}/insights/${a.slug}/` }];
 ---
 
-<Base title={`${a.title} | Pillar Studio`} description={a.summary}>
+<Base title={a.metaTitle} description={a.metaDescription} type="article" published={a.iso} image={a.photo} schema={schema} breadcrumbs={[{ name: 'Insights', path: '/insights' }, { name: a.title, path: `/insights/${a.slug}` }]}>
   <PageHead narrow crumb={a.title} trail={{ label: 'Insights', href: '/insights' }} title={a.title} intro={`${a.date} · ${a.read}`} />
   <article class="post">
     <div class="container">

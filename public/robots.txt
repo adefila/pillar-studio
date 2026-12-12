@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
 
+# AI and search crawlers are welcome. A plain-text summary of the site is at /llms.txt
 Sitemap: https://thepillarstudio.com/sitemap.xml

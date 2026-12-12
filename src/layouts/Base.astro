@@ -4,31 +4,82 @@ import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 import Loader from '../components/Loader.astro';
 
+import { groups } from '../data/faq';
+
+interface Crumb {
+  name: string;
+  path: string;
+}
 interface Props {
   title?: string;
   description?: string;
+  /** Absolute path (for example /work/emea-b.webp) of the social share image. */
+  image?: string;
+  type?: 'website' | 'article';
+  published?: string;
+  breadcrumbs?: Crumb[];
+  /** Add FAQPage structured data from src/data/faq.ts (only on pages that show the FAQ). */
+  faq?: boolean;
+  /** Extra schema.org nodes for the page, such as Service or Article. */
+  schema?: Record<string, unknown>[];
 }
 const {
-  title = 'Pillar Studio | Web design agency',
-  description = 'Pillar Studio is a web design agency. We design and build fast, clear websites for studios, clinics and ambitious small businesses, from first call to launch in weeks.',
+  title = 'Pillar Studio | Web design agency for small businesses',
+  description = 'Pillar Studio designs and builds fast, clear websites for studios, clinics and small businesses. Live in about three weeks at a fixed price. Book a free call.',
+  image,
+  type = 'website',
+  published,
+  breadcrumbs = [],
+  faq = false,
+  schema = [],
 } = Astro.props;
 const site = 'https://thepillarstudio.com';
 const url = new URL(Astro.url.pathname, site).href;
-const image = `${site}/og.jpg`;
+const customImage = Boolean(image);
+const ogImage = image ? new URL(image, site).href : `${site}/og.jpg`;
+const crumbs = [{ name: 'Home', path: '/' }, ...breadcrumbs];
 const ld = {
   '@context': 'https://schema.org',
   '@graph': [
-    { '@type': 'Organization', '@id': `${site}/#org`, name: 'Pillar Studio', url: site, logo: `${site}/brand/logo.png` },
-    { '@type': 'WebSite', '@id': `${site}/#site`, url: site, name: 'Pillar Studio', publisher: { '@id': `${site}/#org` } },
+    { '@type': 'Organization', '@id': `${site}/#org`, name: 'Pillar Studio', url: site, logo: `${site}/brand/logo.png`, image: `${site}/og.jpg`, description: 'Pillar Studio is a small web design agency that designs and builds fast, clear websites for studios, clinics and small businesses.' },
+    { '@type': 'WebSite', '@id': `${site}/#site`, url: site, name: 'Pillar Studio', inLanguage: 'en', publisher: { '@id': `${site}/#org` } },
     {
       '@type': 'ProfessionalService',
+      '@id': `${site}/#service`,
       name: 'Pillar Studio',
       url: site,
-      image,
-      description,
+      image: `${site}/og.jpg`,
+      description: 'Web design, no-code and custom website builds, brand identity and ongoing website care from one small team, at fixed prices.',
       serviceType: ['Web design', 'Web development', 'Brand identity', 'Website care'],
       areaServed: 'Worldwide',
+      parentOrganization: { '@id': `${site}/#org` },
     },
+    {
+      '@type': 'WebPage',
+      '@id': `${url}#webpage`,
+      url,
+      name: title,
+      description,
+      inLanguage: 'en',
+      isPartOf: { '@id': `${site}/#site` },
+      primaryImageOfPage: { '@type': 'ImageObject', url: ogImage },
+      ...(breadcrumbs.length ? { breadcrumb: { '@id': `${url}#breadcrumb` } } : {}),
+    },
+    ...(breadcrumbs.length
+      ? [{
+          '@type': 'BreadcrumbList',
+          '@id': `${url}#breadcrumb`,
+          itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: new URL(c.path === '/' ? '/' : c.path.replace(/\/?$/, '/'), site).href })),
+        }]
+      : []),
+    ...(faq
+      ? [{
+          '@type': 'FAQPage',
+          '@id': `${url}#faq`,
+          mainEntity: groups.flatMap((g) => g.items).map((i) => ({ '@type': 'Question', name: i.q, acceptedAnswer: { '@type': 'Answer', text: i.a } })),
+        }]
+      : []),
+    ...schema,
   ],
 };
 ---
@@ -39,6 +90,7 @@ const ld = {
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
     <meta name="theme-color" content="#14110f" />
     <link rel="canonical" href={url} />
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
@@ -46,20 +98,23 @@ const ld = {
     <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="sitemap" href="/sitemap.xml" />
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM-readable summary" />
     <link rel="preload" as="image" href="/photos/hero.webp" type="image/webp" fetchpriority="high" />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={type} />
+    <meta property="og:locale" content="en_US" />
     <meta property="og:site_name" content="Pillar Studio" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={url} />
-    <meta property="og:image" content={image} />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Pillar Studio: the PILLAR wordmark over a fluted glass view of a stone colonnade" />
+    <meta property="og:image" content={ogImage} />
+    {!customImage && <meta property="og:image:width" content="1200" />}
+    {!customImage && <meta property="og:image:height" content="630" />}
+    <meta property="og:image:alt" content={customImage ? title : 'Pillar Studio: the PILLAR wordmark over a fluted glass view of a stone colonnade'} />
+    {type === 'article' && published && <meta property="article:published_time" content={published} />}
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={image} />
+    <meta name="twitter:image" content={ogImage} />
     <script type="application/ld+json" set:html={JSON.stringify(ld)} />
     <title>{title}</title>
     <script is:inline>

@@ -10,9 +10,11 @@ export function getStaticPaths() {
 }
 const { s } = Astro.props;
 const others = services.filter((o) => o.slug !== s.slug);
+const site = 'https://thepillarstudio.com';
+const schema = [{ '@type': 'Service', name: s.name, serviceType: s.name, description: s.metaDescription, url: `${site}/services/${s.slug}/`, provider: { '@id': `${site}/#org` }, areaServed: 'Worldwide' }];
 ---
 
-<Base title={`${s.name} | Pillar Studio`} description={s.intro}>
+<Base title={s.metaTitle} description={s.metaDescription} schema={schema} breadcrumbs={[{ name: 'Services', path: '/services' }, { name: s.name, path: `/services/${s.slug}` }]}>
   <PageHead crumb={s.name} trail={{ label: 'Services', href: '/services' }} title={s.name} intro={s.intro}>
     <a href="#contact" class="btn btn-cream btn-on-light go">Book a free call <span class="arr"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></span></a>
   </PageHead>
