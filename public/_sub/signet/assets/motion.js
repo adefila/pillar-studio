@@ -89,7 +89,7 @@
     if (!e.isIntersecting) return;
     e.target.classList.add('in'); io.unobserve(e.target);
     e.target.dispatchEvent(new CustomEvent('reveal'));
-  }), { threshold: 0.18, rootMargin: '0px 0px -40px 0px' });
+  }), { threshold: 0, rootMargin: '0px 0px -10% 0px' });
   document.querySelectorAll('[data-reveal],[data-split],[data-count],[data-play]').forEach((el) => reduce ? el.classList.add('in') : io.observe(el));
 
   // Fallback: reveal anything already on screen at load
