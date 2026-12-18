@@ -79,9 +79,49 @@ async function handleContact(request: Request, env: Env): Promise<Response> {
   return json({ ok: true });
 }
 
+// Template showcase sites. Each subdomain serves its own static site from public/_sub/<name>/.
+const SUBSITES: Record<string, string> = {
+  'calla.thepillarstudio.com': 'calla',
+  'signet.thepillarstudio.com': 'signet',
+  'wagwell.thepillarstudio.com': 'wagwell',
+};
+const SUB_HEADERS: Record<string, string> = {
+  'X-Content-Type-Options': 'nosniff',
+  'Referrer-Policy': 'strict-origin-when-cross-origin',
+  'X-Frame-Options': 'SAMEORIGIN',
+};
+
+async function serveSubsite(request: Request, env: Env, name: string): Promise<Response> {
+  const url = new URL(request.url);
+  const prefix = `/_sub/${name}`;
+  const target = new URL(url);
+  target.pathname = prefix + url.pathname;
+  let res = await env.ASSETS.fetch(new Request(target.toString(), request));
+  if (res.status === 404) {
+    const page = await env.ASSETS.fetch(new Request(new URL(`${prefix}/404`, url).toString()));
+    res = new Response(page.body, { status: 404, headers: page.headers });
+  }
+  const out = new Response(res.body, res);
+  // Asset redirects (pretty URLs) point inside /_sub/<name>; map them back to the subdomain's own paths.
+  const loc = out.headers.get('Location');
+  if (loc) {
+    const l = new URL(loc, target);
+    if (l.pathname.startsWith(prefix)) out.headers.set('Location', (l.pathname.slice(prefix.length) || '/') + l.search);
+  }
+  for (const [k, v] of Object.entries(SUB_HEADERS)) out.headers.set(k, v);
+  return out;
+}
+
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
+    const sub = SUBSITES[url.hostname];
+    if (sub) return serveSubsite(request, env, sub);
+    // The showcase files are only reachable on their own subdomains.
+    if (url.pathname.startsWith('/_sub/')) {
+      const page = await env.ASSETS.fetch(new Request(new URL('/404', url).toString()));
+      return new Response(page.body, { status: 404, headers: page.headers });
+    }
     if (url.pathname === '/api/contact') {
       if (request.method !== 'POST') return json({ ok: false, error: 'method_not_allowed' }, 405);
       return handleContact(request, env);
