@@ -322,25 +322,25 @@ nav.main .mcta{display:none}
 @media (max-width:560px){.x-steps.s4{grid-template-columns:minmax(0,1fr)}}
 
 /* feature switcher (tabs) */
-.x-tabs{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:56px;align-items:start}
-.x-tabs .tl{display:flex;flex-direction:column}
-.x-tabs .xt{position:relative;padding:22px 0 22px 26px;cursor:pointer;border-left:2px solid var(--line);outline:0}
-.x-tabs .xt .label{margin-bottom:10px}
-.x-tabs .xt h3{font-size:22px;letter-spacing:-.02em;color:var(--mute);transition:color .3s}
-.x-tabs .xt:hover h3,.x-tabs .xt.on h3,.x-tabs .xt:focus-visible h3{color:var(--ink)}
-.x-tabs .xd{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s cubic-bezier(.2,.7,.2,1)}
-.x-tabs .xd>div{overflow:hidden;min-height:0;display:flex;flex-direction:column;gap:14px;align-items:flex-start}
-.x-tabs .xd p{color:var(--mute);font-size:16px;margin-top:10px}
-.x-tabs .xt.on .xd{grid-template-rows:1fr}
-.x-tabs .bar{position:absolute;left:-2px;top:0;bottom:0;width:2px;overflow:hidden}
-.x-tabs .bar i{display:block;width:100%;height:100%;background:var(--acc);transform:scaleY(0);transform-origin:top}
-.x-tabs .xt.on .bar i{animation:xtbar var(--dur,7s) linear forwards}
-.x-tabs.hold .xt.on .bar i{animation-play-state:paused}
+.x-tswitch{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:56px;align-items:start}
+.x-tswitch .tl{display:flex;flex-direction:column}
+.x-tswitch .xt{position:relative;padding:22px 0 22px 26px;cursor:pointer;border-left:2px solid var(--line);outline:0}
+.x-tswitch .xt .label{margin-bottom:10px}
+.x-tswitch .xt h3{font-size:22px;letter-spacing:-.02em;color:var(--mute);transition:color .3s}
+.x-tswitch .xt:hover h3,.x-tswitch .xt.on h3,.x-tswitch .xt:focus-visible h3{color:var(--ink)}
+.x-tswitch .xd{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s cubic-bezier(.2,.7,.2,1)}
+.x-tswitch .xd>div{overflow:hidden;min-height:0;display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+.x-tswitch .xd p{color:var(--mute);font-size:16px;margin-top:10px}
+.x-tswitch .xt.on .xd{grid-template-rows:1fr}
+.x-tswitch .bar{position:absolute;left:-2px;top:0;bottom:0;width:2px;overflow:hidden}
+.x-tswitch .bar i{display:block;width:100%;height:100%;background:var(--acc);transform:scaleY(0);transform-origin:top}
+.x-tswitch .xt.on .bar i{animation:xtbar var(--dur,7s) linear forwards}
+.x-tswitch.hold .xt.on .bar i{animation-play-state:paused}
 @keyframes xtbar{to{transform:scaleY(1)}}
-.x-tabs .tp{position:sticky;top:110px;display:grid}
-.x-tabs .pn{grid-area:1/1;opacity:0;visibility:hidden;transform:translateY(12px) scale(.985);transition:opacity .45s ease,transform .55s cubic-bezier(.2,.7,.2,1),visibility 0s .45s}
-.x-tabs .pn.on{opacity:1;visibility:visible;transform:none;transition:opacity .45s ease,transform .55s cubic-bezier(.2,.7,.2,1),visibility 0s}
-.x-tabs .x-stage{min-height:480px}.x-tabs .x-photo{aspect-ratio:auto;height:480px}
+.x-tswitch .tp{position:sticky;top:110px;display:grid}
+.x-tswitch .pn{grid-area:1/1;opacity:0;visibility:hidden;transform:translateY(12px) scale(.985);transition:opacity .45s ease,transform .55s cubic-bezier(.2,.7,.2,1),visibility 0s .45s}
+.x-tswitch .pn.on{opacity:1;visibility:visible;transform:none;transition:opacity .45s ease,transform .55s cubic-bezier(.2,.7,.2,1),visibility 0s}
+.x-tswitch .x-stage{min-height:480px}.x-tswitch .x-photo{aspect-ratio:auto;height:480px}
 
 /* feature cards (bento) */
 .x-bento2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
@@ -370,12 +370,12 @@ nav.main .mcta{display:none}
 .x-sticky .dots i{width:6px;height:6px;border-radius:50%;background:var(--line);transition:background .3s,transform .3s}
 .x-sticky .dots i.on{background:var(--acc);transform:scale(1.35)}
 
-@media (max-width:1080px){.x-tabs,.x-sticky{gap:40px}.x-sticky .dots{right:-18px}}
+@media (max-width:1080px){.x-tswitch,.x-sticky{gap:40px}.x-sticky .dots{right:-18px}}
 @media (max-width:860px){
-  .x-tabs{grid-template-columns:minmax(0,1fr);gap:28px}
-  .x-tabs .tp{position:static;order:-1}
-  .x-tabs .x-stage{min-height:400px}.x-tabs .x-photo{height:400px}
-  .x-tabs .xt{padding:18px 0 18px 20px}
+  .x-tswitch{grid-template-columns:minmax(0,1fr);gap:28px}
+  .x-tswitch .tp{position:static;order:-1}
+  .x-tswitch .x-stage{min-height:400px}.x-tswitch .x-photo{height:400px}
+  .x-tswitch .xt{padding:18px 0 18px 20px}
   .x-bento2{grid-template-columns:minmax(0,1fr)}
   .x-sticky{grid-template-columns:minmax(0,1fr);gap:0}
   .x-sticky .sr{display:none}
@@ -385,12 +385,12 @@ nav.main .mcta{display:none}
   .x-sticky .mv{display:block}
 }
 @media (max-width:560px){
-  .x-tabs .x-stage,.x-bento2 .xbv .x-stage{min-height:0;padding:20px}.x-tabs .x-photo{height:300px}
+  .x-tswitch .x-stage,.x-bento2 .xbv .x-stage{min-height:0;padding:20px}.x-tswitch .x-photo{height:300px}
   .x-bento2 .xbv .x-photo{min-height:260px}
-  .x-tabs .xt h3{font-size:19px}
+  .x-tswitch .xt h3{font-size:19px}
   .x-bento2 .tx{padding:22px 14px 16px}
 }
-@media (prefers-reduced-motion:reduce){.x-tabs .xt.on .bar i{animation:none;transform:scaleY(1)}}
+@media (prefers-reduced-motion:reduce){.x-tswitch .xt.on .bar i{animation:none;transform:scaleY(1)}}
 
 /* hero, split and team variants so the sites do not share one skeleton */
 .x-hero.st .xin{display:flex;flex-direction:column;align-items:center;text-align:center;gap:20px;max-width:860px}
