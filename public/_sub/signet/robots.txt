@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://signet.thepillarstudio.com/sitemap.xml
