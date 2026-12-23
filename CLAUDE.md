@@ -12,7 +12,7 @@ Also read `AGENTS.md` (Astro dev server notes).
 
 ## Deploy
 
-- Pushing to `main` should auto-deploy through Cloudflare (Workers Builds). If it is not connected yet, deploy by hand: `npx astro build`, then `npx wrangler deploy`.
+- Pushing to `main` deploys the live site automatically (Cloudflare Workers Builds, connected 23 Dec 2026). Check the result under Workers & Pages, pillar-studio, Deployments. If a build fails, deploy by hand: `npx astro build`, then `npx wrangler deploy`.
 - Custom domains are set in `wrangler.jsonc`. Do not remove the `routes`.
 - Work on a branch and open a pull request when two people are editing at the same time. Pull before you start.
 
